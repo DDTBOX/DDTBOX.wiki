@@ -1,23 +1,19 @@
+DDTBOX supports several backends. 
+
+LibSVM was the original backend and as such is the most extensively tested. 
+Both LibSVM and LibLINEAR require installing additional libraries, including correctly configuring your `MATLABPATH`. 
+
+
 # MATLAB
+The MATLAB backend is currently under development and will use MATLAB internal functions.
+To avoid issues with naming collisions, the new function names `fitcsvm` (introduced in R2014a) and `fitrsvm` (introduced in R2015b) and their corresponding prediction functions will be used instead of the old `svmtrain` (introduced R2013a), which collide with the LibSVM-provided functions for SVM.
 
 # LibSVM
 
-# LibLINEAR
+Chih-Chung Chang and Chih-Jen Lin, LIBSVM : a library for support vector machines. ACM Transactions on Intelligent Systems and Technology, 2:27:1--27:27, 2011. Software available at [https://www.csie.ntu.edu.tw/~cjlin/libsvm](https://www.csie.ntu.edu.tw/~cjlin/libsvm) 
 
 ```
-% LIBSVM and LIBLINEAR flags
-% LIBSVM and LIBLINEAR require input flags (strings) to specify the type of model that will be used for decoding.
-% WARNING: Do not change these flags unless you really know what you are doing!!!
 
-% For the full list of flags and their options see
-% LIBSVM:    https://www.csie.ntu.edu.tw/~cjlin/libsvm/
-% LIBLINEAR: https://www.csie.ntu.edu.tw/~cjlin/liblinear/
-% The following flags are currently used as defaults in DDTBox
-
-% -c cost : cost parameter
-% The following backends are
-
-% LIBSVM
 % -s svm_type : set the type of support vector machine
 % 	0 -- C-Support Vector Classification
 % 	1 -- nu-Support Vector Classification
@@ -29,8 +25,14 @@
 % 	1 -- polynomial: (gamma*u'*v + coef0)^degree
 % 	2 -- radial basis function: exp(-gamma*|u-v|^2)
 % 	3 -- sigmoid: tanh(gamma*u'*v + coef0)
+```
 
-% LIBLINEAR
+# LibLINEAR
+
+ R.-E. Fan, K.-W. Chang, C.-J. Hsieh, X.-R. Wang, and C.-J. Lin. LIBLINEAR: A library for large linear classification Journal of Machine Learning Research 9(2008), 1871--1874.  Software available at [https://www.csie.ntu.edu.tw/~cjlin/liblinear/](https://www.csie.ntu.edu.tw/~cjlin/liblinear/)
+
+```
+% -c cost : cost parameter
 % -s svm_type:
 %	 0 -- L2-regularized logistic regression (primal)
 %	 1 -- L2-regularized L2-loss support vector classification (dual)
@@ -44,7 +46,9 @@
 %	12 -- L2-regularized L2-loss support vector regression (dual)
 %	13 -- L2-regularized L1-loss support vector regression (dual)
 
+```
 
+```
 % Defaults:
 % Support Vector Classification with libsvm - '-s 0 -t 0 -c 1'
 % Support Vector Regression with libsvm - '-s 3 -t 0 -c 0.1'
