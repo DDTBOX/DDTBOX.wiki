@@ -2,26 +2,26 @@
 
 [**1. Introduction to DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Introduction-to-DDTBOX)
 
-[**2. Getting started**]()
+[**2. Getting started**](https://github.com/DDTBOX/DDTBOX/wiki/Getting-Started)
 
-[**3. Multivariate decoding methods**]()
+[**3. Multivariate decoding methods**](https://github.com/DDTBOX/DDTBOX/wiki/Multivariate-Decoding-Methods)
 
-[**4. Configuring DDTBOX for decoding**]()
+[**4. Configuring DDTBOX for decoding**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Decoding)
 
-[**5. Tutorial: Decoding epoched EEG data with DDTBOX**]()
+[**5. Tutorial: Decoding epoched EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data)
 
-[**6. Tutorial: Decoding non-EEG data with DDTBOX**]()
+[**6. Tutorial: Decoding non-EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Non-EEG-Data)
 
-[**7. Analysing decoding results**]()
+[**7. Analysing decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results)
 
-[**8. Tutorial: Analysing and plotting decoding results**]()
+[**8. Tutorial: Analysing and plotting decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Analysing-and-Plotting-Decoding-Results)
 
-[**9. MVPA resources and advice**]()
+[**9. MVPA resources and advice**](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Resources-and-Advice)
 
-[**10. Troubleshooting and support**]()
+[**10. Troubleshooting and support**](https://github.com/DDTBOX/DDTBOX/wiki/Troubleshooting-and-Support)
 
-[**(Advanced) DDTBOX code structure**]()
+[**(Advanced) DDTBOX code structure**](https://github.com/DDTBOX/DDTBOX/wiki/DDTBOX-Code-Structure)
 
-[**(Advanced) Contributing to DDTBOX**]()
+[**(Advanced) Contributing to DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Contributing-to-DDTBOX)
 
-[**Features under development (watch this space!)**]()
+[**Features under development (watch this space!)**](https://github.com/DDTBOX/DDTBOX/wiki/Features-Under-Development)
