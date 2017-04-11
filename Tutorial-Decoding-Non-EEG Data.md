@@ -1,6 +1,3 @@
-# 5. Tutorial: Decoding Non-EEG Data With DDTBOX
-
-
 
 
 

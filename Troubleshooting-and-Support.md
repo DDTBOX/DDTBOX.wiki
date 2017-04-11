@@ -1,5 +1,3 @@
-# 10. Troubleshooting and Support
-
 
 
 ## Frequently asked questions

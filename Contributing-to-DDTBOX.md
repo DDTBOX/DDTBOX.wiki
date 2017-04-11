@@ -1,4 +1,3 @@
-# (Advanced) Contributing to DDTBOX
 
 
 

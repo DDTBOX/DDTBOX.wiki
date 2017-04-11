@@ -1,4 +1,3 @@
-# 9. MVPA Resources and Advice
 
 This page contains some general advice regarding how to run multivariate pattern classification/regression analyses, as well as some examples of MVPA analyses using DDTBox in the literature.
 

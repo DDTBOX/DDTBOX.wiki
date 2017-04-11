@@ -1,4 +1,3 @@
-# (Advanced) DDTBOX Code Structure
 
 
 

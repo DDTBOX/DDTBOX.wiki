@@ -1,4 +1,3 @@
-# 7. Analysing Decoding Results
 
 ## Overview of analyses in DDTBOX
 

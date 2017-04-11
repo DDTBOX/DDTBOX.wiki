@@ -1,4 +1,3 @@
-# 2. Getting Started
 
 ## Installing and configuring DDTBox
 

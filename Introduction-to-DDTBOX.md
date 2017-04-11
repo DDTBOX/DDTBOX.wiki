@@ -1,6 +1,4 @@
-# 1. Introduction to DDTBOX
-
-### The Decision Decoding ToolBox (DDTBox)
+## The Decision Decoding ToolBox (DDTBox)
 
 Release No. 1.0
 

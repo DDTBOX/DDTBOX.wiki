@@ -1,4 +1,3 @@
-# 5. Tutorial: Decoding Epoched EEG Data With DDTBOX
 
 
 

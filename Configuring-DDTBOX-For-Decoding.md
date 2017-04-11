@@ -1,5 +1,3 @@
-# 4. Configuring DDTBOX For Decoding
-
 
 ### List of configuration settings for decoding
 

@@ -1,4 +1,4 @@
-# 8. Tutorial: Analysing and Plotting Decoding Results
+
 
 ## Analyses of classifier accuracies
 

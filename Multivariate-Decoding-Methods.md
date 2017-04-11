@@ -1,6 +1,3 @@
-# 3. Multivariate Decoding Methods
-
-
 DDTBox has several options for decoding epoched EEG data.
 These options concern how the data is used for MVPA, as well as the choice of datasets used for training and testing the classifier.
 
