@@ -1,0 +1,48 @@
+# 1. Introduction to DDTBOX
+
+### The Decision Decoding ToolBox (DDTBox)
+
+Release No. 1.0
+
+DDTBox is a toolbox for multivariate pattern analysis (MVPA) of epoched EEG and other types of data.
+This toolbox can be used as a plugin for [EEGLab](http://sccn.ucsd.edu/eeglab/) or as a standalone toolbox in MATLAB.
+
+DDTBOX core scripts were written by Stefan Bode.
+The toolbox was written with contributions from: Daniel Bennett, Daniel Feuerriegel, Phillip Alday.
+The authors further acknowledge helpful conceptual input/work from: Jutta Stahl, Simon Lilburn, Philip L. Smith, Elaine Corbett, Carsten Murawski, Carsten Bogler, John-Dylan Haynes.
+
+
+Copyright (c) 2013--2016 Stefan Bode and contributors.
+
+Unless otherwise specified, code is distributed under the GNU Public License (GPL) version 2, and documentation under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+
+<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />
+
+We hope that you find the software and documentation useful.
+If you publish an analysis using the toolbox, we ask that you cite us. 
+For now, please cite us via GitHub, but we are currently preparing on a publication to submit to peer review. 
+A sample citation would be:
+
+Bode, S., Bennett, D., Feuerriegel, D., & Alday, P. (2016). The Decision Decoding Toolbox -- a multivariate pattern analysis toolbox for event-related potentials. DOI: 10.5281/zenodo.48143
+
+### External Dependencies
+
+The code in DDTBox depends on the functionality supplied by [LIBSVM](https://www.csie.ntu.edu.tw/~cjlin/libsvm/).
+We also offer support for LIBSVM's specialised and often faster cousin, [LIBLINEAR](https://www.csie.ntu.edu.tw/~cjlin/liblinear/), as well as potentially other backends for other classifiers. 
+You need to configure MATLAB to use these external dependencies.
+Please see their respective documentation for more information. 
+
+
+
+
+
+
+
+
+<br/><br/>
+
+## Navigation
+
+[Getting Started]() >>>
+
+[Navigation page](https://github.com/DDTBOX/tutorials/blob/master/Navigation.md)
