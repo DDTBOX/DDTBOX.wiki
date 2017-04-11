@@ -25,3 +25,5 @@
 [**(Advanced) Contributing to DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Contributing-to-DDTBOX)
 
 [**Features under development (watch this space!)**](https://github.com/DDTBOX/DDTBOX/wiki/Features-Under-Development)
+
+[**Release History**](https://github.com/DDTBOX/DDTBOX/wiki/Release-history)
