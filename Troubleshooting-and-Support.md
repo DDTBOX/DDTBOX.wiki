@@ -23,13 +23,3 @@ To make modifications to DDTBox you can [fork the repository](https://help.githu
 If you have identified and fixed a bug, please submit a [pull request](https://help.github.com/articles/about-pull-requests/) with detailed information about the bug and what you have done to fix it. 
 
 If you are interested in adding a new feature to the toolbox, this can be done by forking the repository and submitting a pull request, with a detailed description of your new feature. Please also email the developers at _______ beforehand (to ensure that multiple people are not developing the same feature).
-
-<br/><br/>
-
-## Navigation
-
-<<< [MVPA resources and advice]()
-
-[(Advanced) DDTBOX code structure]() >>>
-
-[Navigation page](https://github.com/DDTBOX/tutorials/blob/master/Navigation.md)

@@ -18,15 +18,3 @@ Here are some examples of MPVA using DDTBOX in the published literature:
 
 
 
-
-
-
-<br/><br/>
-
-## Navigation
-
-<<< [Tutorial: Analysing and plotting decoding results]()
-
-[Troubleshooting]() >>>
-
-[Navigation page](https://github.com/DDTBOX/tutorials/blob/master/Navigation.md)

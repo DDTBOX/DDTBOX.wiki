@@ -35,12 +35,3 @@ Please see their respective documentation for more information.
 
 
 
-
-
-<br/><br/>
-
-## Navigation
-
-[Getting Started]() >>>
-
-[Navigation page](https://github.com/DDTBOX/tutorials/blob/master/Navigation.md)

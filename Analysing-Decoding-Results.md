@@ -154,16 +154,3 @@ For an accessible introduction to robust statistical methods see [Wilcox (2012)]
 
 
 
-
-
-
-
-<br/><br/>
-
-## Navigation
-
-<<< [Tutorial: Decoding non-EEG data with DDTBOX]()
-
-[Tutorial: Analysing and plotting decoding results]() >>>
-
-[Navigation page](https://github.com/DDTBOX/tutorials/blob/master/Navigation.md)

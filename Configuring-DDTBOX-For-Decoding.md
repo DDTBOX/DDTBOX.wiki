@@ -43,16 +43,3 @@ There are no true defaults in DDTBox, so it is a good idea to set all parameters
 
 
 
-
-
-
-
-<br/><br/>
-
-## Navigation
-
-<<< [Multivariate decoding methods]()
-
-[Tutorial: Decoding epoched EEG data with DDTBOX]() >>>
-
-[Navigation page](https://github.com/DDTBOX/tutorials/blob/master/Navigation.md)

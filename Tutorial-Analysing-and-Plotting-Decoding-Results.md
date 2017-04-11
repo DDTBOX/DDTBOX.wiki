@@ -12,17 +12,3 @@ _Example of analysing and plotting the data decoded in the earlier EEG data deco
 _Conduct feature weights analyses on decoded data, using corrected and uncorrected feature weights. Contrast and show how these might differ_
 
 
-
-
-
-
-
-<br/><br/>
-
-## Navigation
-
-<<< [Analysing decoding results]()
-
-[Resources for running MVPA analyses]() >>>
-
-[Navigation page](https://github.com/DDTBOX/tutorials/blob/master/Navigation.md)

@@ -63,13 +63,3 @@ For example, in an eye tracking experiment the dimension "timepoints" may still 
 
 
 
-
-<br/><br/>
-
-## Navigation
-
-<<< [Introduction to DDTBOX]()
-
-[Multivariate decoding methods]() >>>
-
-[Navigation page](https://github.com/DDTBOX/tutorials/blob/master/Navigation.md)
