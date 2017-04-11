@@ -40,3 +40,5 @@ This documentation explains the main features of the Decision Decoding ToolBox (
 [**(Advanced) Contributing to DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Contributing-to-DDTBOX)
 
 [**Features under development (watch this space!)**](https://github.com/DDTBOX/DDTBOX/wiki/Features-Under-Development)
+
+[**Release history**](https://github.com/DDTBOX/DDTBOX/wiki/Release-history)
