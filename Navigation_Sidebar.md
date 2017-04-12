@@ -24,6 +24,8 @@
 
 [**(Advanced) Contributing to DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Contributing-to-DDTBOX)
 
+[**(Extra) Correcting for multiple comparisons**](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons)
+
 [**Features under development (watch this space!)**](https://github.com/DDTBOX/DDTBOX/wiki/Features-Under-Development)
 
 [**Release History**](https://github.com/DDTBOX/DDTBOX/wiki/Release-history)
