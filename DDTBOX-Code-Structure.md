@@ -12,7 +12,7 @@ The broad structure of the code, including the order in which functions are call
 
 ### Group-level analysis functions
 
-
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/DDTBOX-Structure-Group-Analyses.png)
 
 
 
