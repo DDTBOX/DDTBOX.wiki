@@ -1,6 +1,30 @@
 DDTBox has several options for decoding epoched EEG data.
 These options concern how the data is used for MVPA, as well as the choice of datasets used for training and testing the classifier.
 
+## An introduction to MVPA in DDTBOX
+
+There are many possible approaches to multivariate pattern classification, depending on your research questions of interest. 
+This section gives an overview of the methods used by DDTBOX to discriminate between multivariate patterns of data that may differ between experimental conditions of interest.
+
+### Supervised Learning
+
+DDTBOX uses an approach known as supervised learning to perform MVPA. 
+Supervised learning involves presenting a number of examples to the classifier for training. 
+Each data example is also given with a condition label, so that the classifier knows the condition associated with that example. 
+Once the classifier has been given a number of examples, it will create a rule or algorithm for distinguishing between different conditions. 
+To test the predictive performance of the trained classifier, we then present a number of examples without their condition labels, and see whether they are classified as the correct conditions. 
+Because we (but not the trained classifier) know the actual conditions associated with these examples, we can evaluate the accuracy of the classifier by seeing how many of the test examples were classified as the correct condition.  
+
+### Support Vector Machine Classification
+
+_Describe classification approach and supervised learning._
+
+### Support Vector Regression
+
+*Describe support vector regression*
+
+## Decoding approaches for EEG data
+
 ### Spatial decoding
 
 Spatial decoding performs MVPA on the pattern of potential amplitudes across electrodes averaged over the time window of interest.

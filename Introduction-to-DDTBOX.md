@@ -30,7 +30,7 @@ We also offer support for LIBSVM's specialised and often faster cousin, [LIBLINE
 You need to configure MATLAB to use these external dependencies.
 Please see their respective documentation for more information. 
 
-
+*Mention that DDTBOX also uses some functions from the MATLAB statistics and machine learning toolbox, including the ttest function, zscore function, what else?*
 
 
 
