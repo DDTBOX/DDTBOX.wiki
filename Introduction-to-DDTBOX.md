@@ -26,7 +26,8 @@ Bode, S., Bennett, D., Feuerriegel, D., & Alday, P. (2016). The Decision Decodin
 ### External Dependencies
 
 The code in DDTBox depends on the functionality supplied by [LIBSVM](https://www.csie.ntu.edu.tw/~cjlin/libsvm/).
-We also offer support for LIBSVM's specialised and often faster cousin, [LIBLINEAR](https://www.csie.ntu.edu.tw/~cjlin/liblinear/), as well as potentially other backends for other classifiers. 
+We also offer support for LIBSVM's specialised and often faster cousin, [LIBLINEAR](https://www.csie.ntu.edu.tw/~cjlin/liblinear/). 
+Backends for other classifiers may also be added to DDTBOX in the future.
 
 Some data transformation and statistical analysis operations rely on functions in the [MATLAB statistics and machine learning toolbox](https://mathworks.com/products/statistics.html), for example the `ttest` and `zscore` functions.
 However, decoding and group-level statistical analysis options are available that do not rely on this MATLAB toolbox.
