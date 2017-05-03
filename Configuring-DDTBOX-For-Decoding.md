@@ -1,7 +1,7 @@
 
 ### List of configuration settings for decoding
 
-_Update with revised list of parameters after converting to variadic input/structure input_
+_Update with revised list of parameters after converting to variadic input/structure input. Get from decoding configuration script._
 
 The following configuration parameters can be set within the EEGLab GUI or in MATLAB scripts when calling DDTBox functions:
 
@@ -42,4 +42,11 @@ For example:
 There are no true defaults in DDTBox, so it is a good idea to set all parameters yourself when calling DDTBox functions. 
 
 
+### SVM Backend Flags (Advanced)
 
+DDTBox uses LIBSVM and LIBLINEAR for multivariate pattern classification and support-vector regression. 
+LIBSVM and LIBLINEAR require input flags to specify the type of statistical model that will be used for decoding.
+More information on these input flags can be found in the [Backends](https://github.com/DDTBOX/DDTBOX/wiki/Backends) section.
+ 
+We strongly recommend using the default flags unless you have a thorough understanding of support vector machines and how they are implemented in LIBSVM.
+Do not change these flags unless you really know what you are doing!!!

@@ -23,11 +23,21 @@ A sample citation would be:
 
 Bode, S., Bennett, D., Feuerriegel, D., & Alday, P. (2016). The Decision Decoding Toolbox -- a multivariate pattern analysis toolbox for event-related potentials. DOI: 10.5281/zenodo.48143
 
-### External Dependencies
+## External Dependencies
 
 The code in DDTBox depends on the functionality supplied by [LIBSVM](https://www.csie.ntu.edu.tw/~cjlin/libsvm/).
 We also offer support for LIBSVM's specialised and often faster cousin, [LIBLINEAR](https://www.csie.ntu.edu.tw/~cjlin/liblinear/). 
 Backends for other classifiers may also be added to DDTBOX in the future.
+
+If you publish analyses using LIBSVM or LIBLINEAR, please support the developers of these libraries by citing them.
+
+Citation for LIBSVM:
+
+Chih-Chung Chang and Chih-Jen Lin, LIBSVM : A library for support vector machines. ACM Transactions on Intelligent Systems and Technology, 2:27:1--27:27, 2011. 
+
+Citation for LIBLINEAR:
+
+R.-E. Fan, K.-W. Chang, C.-J. Hsieh, X.-R. Wang, and C.-J. Lin. LIBLINEAR: A library for large linear classification. Journal of Machine Learning Research 9(2008), 1871--1874. 
 
 Some data transformation and statistical analysis operations rely on functions in the [MATLAB statistics and machine learning toolbox](https://mathworks.com/products/statistics.html), for example the `ttest` and `zscore` functions.
 However, decoding and group-level statistical analysis options are available that do not rely on this MATLAB toolbox.

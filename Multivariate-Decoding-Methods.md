@@ -4,7 +4,8 @@ These options concern how the data is used for MVPA, as well as the choice of da
 ## An introduction to MVPA in DDTBOX
 
 There are many possible approaches to multivariate pattern classification, depending on your research questions of interest. 
-This section gives an overview of the methods used by DDTBOX to discriminate between multivariate patterns of data that may differ between experimental conditions of interest.
+This section gives an overview of the methods used by DDTBOX to discriminate between multivariate patterns of data that may differ between experimental conditions.
+Some published examples of applying MVPA to EEG and other data types can be found in the [MVPA Resources and Advice](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Resources-and-Advice) section.
 
 ### Supervised Learning
 
@@ -22,6 +23,11 @@ _Describe classification approach and supervised learning._
 ### Support Vector Regression
 
 *Describe support vector regression*
+
+
+### Decoding analyses on time windows of data
+
+*Describe time windows approach and usefulness for obtaining information time-courses*
 
 ## Decoding approaches for EEG data
 
@@ -57,111 +63,24 @@ Permutation decoding is the same as the above MVPA approaches but with the condi
 Permutation decoding can be used to generate a distribution for the null hypothesis (in this case the null hypothesis is that the patterns in each condition are exchangeable).
 This approach is similar to the univariate permutation test.
 
-### Feature weight extraction
+### Extraction of feature weights
 
 DDTBox can extract feature weights from the SVM classification results.
 Each EEG data channel is assigned a feature weight based on the importance of each channel for the SVM classification.
 For more information on how to interpret feature weights see [Haufe et al. (2014)](http://www.sciencedirect.com/science/article/pii/S1053811913010914).
 
-### Decoding using LibLINEAR (Advanced)
+### Decoding using LIBLINEAR (Advanced)
 
-DDTBox also supports decoding with LibLINEAR, a toolbox related to LibSVM.
-LibLINEAR does not have the full range of functionality of LibSVM, but is generally much faster.
+DDTBox also supports decoding with LIBLINEAR, a toolbox related to LIBSVM.
+LIBLINEAR does not have the full range of functionality of LIBSVM, but is generally much faster.
 
-To illustrate the increase in speed we ran the same decoding analyses using LibSVM and LibLINEAR.
+To illustrate the increase in speed we ran the same decoding analyses using LIBSVM and LIBLINEAR.
 *Describe the analysis parameters*
 Total time to complete analyses using LibSVM was XXXXX.
 The total time required using LibLINEAR was XXXXX.
 
+DDTBOX currently supports using LIBLINEAR for SVM classification but not for support vector regression, as the preferred method of support vector regression in DDTBOX is not implemented in LIBLINEAR.
 
-### SVM Backend Options (Advanced)
-
-DDTBox uses LibSVM and LibLINEAR for multivariate pattern classification and support-vector regression. 
-LibSVM and LibLINEAR require input flags to specify the type of statistical model that will be used for decoding. 
-We strongly recommend using the default flags unless you have a thorough understanding of support vector machines and LibSVM.
-Do not change these parameters unless you really know what you are doing!!!
-
-**LibSVM Flags**
-
-For more information about LibSVM and the full list of libSVM flags see https://www.csie.ntu.edu.tw/~cjlin/libsvm/
- 
-The citation for LibSVM is Chih-Chung Chang and Chih-Jen Lin, LIBSVM : A library for support vector machines. ACM Transactions on Intelligent Systems and Technology, 2:27:1--27:27, 2011.
- 
-The following inputs are used as flags for LibSVM in DDTBox:
-
-**-c** : Cost Parameter
-
-**-s** SVM Type : set type of SVM
-
-  0 -- C-Support Vector Classification
-  
-  1 -- nu-Support Vector Classification
-  
-  2 -- one-class SVM
-  
-  3 -- epsilon-Support Vector Regression
-  
-  4 -- nu-Support Vector Regression
-
-**-t** Kernel Type : set type of kernel function
-
-  0 -- linear: u' * v				Default kernel
-  
-  1 -- polynomial: (gamma * u' * v + coef0)^degree
-  
-  2 -- radial basis function: exp(-gamma * |u-v|^2)
-  
-  3 -- sigmoid: tanh(gamma * u' * v + coef0)
- 
-
-Additional flags can also be specified in the GUI and in the MATLAB scripts.
-
-
-**LibLINEAR Flags**
-
-For more information about LibLINEAR and the full list of LibLINEAR flags see https://www.csie.ntu.edu.tw/~cjlin/liblinear/
-
-The citation for LibLINEAR is R.-E. Fan, K.-W. Chang, C.-J. Hsieh, X.-R. Wang, and C.-J. Lin. LIBLINEAR: A library for large linear classification Journal of Machine Learning Research 9(2008), 1871--1874.
-
-The following inputs are used as flags for LibLINEAR in DDTBox:
-
-**-c** cost : cost parameter
-
-**-s** svm_type:
-
-  0 -- L2-regularized logistic regression (primal)
-  
-  1 -- L2-regularized L2-loss support vector classification (dual)
-  
-  2 -- L2-regularized L2-loss support vector classification (primal)
-  
-  3 -- L2-regularized L1-loss support vector classification (dual)
-  
-  4 -- support vector classification by Crammer and Singer
-  
-  5 -- L1-regularized L2-loss support vector classification
-  
-  6 -- L1-regularized logistic regression
-  
-  7 -- L2-regularized logistic regression (dual)
-  
-  11 -- L2-regularized L2-loss support vector regression (primal)
-  
-  12 -- L2-regularized L2-loss support vector regression (dual)
-  
-  13 -- L2-regularized L1-loss support vector regression (dual)
-
-**Default Flags for LibSVM and LibLINEAR**
-
-The following settings are used as defaults in DDTBox:
-
-Support Vector Classification with LibSVM - '-s 0 -t 0 -c 1'
-
-Support Vector Regression with LibSVM - '-s 3 -t 0 -c 0.1'
-
-Support Vector Regression (continuous) with LibSVM - '-s 3 -t 0 -c 0.1'
-
-Support Vector Classification with LibLINEAR - '-s 2 -c 1'
 
 
 
@@ -180,6 +99,8 @@ The way in which data are converted into z-scores depends on the analysis type:
 **Temporal decoding**: Data are z-scored across time-points for each individual electrode.
 
 **Spatio-temporal decoding**: Data are z-scored across time-points for each individual electrode.
+
+
 
 
 
