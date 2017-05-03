@@ -75,8 +75,11 @@ For an example of DDTBOX-compatible data see the [tutorial dataset]().
 
 *TODO Note: Will be implemented in a future release. Find a way to note this in sections that refer to EEGLAB plugin functions*
 
-DDTBox accepts epoched EEG data which has been preprocessed in EEGLab (if you use programs other than EEGLab to prepare your data then please see the 'Other types of data (Advanced)' section).
-DDTBox can also be used with data that has been epoched using [ERPLab](http://erpinfo.org/erplab).
+DDTBOX EEGlab plugin functions convert epoched EEG data which has been preprocessed in EEGLab and/or [ERPLab](http://erpinfo.org/erplab) into a useable format for decoding.
+These functions will be added to a future release.
+
+*TODO: Include a quick tutorial on extracting epoched data from EEGLAB manually, or using an example script provided with DDTBOX*
+
 
 ### Preprocessing EEG data
 
@@ -88,42 +91,32 @@ An [example EEG preprocessing pipeline](https://github.com/danielbrianbennett/ee
 For more information and some personal recommendations, see the section on [Preprocessing EEG data for MVPA](https://github.com/DDTBOX/DDTBOX/wiki/Preprocessing-EEG-Data-For-MVPA).
 
 
-
 ### Independent component activations
 
 DDTBox can also perform MVPA on epoched component activations derived from Independent Components Analysis (ICA). 
-ICA is used for blind separation of multiple sources which contribute to potentials observed at the scalp.
+ICA is used for blind separation of multiple sources of electrical potentials which contribute to potentials observed at the scalp.
 In some cases multiple distinct components can be identified that contribute to an experimental effect in the EEG data (e.g. [Onton, Delorme & Makeig, 2005](http://www.sciencedirect.com/science/article/pii/S1053811905002673)).
 A tutorial on performing ICA in EEGLab can be found [here](http://sccn.ucsd.edu/wiki/Chapter_09:_Decomposing_Data_Using_ICA).
+Independent components can be extracted from EEGLAB EEG data structures in the same way as epoched EEG data, however this epoched data is stored in `EEG.icaact`.
 
-### Other types of data (Advanced)
+### Other types of data
 
-DDTBox can also be used with epoched EEG data processed using custom scripts or other software packages.
-It can also be used with other types of data, for example patterns of eye movements or the trajectory of a participant's hand across a trial.
-This can be achieved by converting the data into the format accepted by DDTBox.
+DDTBox can also be used with other types of data, for example trial-by-trial patterns of eye movements, or trajectories of a participant's hand during a reaching task.
+For these types of data you can substitute `timepoints` and `channels` for dimension 1 and dimension 2 of the relevant dataset.
+For example, in an eye tracking experiment the first dimension `timepoints` may refer to a time after stimulus onset. 
+However, two `channels` may separately record the x and y coordinates of the subject's gaze fixation at each timepoint.
+By extension, a large number of predictor variables can be used by assigning each to a separate channel in the dataset.
 
-The EEG data format used by DDTBox is a MATLAB array with a three-dimensional matrix contained within each cell of the array:
+## Creating a channel locations file
 
-example_data{run, condition}(timepoints, channels, trials)
+A channel locations file is used for plotting results of feature weights and temporal decoding analyses.
+Channel location information is used to produce a two-dimensional scalp map, using EEGLAB's `topoplot` function.
+Channel locations files can be created from the `EEG` structure in EEGLab by coping the `EEG.chaninfo` and `EEG.chanlocs` fields into a separate MATLAB (.mat) file.
+The name and location of the channel locations file is determined in the configuration scripts for group-level statistical analyses.
 
-The timepoint x channel x trial matrices are stored in each cell denoting a different condition/run combination.
-A run refers to a set of trials.
-For example, for one condition each block of trials in an experiment might be counted as a separate run.
-For other types of data you can substitute timepoints and channels for dimension 1 and dimension 2 of the relevant dataset.
-For example, in an eye tracking experiment the dimension "timepoints" may still refer to a time after stimulus onset, whereas one could use two "channels" to record the x and y coordinates of the subject's gaze fixation.
+An example channel locations file is provided with the [tutorial dataset](). 
 
-## Creating a channel locations file (optional)
-
-A channel locations file is used for plotting the feature weights results as a two-dimensional scalp map.
-Channel locations files can be created from the EEG structure in EEGLab by coping the `EEG.chaninfo` and `EEG.chanlocs` fields into a separate MATLAB (.mat) file.
-
-A function for creating channel locations files from loaded EEGLab datasets is provided.
-Before using this function you must load an EEGLab dataset with channel locations information into the MATLAB workspace.
-Then, you can call the function as follows:
-
-```
-make_chanlocs_file(EEG, 'save_filepath', location at which the channel locations file will be saved) 
-```
+*TODO: create a chanlocs file for the tutorial dataset and link to it here.*
 
 
 
