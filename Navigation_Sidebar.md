@@ -26,6 +26,8 @@
 
 [**(Advanced) Contributing to DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Contributing-to-DDTBOX)
 
+[**(Extra) Preprocessing EEG data for MVPA**](https://github.com/DDTBOX/DDTBOX/wiki/Preprocessing-EEG-Data-For-MVPA)
+
 [**(Extra) Correcting for multiple comparisons**](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons)
 
 [**Features under development (watch this space!)**](https://github.com/DDTBOX/DDTBOX/wiki/Features-Under-Development)

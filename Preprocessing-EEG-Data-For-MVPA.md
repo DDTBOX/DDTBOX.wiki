@@ -1,0 +1,1 @@
+*Note: We can provide some guidelines on how to preprocess EEG data for MVPA. We can constantly add and update advice in this section. Perhaps see the paper by Bai et al. (2007) on SVMs for neural data.*
