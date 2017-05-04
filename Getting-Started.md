@@ -40,7 +40,10 @@ Once you have compiled your .mex files, add the directory containing these files
 
 The next step is to organise your data so that it can be read by DDTBOX. 
 How you do this will depend on your EEG preprocessing and analysis software, or the type of data you will be decoding (if not using EEG data). 
-DDTBOX can decode a large range of behavioural and neural data types, given that the data is organised in the format described below.
+
+DDTBOX uses epoched single-trial EEG data which has undergone preprocessing and artefact rejection, as usually done for event-related potentials. 
+MVPA is often performed on data that has undergone every processing step normally done for ERPs, but before a trial-averaged ERP is derived.
+DDTBOX can also decode a large range of behavioural and neural data types, given that the data is organised in the format described below.
 
 The current version of DDTBOX uses separate MATLAB (.mat) files for each participant dataset. 
 Each participant data file contains a MATLAB array, with a three-dimensional matrix contained within each cell of the array. 

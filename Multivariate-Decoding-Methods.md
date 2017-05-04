@@ -1,11 +1,12 @@
 DDTBox has several options for decoding epoched EEG data.
 These options concern how the data is used for MVPA, as well as the choice of datasets used for training and testing the classifier.
 
-## An introduction to MVPA in DDTBOX
+## An overview of MVPA in DDTBOX
 
 There are many possible approaches to multivariate pattern classification, depending on your research questions of interest. 
 This section gives an overview of the methods used by DDTBOX to discriminate between multivariate patterns of data that may differ between experimental conditions.
 Some published examples of applying MVPA to EEG and other data types can be found in the [MVPA Resources and Advice](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Resources-and-Advice) section.
+
 
 ### Supervised Learning
 
@@ -18,16 +19,40 @@ Because we (but not the trained classifier) know the actual conditions associate
 
 ### Support Vector Machine Classification
 
-_Describe classification approach and supervised learning._
+_Describe classification approach and supervised learning. Describe the focus on prediction, and describe the outcome measur as the ability of the classifier to correctly predict the condition labels associated with the data_
+
+*Define conditions. These could be experimental trial types, such as the stimulus type, or the participant response (correct/incorrect etc.)*
+
+*Note: Can DDTBOX do multi-class classification?*
+
+*Explain how accuracy is calculated for SVM classification*
 
 ### Support Vector Regression
 
 *Describe support vector regression*
 
+*Include regression of labels and regression of continuous variables. Are there any important conceptual differences between these, and how they are implemented in DDTBOX?*
 
-### Decoding analyses on time windows of data
+*Note: Why do we z-score the correlation between predicted and actual condition labels in the test dataset? I will need to make this clear for the user, as it is important to understand this.*
+
+*Explain how accuracy is calculated and how SVR accuracy measures can be interpreted*
+
+### Deriving information time courses
 
 *Describe time windows approach and usefulness for obtaining information time-courses*
+
+
+### How DDTBOX performs decoding analyses
+
+*This section could be an overview of the data transformations at each step up until decoding and feature weights extraction, so that the user can understand each step of the process. Each step of this process is described in more detailed in under the headings below*
+
+*Include that the number of trials is balanced across conditions in SVM classification, to avoid biases due to the higher prevalence of some exemplars*
+
+*Include block/run-averaging of ERPs*
+
+*Note: Go through all of the decoding configuration settings and add each option description here. Ideally the user will read this section and then link the information here to the configuration settings in the next section*
+
+*Describe vector preparation and mention that DDTBOX converts the data into a single vector*
 
 ## Decoding approaches for EEG data
 
@@ -37,12 +62,16 @@ Spatial decoding performs MVPA on the pattern of potential amplitudes across ele
 The features in this decoding approach are the average potential amplitudes within a time window at each electrode. 
 For example, if decoding using 64-channel EEG then there will be 64 features used for analyses (i.e. a 64 dimensions in the dataset).
 
+*Include image displaying spatial decoding approach*
+
 ### Temporal decoding
 
 Temporal decoding performs MVPA on the pattern of potential amplitudes at each time point within a time window of interest.
 A separate decoding analysis is done for each electrode.
 The features in this decoding approach are the potential amplitudes at each time point for a given electrode.
 For example, if there are 10 samples within the time window of interest then there will be 10 features used for analyses (i.e. 10 dimensions in the dataset).
+
+*Include image displaying temporal decoding approach*
 
 ### Spatio-temporal decoding
 
@@ -51,11 +80,20 @@ This is similar to temporal decoding, except that data from all electrodes are u
 The features in this decoding approach are the potential amplitudes at each time point, for each electrode included in the analysis.
 For example, if there are 10 samples within the time window of interest and 64 channels then there will be 640 features used for analyses (i.e. 640 dimensions in the dataset).
 
-### Cross-condition decoding
+*Include image displaying spatiotemporal decoding approach*
+
+
+### Cross-validation
+
+*Describe cross-validation and how it can be used to improve classifier accuracy while minimising circularity.*
+
+### Cross-condition decoding and analyses with independent draws
 
 Cross-condition decoding allows you to train the classifier on one set of data and then test the classifier on a separate set of data.
 This approach can be useful to determine whether any observed multivariate pattern differences are stable across different testing conditions.
 For example, cross-condition decoding can be used to test whether differences in multivariate patterns evoked by different object categories (such as faces and chairs) are stable across different experimental tasks.
+
+*Describe that it is theoretically possible that accuracy estimates are inflated due to chance allocation to training and test datasets, the analyses are usually repeated by performing all cross-validation steps but with a new random assignmed of trials to each subset of trials that makes up each cross-validation set. For example, when using 5-fold cross-validation, a new random subset of trials is allocated to each of the 5 sets used for cross-validation in each full repetition of the cross-validation analyses.*
 
 ### Permutation decoding with randomly-shuffled condition labels
 
@@ -69,19 +107,7 @@ DDTBox can extract feature weights from the SVM classification results.
 Each EEG data channel is assigned a feature weight based on the importance of each channel for the SVM classification.
 For more information on how to interpret feature weights see [Haufe et al. (2014)](http://www.sciencedirect.com/science/article/pii/S1053811913010914).
 
-### Decoding using LIBLINEAR (Advanced)
-
-DDTBox also supports decoding with LIBLINEAR, a toolbox related to LIBSVM.
-LIBLINEAR does not have the full range of functionality of LIBSVM, but is generally much faster.
-
-To illustrate the increase in speed we ran the same decoding analyses using LIBSVM and LIBLINEAR.
-*Describe the analysis parameters*
-Total time to complete analyses using LibSVM was XXXXX.
-The total time required using LibLINEAR was XXXXX.
-
-DDTBOX currently supports using LIBLINEAR for SVM classification but not for support vector regression, as the preferred method of support vector regression in DDTBOX is not implemented in LIBLINEAR.
-
-
+*Note that FW analyses are only implemented for spatial and spatiotemporal analyses. Also, for spatiotemporal analyses the FW values are averaged over the time window of interest*
 
 
 ### Decoding Z-scored data
