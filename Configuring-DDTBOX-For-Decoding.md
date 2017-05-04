@@ -12,6 +12,8 @@ An example list of settings with DDTBOX default parameters can be found in the `
 All of these parameters will be saved into the `cfg` (configuration) structure, which is saved with the decoding results for each participant. 
 This allows you to check which settings you had used for previous decoding analyses.
 
+---
+
 ### Filepaths and locations of subject datasets
 
 #### Explanation
@@ -29,6 +31,8 @@ Regression labels are stored in a separate structure, denoted by `regress_struct
 - `sbj_code` --- Filepaths of single subject datasets (relative to the base directory)
 - `data_struct_name` --- MATLAB workspace name for single subject data arrays and structures. The default is `eeg_sorted_cond`
 - `regress_struct_name` --- Name of the data structure with support vector regression labels *TODO: check if this is correct in the code*
+
+---
 
 ### EEG dataset information 
 
@@ -54,6 +58,8 @@ In this case, each 'sample' would be the amplitude of a different frequency doma
 You can adjust your sampling rate and analysis window width to specify which data are used in each time window for decoding. 
 For example, with the frequency domain harmonics data, if you set the sampling rate to 1000Hz (1ms per sample), and the window width to 3ms, then each DDTBOX analysis time window will use a set of 3 harmonic amplitudes for MVPA.
 
+---
+
 ### Condition and discriminaton group (dcg) information
 
 #### Explanation
@@ -66,6 +72,8 @@ For example, with the frequency domain harmonics data, if you set the sampling r
 - `cond_labels` --- This array stores the names of each condition that you will use for classification or regression. Each number corresponds to a column of the data array used for decoding. For example, data from condition 1 or `cond_labels{1}` is stored in the first column of `eeg_sorted_cond`.
 - `dcg` --- Discrimination groups are defined here. Each entry in this array contains a vector of two or more numbers corresponding to the condition labels. For example, `dcg{1} = [1, 2]` means that condition numbers 1 and 2 will be compared for this discrimination group. *Check whether SVR just needs one entry for the dcg, and modify this section accordingly*
 - `dcg_labels` --- This array stores the name/label of each discrimination group. For example, if dcg{1} compares correct and incorrect task responses, then we may set `dcg_labels{1} = 'correct vs. incorrect'`.
+
+---
 
 ### Multivariate classification/regression parameters
 
@@ -88,6 +96,8 @@ For example, with the frequency domain harmonics data, if you set the sampling r
 - `feat_weights_mode` --- Select whether to extract feature weights. Both corrected and uncorrected feature weights will automatically be extracted.
 - `display_on` --- Select whether to display decoding results for individual subjects. 
 - `perm_disp` --- Select whether to also display the results of permutation decoding analyses (with randomly-shuffled labels) in the individual subject plots.
+
+---
 
 ### Selecting subjects and discrimination groups for decoding
 
