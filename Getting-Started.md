@@ -7,7 +7,7 @@ In both cases, you first need to download a copy of DDTBOX from the Github repos
 
 ### To use DDTBOX as a standalone toolbox
 
-Add the directory containing the DDTBOX code to your list of directories in the MATLAB search path. If you don't know how to do this, please see this this [MATLAB help page](http://au.mathworks.com/help/matlab/matlab_env/add-remove-or-reorder-folders-on-the-search-path.html).
+Add the directory containing the DDTBOX code (and all subdirectories) to your list of directories in the MATLAB search path. If you don't know how to do this, please see this this [MATLAB help page](http://au.mathworks.com/help/matlab/matlab_env/add-remove-or-reorder-folders-on-the-search-path.html).
 
 ### To use DDTBox as an EEGLab plugin
 
@@ -17,24 +17,13 @@ When you initialise EEGLab in MATLAB the DDTBox plugin should automatically load
 ## Setting up LIBSVM and LIBLINEAR
 
 LIBSVM and LIBLINEAR are used for support vector machine classification and regression in DDTBOX. 
-You can download LIBSVM from the [LIBSVM Github releases page](https://github.com/cjlin1/libsvm/releases) and LIBLINEAR from the [LIBLINEAR Github releases page](https://github.com/cjlin1/liblinear/releases).
+These libraries, and the associated MATLAB executable (.mex) files, are included in DDTBOX official releases from v1.0 onwards.
+
+If you would like to use a different version of these libraries to that provided with DDTBOX, you can download LIBSVM from the [LIBSVM Github releases page](https://github.com/cjlin1/libsvm/releases) and LIBLINEAR from the [LIBLINEAR Github releases page](https://github.com/cjlin1/liblinear/releases).
 
 LIBLINEAR often performs support vector classification and regression much faster than LIBSVM, however LIBSVM offers some capabilities that are not available in LIBLINEAR. 
 Some more information on the differences between LIBSVM and LIBLINEAR can be found [here](https://www.csie.ntu.edu.tw/~cjlin/liblinear/index.html).
-We recommend that beginners first install LIBSVM and learn how to use DDTBOX before installing LIBLINEAR.
-
-*TODO/Note: Do we want to provide precompiled mex files for win32, win64, maci64 version .mex files? Will these work on others' computers? Test this on some computers in the lab*
-
-LIBSVM and LIBLINEAR functions for MATLAB are written in the programming language C, so we need to create .mex (MATLAB executable) files that allow MATLAB to call these C scripts as functions. 
-A script for doing this called `make.m` is provided with LIBSVM and LIBLINEAR within the `LIBSVM/matlab` or `LIBLINEAR/matlab` directory.
-The script `make.m` will not run properly unless you have a MATLAB-supported compiler installed. 
-Here is a [list of supported compilers](https://au.mathworks.com/support/sysreq/previous_releases.html) for recent MATLAB releases.
-
-*TODO: Test with a couple of compilers, and recommend some free ones* 
-
-A free compiler available for mac users is [Xcode](https://developer.apple.com/xcode/).
-
-Once you have compiled your .mex files, add the directory containing these files to the MATLAB search path.
+We recommend that beginners first use LIBSVM with DDTBOX before using LIBLINEAR.
 
 ## Preparing your data for decoding in DDTBox
 
