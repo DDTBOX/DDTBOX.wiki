@@ -24,11 +24,12 @@ When you initialise EEGLab in MATLAB the DDTBox plugin should automatically load
 LIBSVM and LIBLINEAR are used for support vector machine classification and regression in DDTBOX. 
 These libraries, and the associated MATLAB executable (.mex) files, are included in DDTBOX official releases from v1.0 onwards.
 
-If you would like to use a different version of these libraries to those provided with DDTBOX, you can download LIBSVM from the [LIBSVM Github releases page](https://github.com/cjlin1/libsvm/releases) and LIBLINEAR from the [LIBLINEAR Github releases page](https://github.com/cjlin1/liblinear/releases).
+If you would like to use a different version of these libraries to those provided with DDTBOX, you can download LIBSVM from the [LIBSVM Github releases page](https://github.com/cjlin1/libsvm/releases) and LIBLINEAR from the [LIBLINEAR Github releases page](https://github.com/cjlin1/liblinear/releases). More information on compiling these libraries can be found [here](https://github.com/DDTBOX/DDTBOX/wiki/Compiling-LIBSVM-And-LIBLINEAR).
 
 LIBLINEAR often performs support vector classification and regression much faster than LIBSVM, however LIBSVM offers some capabilities that are not available in LIBLINEAR. 
 Some more information on the differences between LIBSVM and LIBLINEAR can be found [here](https://www.csie.ntu.edu.tw/~cjlin/liblinear/index.html).
 We recommend that beginners first use LIBSVM with DDTBOX before using LIBLINEAR.
+
 
 ## Preparing your data for decoding in DDTBox
 
