@@ -40,7 +40,7 @@ Regression labels are stored in a separate structure, denoted by `regress_struct
 
 This section contains information about basic features of the EEG data, such as the number of channels and the sampling rate.
 You can also specify the time of the event (e.g. stimulus onset, response) relative to the beginning of the epoch, which is useful for creating plots of group-level results.
-*TODO: Check whether I need the pointzero setting when decoding - I might just be able to include this in the analysis config script*
+*TODO: Check whether I need the pointzero, channel_names_file and chanlocs settings when decoding - I might just be able to include this in the analysis config script*
 
 #### Adjustable settings
 
