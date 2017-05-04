@@ -1,3 +1,8 @@
+## What is DDTBOX, and what does it do?
+
+_Include an overview of DDTBOX and a broad coverage of the features included in this toolbox, and the types of analyses that are available. These will be expanded upon in the later sections._
+
+
 ## Downloading, installing and configuring DDTBox
 
 DDTBOX can be used as a standalone toolbox, as well as a plugin for the popular EEG data processing toolbox [EEGLab](https://sccn.ucsd.edu/eeglab/). 
