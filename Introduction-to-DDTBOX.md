@@ -3,7 +3,7 @@
 Release No. 1.0
 
 DDTBox is a toolbox for multivariate pattern analysis (MVPA) of epoched EEG data.
-This toolbox can be used as a plugin for [EEGLab](http://sccn.ucsd.edu/eeglab/) or as a standalone toolbox in MATLAB.
+This toolbox can be used as a plugin for [EEGLab](http://sccn.ucsd.edu/eeglab/) or as a standalone toolbox in MATLAB. For an overview of the functionality of DDTBOX, please see our paper describing the toolbox ([preprint]()].
 
 DDTBOX core scripts were written by Stefan Bode.
 The toolbox was written with contributions from: Daniel Bennett, Daniel Feuerriegel and Phillip Alday.
