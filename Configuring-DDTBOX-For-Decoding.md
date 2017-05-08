@@ -1,27 +1,33 @@
 
 ## The decoding configuration script
 
-*Include description of this script, including how it is used to interface with DDTBOX, and how it can be copied and renamed for different experiments.*
+DDTBOX uses a configuration script to organise and define all settings for decoding analyses. 
+All settings are stored in a MATLAB structure called `cfg` and then passed to the function `decoding_erp`.
+The `cfg` structure is saved in a .mat file with the decoding results for each participant.
+This means that each subject decoding results file contains a record of all decoding settings.
+
+An example configuration script called `EXAMPLE_run_decoding_analyses.m` is provided with DDTBOX. 
+This script lists all configurable parameters, and provides brief explanations of each one. 
+Running this script will set all decoding configuration parameters, copy them into the `cfg` structure, and then run decoding analyses for all selected subjects.
+You can also rename, copy or modify this script for your own experiments. 
 
 
 ## List of configurable settings for decoding
 
-The decoding configuration script is organised into several sections, each containing a list of adjustable settings. 
-An example list of settings with DDTBOX default parameters can be found in the `EXAMPLE_run_decoding_analyses.m` script.
+The decoding configuration script is divided into several sections, each containing a list of configurable settings. 
+Each section is described below.
 
-All of these parameters will be saved into the `cfg` (configuration) structure, which is saved with the decoding results for each participant. 
-This allows you to check which settings you had used for previous decoding analyses.
+It is important to note that there are no default settings in DDTBOX - the values of all settings should be considered when planning your decoding analyses.
 
 ---
 
 ### Filepaths and locations of subject datasets
 
-#### Explanation
-
-Single subject datasets are stored within the base directory `bdir`, whereas decoding results are stored in a separate output directory called `output_dir`. 
-Filepaths of single subject EEG data files relative to the base directory are stored in an array called `sbj_code`. 
-Each of these data files should contain an array of EEG/other data which is the same as the `data_struct_name`. 
-Regression labels are stored in a separate structure, denoted by `regress_struct_name`. *TODO: Check whether this is how DDTBOX uses this structure*
+In DDTBOX single subject datasets are stored within the base directory `bdir`, whereas decoding results are stored in a separate output directory called `output_dir`. 
+Filepaths of single subject EEG data files (relative to the base directory) are stored in an array called `sbj_code`. 
+Each of these data files should contain an array of EEG data. 
+The array name should match the name defined in `data_struct_name`. 
+Regression labels are stored in a separate structure, denoted by `regress_struct_name`. *TODO: Check whether this is how DDTBOX uses this structure. Different entry on cfg structure may be used instead*
 
 #### Adjustable settings
 
@@ -30,70 +36,62 @@ Regression labels are stored in a separate structure, denoted by `regress_struct
 - `output_dir` --- Output directory (where decoding results will be saved)
 - `sbj_code` --- Filepaths of single subject datasets (relative to the base directory)
 - `data_struct_name` --- MATLAB workspace name for single subject data arrays and structures. The default is `eeg_sorted_cond`
-- `regress_struct_name` --- Name of the data structure with support vector regression labels *TODO: check if this is correct in the code*
+- `regress_struct_name` --- Name of the data structure with support vector regression labels *TODO: check if this is correct in the code. DDTBOX may use a different entry in cfg for this.*
 
 ---
 
 ### EEG dataset information 
 
-#### Explanation
-
-This section contains information about basic features of the EEG data, such as the number of channels and the sampling rate.
-You can also specify the time of the event (e.g. stimulus onset, response) relative to the beginning of the epoch, which is useful for creating plots of group-level results.
-*TODO: Check whether I need the pointzero, channel_names_file and chanlocs settings when decoding - I might just be able to include this in the analysis config script*
+This section contains information about the EEG data, such as the number of channels and the sampling rate.
+You can also specify the time of the event (e.g. stimulus onset, response) relative to the beginning of the epoch, which is used for plotting single subject decoding accuracy results.
 
 #### Adjustable settings
 
 - `nchannels` --- Number of channels in the EEG dataset
-- `channel_names_file` --- The name of the .mat file containing channel names and locations
-- `channellocs` --- The path of the directory containing the channel information file
 - `sampling_rate` --- The data sampling rate in Hz
-- `pointzero` --- Corresponds to the time of the event of interest relative to the prestimulus baseline (in ms)
-
-**For non-EEG data**
-
-If you are not using epoched EEG data, you may not necessarily have a sampling rate for your measurements.
-For example, DDTBOX could be used to decode patterns of SSVEP harmonic amplitudes in Fourier-transformed EEG data (for example as done by [Jacques et al. 2016](doi.org/10.1016/j.neuroimage.2016.04.045)).
-In this case, each 'sample' would be the amplitude of a different frequency domain harmonic evoked by the periodic stimuli. 
-You can adjust your sampling rate and analysis window width to specify which data are used in each time window for decoding. 
-For example, with the frequency domain harmonics data, if you set the sampling rate to 1000Hz (1ms per sample), and the window width to 3ms, then each DDTBOX analysis time window will use a set of 3 harmonic amplitudes for MVPA.
+- `pointzero` --- Corresponds to the time of the event of interest relative to the pre-event baseline (in ms). For example, if using events time-locked to the onset of a stimulus and a 200ms prestimulus baseline, the value of this variable would be 200.
 
 ---
 
 ### Condition and discriminaton group (dcg) information
 
-#### Explanation
+Single subject data arrays in DDTBOX contain one or more conditions.
+Each condition corresponds to a column in the array, as explained in the [Getting Started](https://github.com/DDTBOX/DDTBOX/wiki/Getting-Started#preparing-your-data-for-decoding-in-ddtbox) section.
+We assign a name or label to each condition in `cond_labels`. 
+For example, if we sorted our data by task responses then the names of the first and second conditions might be 'correct responses' and 'incorrect responses'.
 
-
-
+Discrimination groups (dcgs) are used to specify which conditions to use in decoding analyses.
+We can define multiple dcgs for the same dataset; each dcg is stored in a separate entry of the `dcg` array.
+When performing SVM classification, we train our classifier to discriminate between two conditions. 
+Accordingly, we need to enter a vector of two condition numbers for each classification dcg. When performing support vector regression we only have one condition (set of data) and are trying to predict the values of labels associated with each epoch.
+In this case, the discrimination group will only include the number of one condition.
 
 #### Adjustable settings
 
 - `cond_labels` --- This array stores the names of each condition that you will use for classification or regression. Each number corresponds to a column of the data array used for decoding. For example, data from condition 1 or `cond_labels{1}` is stored in the first column of `eeg_sorted_cond`.
-- `dcg` --- Discrimination groups are defined here. Each entry in this array contains a vector of two or more numbers corresponding to the condition labels. For example, `dcg{1} = [1, 2]` means that condition numbers 1 and 2 will be compared for this discrimination group. *Check whether SVR just needs one entry for the dcg, and modify this section accordingly*
+- `dcg` --- Discrimination groups are defined here. Each entry in this array contains a vector of two or more numbers corresponding to the conditions to be discriminated between. For example, `dcg{1} = [1, 2]` means that condition numbers 1 and 2 will be compared for discrimination group 1.
 - `dcg_labels` --- This array stores the name/label of each discrimination group. For example, if dcg{1} compares correct and incorrect task responses, then we may set `dcg_labels{1} = 'correct vs. incorrect'`.
 
 ---
 
 ### Multivariate classification/regression parameters
 
-#### Explanation
-
-
+DDTBOX offers a range of options for running MVPA.
+The concepts associated with each of these options are described in the previous section on [multivariate decoding methods in DDTBOX](https://github.com/DDTBOX/DDTBOX/wiki/Multivariate-Decoding-Methods).
 
 #### Adjustable settings
 
 - `analysis_mode` --- Select whether to perform support vector machine classification or support vector regression. If performing classification, you can choose whether to use LIBSVM or LIBLINEAR.
-- `stmode` --- Select whether to perform spatial, temporal or spatiotemporal decoding
-- `avmode` --- Choose whether to use run-averaged ERPs or single trials for decoding
-- `window_width_ms` --- The width of the sliding analysis window in ms
-- `step_width_ms` --- The step size with which the sliding window is moved through the epoch
+- `stmode` --- Select whether to perform spatial, temporal or spatiotemporal decoding.
+- `avmode` --- Choose whether to use run-averaged or single trial data for decoding.
+- `window_width_ms` --- The width of the sliding analysis window in ms.
+- `step_width_ms` --- The step size with which the sliding analysis window is moved through the epoch.
 - `zscore_convert` --- Select whether to convert data to z-scores before decoding
 - `cross_val_steps` - The number of cross-validation steps to use for single-trial decoding. If run-averaged data is used, the number of cross-validation steps is automatically set to the number of runs in the dataset. *TODO: check whether this is correct*
 - `n_rep_cross_val` --- The number of repetitions of the entire cross-validated analysis to perform. In each repetition the trials assigned to each cross-validation set will be randomly assigned.
-- `perm_test` --- Select whether to also run decoding analyses using permuted (randomly-shuffled) condition labels
-- `permut_rep` --- The number of repetitions of the permutation (shuffled condition labels) analyses to perform. In each repetition the trials assigned to each cross-validation set will be randomly assigned.
-- `feat_weights_mode` --- Select whether to extract feature weights. Both corrected and uncorrected feature weights will automatically be extracted.
+- `perm_test` --- Select whether to also run decoding analyses using permuted (randomly-shuffled) condition labels.
+- `permut_rep` --- The number of repetitions of the permutation analyses to perform. In each repetition the trials assigned to each cross-validation set will be randomly assigned.
+- `feat_weights_mode` --- Select whether to extract feature weights. If selected, both corrected and uncorrected feature weights will be extracted.
 - `display_on` --- Select whether to display decoding results for individual subjects. 
 - `perm_disp` --- Select whether to also display the results of permutation decoding analyses (with randomly-shuffled labels) in the individual subject plots.
 
@@ -101,13 +99,12 @@ For example, with the frequency domain harmonics data, if you set the sampling r
 
 ### Selecting subjects and discrimination groups for decoding
 
-#### Explanation
-
-
+Here you can select which subjects to run and which discrimination groups (dcgs) to use for decoding. 
+You can also select whether to use cross-condition decoding, where the classifier is trained on data from conditions defined in one discrimination group, and tested on data from conditions in a different discrimination group.
 
 #### Adjustable settings
 
-- `sbj_todo` --- Select which subject datasets to decode. Each subject number corresponds to an entry in the `sbj_code` array (the list of subject EEG data files). For example, if `sbj_todo = [2]` then DDTBOX will perform decoding analyses using the data file specified in the second entry of `sbj_code`.
+- `sbj_todo` --- Select which subject datasets to decode. Each subject number corresponds to an entry in the `sbj_code` array (the list of subject EEG data files). For example, if `sbj_todo = [2:3]` then DDTBOX will perform decoding analyses using the data files specified in the second and third entries of `sbj_code`.
 - `dcgs_for_analyses` --- Select the discrimination group for decoding analyses. If you are using cross-condition decoding then you can enter a vector of two discrimination groups.
 - `cross` --- Select whether to perform cross-condition decoding. If enabled, DDTBOX will use data from the first discrimination group for training, and data from the second discrimination group for testing the classifier.
 

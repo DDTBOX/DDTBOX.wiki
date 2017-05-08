@@ -1,5 +1,5 @@
 DDTBox has several options for decoding epoched EEG data.
-These options concern how the data is used for MVPA, as well as the choice of datasets used for training and testing the classifier.
+These options concern how the data is organised for MVPA, as well as the choice of datasets used for training and testing the classifier.
 
 ## An overview of MVPA in DDTBOX
 
@@ -18,6 +18,8 @@ To test the predictive performance of the trained classifier, we then present a 
 Because we (but not the trained classifier) know the actual conditions associated with these examples, we can evaluate the accuracy of the classifier by seeing how many of the test examples were classified as the correct condition.  
 
 ### Support Vector Machine Classification
+
+*Define features in this section. Include link between features and dimensions for SVM classifcation*
 
 _Describe classification approach and supervised learning. Describe the focus on prediction, and describe the outcome measur as the ability of the classifier to correctly predict the condition labels associated with the data_
 
@@ -56,9 +58,14 @@ _Describe classification approach and supervised learning. Describe the focus on
 
 ## Decoding approaches for EEG data
 
+There are three main decoding approaches available in DDTBOX: spatial, temporal and spatiotemporal decoding. 
+These differ with respect to the features used for classification and regression.
+
 ### Spatial decoding
 
-Spatial decoding performs MVPA on the pattern of potential amplitudes across electrodes averaged over the time window of interest.
+Spatial decoding performs MVPA on the patterns of EEG potential amplitudes across electrodes, averaged over the time window of interest.
+In other words, the mean amplitude of the signal (averaged over the decoding time window) is calculated for each electrode. 
+
 The features in this decoding approach are the average potential amplitudes within a time window at each electrode. 
 For example, if decoding using 64-channel EEG then there will be 64 features used for analyses (i.e. a 64 dimensions in the dataset).
 
@@ -104,11 +111,15 @@ This approach is similar to the univariate permutation test.
 ### Extraction of feature weights
 
 DDTBox can extract feature weights from the SVM classification results.
-Each EEG data channel is assigned a feature weight based on the importance of each channel for the SVM classification.
-For more information on how to interpret feature weights see [Haufe et al. (2014)](http://www.sciencedirect.com/science/article/pii/S1053811913010914).
+Each EEG data channel is assigned a feature weight based on the relevance of data in that channel for the SVM classification.
+More information on how to analyse and interpret feature weights is provided in the [Analysing Decoding Results](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results#feature-weights-analyses) section.
 
-*Note that FW analyses are only implemented for spatial and spatiotemporal analyses. Also, for spatiotemporal analyses the FW values are averaged over the time window of interest*
+DDTBOX offers feature weights extraction for spatial and spatiotemporal decoding (not for temporal decoding).
+For spatiotemporal decoding, feature weights are extracted at each channel for each timepoint in the decoding analysis window. 
+In group-level analyses the feature weights from spatiotemporal decoding are averaged over all timepoints within the decoding window, to result in one feature weight per channel. 
 
+When extracting feature weights, DDTBOX automatically extracts uncorrected feature weights, as well as those corrected according to the method in [Haufe et al. (2014)](dx.doi.org/10.1016/j.neuroimage.2013.10.067).
+The difference between these is explained in their paper, as well as the [Analysing Decoding Results](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results#corrected-and-uncorrected-feature-weights) section of this wiki.
 
 ### Decoding Z-scored data
 

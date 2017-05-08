@@ -122,7 +122,7 @@ This is because the saved decoding results filenames include the values of many 
 - `fw.corrected` --- Select whether to use corrected or uncorrected feature weights
 - `use_robust_fw` --- Select whether to use Student's t or the more robust Yuen's t for group-level analyses of feature weights
 - `trimming_fw` --- If using Yuen's t, specify the percentage of trimming to use
-- `fw_ttest_tail` --- Select whether to use one- or two-tailed testing
+- `fw_ttest_tail` --- Select whether to use one- or two-tailed testing, and direction of the tail. As we usually test for z-standardised absolute feature weights that are larger than zero, this should always be set to `'right'`
 - `fw.multcompstats` --- Select a correction for multiple comparisons
 
 **Plotting of feature weights results**
