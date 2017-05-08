@@ -5,35 +5,50 @@
 
 DDTBOX supports group-level analyses of:
 
-- **Decoding accuracy** (the percentage of exemplars in the testing set that were correctly predicted by the trained classifiers).
-- **Support vector regression performance** (i.e. the z-transformed correlation coefficients of the relationship between the predicted and actual condition labels for each exemplar).
+- **Classification accuracy** (the percentage of exemplars in the testing set that were correctly predicted by the trained classifiers).
+- **Support vector regression performance** (i.e. the correlation coefficients for the association between the predicted and actual condition labels in the test datasets).
 - **SVM feature weights** (a measure of the relative importance of each feature for SVM classification or regression of the observed data)
 
-Group-level analyses of these outcome variables allow us to make inferences regarding the presence of EEG data patterns that differ across conditions, as well as the aspects of EEG data (features) that are most likely to differ across conditions.
-Methods used for these analyses are described below.
+Group-level analyses of these outcome variables allow us to make inferences regarding the presence of EEG data patterns that differ across conditions, as well as the aspects of EEG data (features) that differ across those conditions.
 
 
+## Decoding performance measures
 
+### Classification accuracy:
 
-## Group-level analysis of decoding performance
+Classification accuracy is the outcome variable when using support vector classification, and is defined as **the percentage of test set items that were correctly predicted** by a trained classifier.
+For example, say that you trained a classifier to discriminate between correct and incorrect task responses using epochs of EEG data, and then presented your trained classifier with 10 EEG data epochs (the test set) to classify as correct or incorrect.
+If the classifier correctly predicts the correct/incorrect labels of 7/10 trials, then it has attained 70% accuracy on this test set.
 
+Classification accuracies for a single subject in DDTBOX are averaged over cross-validation steps and decoding analysis repetitions. 
+This is because individual training/test set combinations can yield highly variable classification accuracies; averaging over many decoding attempts can allow more stable estimates of the true classification accuracy.
 
-### Decoding accuracy:
-- Percentage of test set exemplars correctly classified.
+To test whether there are discriminable patterns of EEG activity across conditions, classification accuracy scores are often tested against a theoretical chance level.
+For example, when discriminating between two conditions the theoretical chance decoding accuracy is 50%. 
+This is based on the assumption that when the classifier is 'just guessing' then it would correctly classify the test set exemplars 50% of the time.
+In general, the theoretical chance level (in percent accuracy) is 100 divided by the number of conditions.
 
+A potentially stricter test is to compare the classifier accuracy scores against results of decoding using randomly-shuffled condition labels (known as the permutation decoding results). 
+Any uneven distributions in category labels (e.g. when one category happens to be over-represented in the data) and other potential biases also affect the shuffled-label analyses, which can help avoid false-positive results due to these biases.
 
 ### SVR performance
 
-- Z-transformed correlation coefficients between predicted and actual labels in test data set exemplars
+Support vector regression differs to classification in that continuous variables can be used as condition labels,.
+For example, a condition label could be a reaction time of 342.7ms or a stimulus valence rating of 4.89.
+In these cases DDTBOX evaluates the performance of the classifier by calculating **the correlation coefficient between the predict and actual condition labels** in the test set.
+If the EEG data epochs contain some information related to the values of the condition labels, then we would expect to find the predicted labels to be positively associated with the actual labels in the test set.
 
-*Note: Try running an SVR analysis and see how the toolbox handles this data.*
+DDTBOX calculates z-standardised correlation coefficients (using a Fisher transformation) during decoding and these are used for group-level analyses. 
+The z-standardised coefficients give very similar results to unstandardised coefficients, *TODO: clearly state why we use z-standardised correlation coefficients*
 
-*Explain how data are organised for group-level analyses*
+When performing inference testing on group-level SVR performance, theoretical chance is set at zero (i.e. no relationship between predicted and actual labels).
+Testing against the permutation distribution is also available, as described in the section on classification accuracy.
 
-*Note: Do the problems with group-level inference testing also apply to SVR outcome measures in the same way?*
+## Group-level testing of decoding performance
 
-
-*Explain how data are organised for group-level analyses*
+There are two group-level analysis methods offered by DDTBOX. 
+The first uses t tests to compare the classification accuracy or SVR performance against theoretical chance or the permutation decoding results distribution.
+The second method, developed by Carsten Allefeld et al. is based on the minimum statistic and includes an estimate of the number of subjects in the sample that show above-chance decoding performance.
 
 ### Limitations of current methods of group-level inference testing
 
@@ -44,18 +59,19 @@ Instead, these group-level tests provide inferences related to the global null, 
 For a more comprehensive explanation see the abovementioned paper by Allefeld et al. (2016).
 
 The question of whether there are some subjects for which there are different patterns of EEG data across conditions may still relevant for your experimental hypotheses and broader research questions. 
-However, the limitations noted above should be considered when interpreting your results.
+However, the limitations noted above should be considered when interpreting your results with regard to the broader population.
 One group-level analysis method offered by DDTBOX, developed by Allefeld et al. (2016), also offers estimates of population prevalence (i.e. the proportion of subjects likely to show above-chance decoding results) in addition to tests of the global null hypothesis.
-
-
-
 
 
 ### Group-level analyses using t tests
 
-*Describe hierarchical structure and data aggregation*
+To perform group-level analyses, DDTBOX first calculates the mean decoding and permutation decoding accuracy scores (across all cross-validation steps and analysis repetitions) for each subject. 
+This is done for each time window chosen for statistical analysis. 
+Group-level t tests are then performed using by comparing the decoding accuracy scores against theoretical chance (i.e. a single-sample test) or against the permutation decoding results (a paired-samples test) for each selected time window.
 
-*Highlight current problem with group-level statistical inference testing, and restriction to test for the global null*
+Group-level testing is usually done on many time windows, necessitating a correction for multiple comparisons.
+DDTBOX includes several multiple comparisons correction methods. Some of these methods can exploit aspects of the EEG signal to provide adequate error rate control while being much more sensitive to detect true effects compared to, for example, the Bonferroni correction.
+See the [Correcting for Multiple Comparisons](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons) page for a list of available methods and more informaton on error rate control.
 
 #### Robust statistical inference tests
 
@@ -63,6 +79,7 @@ Analyses in DDTBox can also be performed using the paired-samples version of Yue
 Paired-samples t tests can perform poorly (especially with regard to variance estimates) when the data distribution is not Gaussian/normal or when there are outliers.
 Yuen's t test generally performs well under normality, but can guard against problems caused by non-Gaussian data distributions.
 For an accessible introduction to robust statistical methods see [Wilcox (2012)](http://www.sciencedirect.com/science/book/9780123869838).
+We ask that you cite [Yuen (1974)](dx.doi.org/10.1093/biomet/61.1.165) when using this robust inference test.
 
 
 ### Group-level analyses using the minimum statistic method
@@ -74,8 +91,25 @@ For an accessible introduction to robust statistical methods see [Wilcox (2012)]
 
 ### Performing other types of group-level analyses (advanced)
 
-*Include where the data are stored in DDTBOX results files, so that users can do their own analyses*
+For other types of analyses (for example analyses of single subject data) it is easy to extract decoding accuracy or SVR performance scores from DDTBOX decoding results files.
+First, load a single subject dataset into MATLAB. 
+Decoding results measures are organised as follows:
 
+- Decoding accuracy/SVR performance
+
+`RESULTS.prediction_accuracy{1,1}{time window, cross-validation step, analysis repetition number}`
+
+- Permutation decoding accuracy/SVR performance
+
+`RESULTS.perm_prediction_accuracy{1,1}{time window, cross-validation step, analysis repetition number}`
+
+- Mean decoding accuracy
+
+`RESULTS.subj_acc(time window)`
+
+- Mean permutation decoding accuracy
+
+`RESULTS.subj_perm_acc(time window)`
 
 
 ## Plotting and interpreting the decoding accuracy results
@@ -83,8 +117,6 @@ For an accessible introduction to robust statistical methods see [Wilcox (2012)]
 *This section shows examples of individual- and group-level results, along with a guide for interpreting the plots.*
 
 DDTBox uses paired-samples t tests for analyses, however an advanced user can perform other statistical tests on the data.
-
-*Describe the structure and location of the DDTBOX classification accuracy decoding results, so that users can perform their own statistical inference tests outside of the DDTBOX analysis functions if desired.*
 
 
 ## Feature weights analyses
