@@ -4,10 +4,13 @@ A script for doing this called `make.m` is provided with LIBSVM and LIBLINEAR wi
 The script `make.m` will not run properly unless you have a MATLAB-supported compiler installed. 
 Here is a [list of supported compilers](https://au.mathworks.com/support/sysreq/previous_releases.html) for recent MATLAB releases.
 
-Here are some free compilers available for different platforms:
+Here are some free MATLAB-supported compilers available for different operating systems:
 
-- Windows: 
+- Windows: [MinGW](http://www.mingw.org/)
 - Mac: [Xcode](https://developer.apple.com/xcode/).
-- Linux: 
+- Linux: [GCC](https://gcc.gnu.org/)
+
+Once you have installed your compiler, you may need to set this as the default MATLAB compiler.
+You can do this through the command `mex -setup`.
 
 Once you have compiled your .mex files, add the directory containing these files to the MATLAB search path.

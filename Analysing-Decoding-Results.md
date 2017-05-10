@@ -1,5 +1,5 @@
 
-*Note: Go through the list of group-level analysis settings and see if they are all described in this section*
+*Note: Go through the list of group-level analysis settings and see if they are all described in this section. This has already been done in relationt to group-level t tests*
 
 ## Overview of group-level analyses in DDTBOX
 
@@ -33,13 +33,11 @@ Any uneven distributions in category labels (e.g. when one category happens to b
 
 ### SVR performance
 
-Support vector regression differs to classification in that continuous variables can be used as condition labels,.
+Support vector regression differs to classification in that continuous variables can be used as condition labels.
 For example, a condition label could be a reaction time of 342.7ms or a stimulus valence rating of 4.89.
 In these cases DDTBOX evaluates the performance of the classifier by calculating **the correlation coefficient between the predict and actual condition labels** in the test set.
-If the EEG data epochs contain some information related to the values of the condition labels, then we would expect to find the predicted labels to be positively associated with the actual labels in the test set.
-
-DDTBOX calculates z-standardised correlation coefficients (using a Fisher transformation) during decoding and these are used for group-level analyses. 
-The z-standardised coefficients give very similar results to unstandardised coefficients, *TODO: clearly state why we use z-standardised correlation coefficients*
+DDTBOX then calculates Fisher z-transformed correlation coefficients (using a [Fisher transformation](https://en.wikipedia.org/wiki/Fisher_transformation)) during decoding and these are used for group-level analyses.
+If the EEG data epochs contain some information related to the values of the condition labels, then we would expect to find the predicted labels to be positively associated with the actual labels in the test set. 
 
 When performing inference testing on group-level SVR performance, theoretical chance is set at zero (i.e. no relationship between predicted and actual labels).
 Testing against the permutation distribution is also available, as described in the section on classification accuracy.
@@ -50,17 +48,23 @@ There are two group-level analysis methods offered by DDTBOX.
 The first uses t tests to compare the classification accuracy or SVR performance against theoretical chance or the permutation decoding results distribution.
 The second method, developed by Carsten Allefeld et al. is based on the minimum statistic and includes an estimate of the number of subjects in the sample that show above-chance decoding performance.
 
+For both methods, DDTBOX performs group-level tests for each time window, from the beginning of the epoch until the last time window selected for analyses.
+When running group-level analyses, DDTBOX will automatically calculate the number of available time windows.
+You will then be prompted (in the MATLAB command line) to enter the last time window to include in group-level analyses.  
+
 ### Limitations of current methods of group-level inference testing
 
 An important issue relating to group-level inference testing of decoding accuracies was recently raised by [Allefeld et al. (2016)](dx.doi.org/10.1016/j.neuroimage.2016.07.040). 
-They show that applying group-level t tests to decoding accuracies derived from decoding of single subject datasets does not provide information that can be used to make inferences about the population.
-This is because the true values of 'information-like' measures such as decoding accuracy cannot be below chance (unless the classifier consistently predicts the wrong conditions, which usually indicates systematic differences between training and test datasets, or problems with how the decoding analyses were run).
-Instead, these group-level tests provide inferences related to the global null, or the hypothesis that there is no effect in any tested subjects in the sample.
+They show that applying group-level t tests to decoding accuracies derived from decoding of single subject datasets does not provide information that can be used to make inferences about whether the presence of decodable information is typical for the studied population.
+This is because the true values of 'information-like' measures such as decoding accuracy cannot be below chance.mInstead, these group-level tests provide inferences related to the global null, or the hypothesis that there is no effect in any tested subjects in the sample.
 For a more comprehensive explanation see the abovementioned paper by Allefeld et al. (2016).
 
+Note that true decoding accuracy values below theoretical chance may be possible when doing cross-condition decoding, depending on the relationship between the data in the training and test conditions.
+In many other situations, it may indicate problems with your data, for example when subsets of the training and test data come from different underlying distributions.
+
 The question of whether there are some subjects for which there are different patterns of EEG data across conditions may still relevant for your experimental hypotheses and broader research questions. 
-However, the limitations noted above should be considered when interpreting your results with regard to the broader population.
-One group-level analysis method offered by DDTBOX, developed by Allefeld et al. (2016), also offers estimates of population prevalence (i.e. the proportion of subjects likely to show above-chance decoding results) in addition to tests of the global null hypothesis.
+However, the limitations noted above should be considered when interpreting your results with regard to whether the investigated effect is typical within the population.
+A method based on the minimum statistic in Allefeld et al. (2016) is implemented in DDTBOX, and also offers estimates of lower bounds of population prevalence (i.e. the lower bound for the proportion of subjects likely to show above-chance decoding results) in addition to tests of the global null hypothesis.
 
 
 ### Group-level analyses using t tests
@@ -81,13 +85,105 @@ Yuen's t test generally performs well under normality, but can guard against pro
 For an accessible introduction to robust statistical methods see [Wilcox (2012)](http://www.sciencedirect.com/science/book/9780123869838).
 We ask that you cite [Yuen (1974)](dx.doi.org/10.1093/biomet/61.1.165) when using this robust inference test.
 
+#### Accessing the results of group-level t tests
+
+Results of group-level analyses are saved in MATLAB data files prefixed with the study name followed by GROUPRES, for example `MYSTUDY_GROUPRES`.
+You can access these results for creating your own custom plots of decoding results, or for further analyses.
+The results of statistical analyses are organised as described below, and are all contained within the structure `RESULTS.RES`.  
+
+Group-level estimates of decoding accuracy or SVR performance.
+The type of data saved here will depend on your choice of estimator for plotting the results (mean, trimmed mean or median).  
+`RESULTS.RES.mean_subj_acc(time window)`
+`RESULTS.RES.trimmean_subj_acc(time window)`
+`RESULTS.RES.median_subj_acc(time window)`
+
+Standard errors of decoding results across subjects  
+`RESULTS.RES.se_subj_acc(time window)`
+
+p-values from each hypothesis test.
+Please note that p-values will be corrected when applying the strong FWER control permutation test (Blair-Karniski method, as described in the Multiple comparisons corrections section)  
+`RESULTS.RES.p_ttest(time window)`
+
+t values from each hypothesis test  
+`RESULTS.RES.t_ttest(time window)`
+
+
+Null hypothesis test results (uncorrected for multiple comparisons)  
+`RESULTS.RES.h_ttest_uncorrected(time window)`
+
+Null hypothesis test results (corrected for multiple comparisons)  
+`RESULTS.RES.h_ttest(time window)`
+
+Other outputs may also be saved in `RESULTS.RES`, depending on the chosen method of multiple comparisons correction. These are summarised in the [Correcting for Multiple Comparisons](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons) page.
+
 
 ### Group-level analyses using the minimum statistic method
 
-*Describe hierarchical structure and data aggregation*
+This method is described in [Allefeld et al. (2016](dx.doi.org/10.1016/j.neuroimage.2016.07.040) and the implementation in DDTBOX is adapted from code in Carsten Allefeld's [prevalence-permtation Github repository](https://github.com/allefeld/prevalence-permutation).
+We ask that you cite their paper when using this method.
 
-*Describe problem of group-level inference testing and the global null. State how this method may help alleviate the problem*
+This group-level analysis method offers tests of the global null (the hypothesis that there is no decodable information for any subject in the sample), as well as lower bound estimates of the prevalence of decodable information in the population (i.e. what proportion of subjects are likely to show differences in multivariate patterns across conditions).
+The lower bound prevalence estimate is the lower bound of a one-sided 95% confidence interval (or X% confidence interval depending on the chosen alpha level) rather than a point estimate (such as the mean population prevalence).
+This means that, we can use the method to generate *information prevalence time courses* by analysing results over multiple decoding time windows.
+This method can also overcome some problems with t tests relating to distributions of decoding accuracy measures across the sample. 
 
+The theoretical justification for this approach can be found in their paper. The algorithm is briefly described here in order to explain how adjustable parameters in DDTBOX affect these analyses.
+
+The algorithm follows these steps:
+
+1) For each subject, classification accuracy (or SVR performance) is calculated for each analysis time window. 
+This is done by averaging over all cross-validation steps and analysis repetitions.
+Classification accuracy/SVR performance is also calculated for each permutation analysis repetition, by averaging over cross-validation steps within that analysis.
+Decoding results of the observed (non-permutation) data are included in the permutation set, and regarded as the first permutation for each subject.
+
+2) The minimum classification accuracy/SVR correlation (i.e. the minimum statistic) across subjects is calculated for each time window used in decoding analyses of the observed (non-permutation) data. 
+The minimum statistic is also calculated for `P2` second-level permutations. 
+A second-level (i.e. group-level) permutation is generated by randomly-selecting results from a single permutation within each subject. 
+
+There are `n_within_subject_permutations ^ n_subjects` possible second-level permutations.
+The number of second-level permutations to generate is controlled by the `P2` setting in the group-level analyses configuration script. 
+This `P2` is greater or equal to the number of possible second-level permutations, then all possible permutations will be generated.
+If `P2` is less than this (e.g. when generating the full range of permutations is not computationally feasible) then `P2` permutations will be generated using monte-carlo estimation. 
+
+3) The p-value for the test of the global null for each time window is calculated as the proportion of minimum statistics from second-level permutations that are larger than or equal to the minimum statistic from the observed data in that time window. 
+For example, if 2% of the minimum statistics from second-level permutations are larger or equal to the minimum statistic for the actual (non-permutation) decoding results, then p = 0.02. 
+
+As the lowest possible p-value for this test is `1 / P2` it is generally good to generate a large number of second-level permutations. 
+
+4) To correct for multiple comparisons across time windows (one time window = one test) we use a method described by [Nicholls & Holmes (2001)](dx.doi.org/10.1002/hbm.1058). 
+This method is also similar to the method in DDTBOX for correcting for multiple comparisons across t tests, developed by [Blair & Karniski (1993)](dx.doi.org/10.1111/j.1469-8986.1993.tb02075.x), as also described in the section on [Correcting for Multiple Comparisons](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons). 
+
+For each of `P2` second-level permutations, we calculate the minimum statistic for all time windows, for each second-level permutation.
+We then find the maximum of these minimum statistics across all time windows within each second-level permutation.
+For example, let's say that we have 10 second-level permutations for each time window.
+We can create a vector of minimum statistics over all time windows for second level permutation number 1, and find the largest minimum statistic. 
+We then do the same across time windows for second level permutation number 2, and repeat this until we have obtain maximum values for each second-level permutation.
+
+We then compare the minimum statistics from the actual (non-permutation) data at each time window against the distribution of these maximum values. 
+P-values are calculated as the proportion of these maximum values that are greater or equal to the minimum statistic from the observed (non-permutation) decoding results. 
+
+5) So far we have only tested the global null, that is that the proportion of the sample showing decodable information equals zero.
+We can test against different values of this null (e.g. proportion ≤ 0.1, proportion ≤ 0.2) and find the largest population proportion value in which this null hypothesis is rejected. 
+This is our estimate of the lower bound of the population prevalence, or the lower end of a one-sided confidence interval for the proportion of the population likely to show decodable information. 
+
+Please note that the maximum possible estimate of this lower bound is determined by N (the number of subjects in the sample) and P2 (the number of second-level permutations), as shown in the table below. 
+This maximum possible estimate of the lower bound increases with P2 (even with the same N), so it is desirable to generate a very large number of second-level permtuations.
+The maximum number of P2 second-level permutations is limited by the number of available first-level permutations P1 for each subject (max P2 = P1 ^ N). 
+Because of this, it is advisable to run many permutation test repetitions in your decoding analyses.
+
+**Maximum possible lower bound estimates by N and P2**
+
+|  N      |  10  |  20  |  30  | 100  | 1000 |
+|  P2     | ---- | ---- | ---- | ---- | ---- |
+| 1000    | .481 | .524 | .538 | .558 | .565 |
+| 10000   | .570 | .623 | .641 | .665 | .674 |
+| 100000  | .621 | .682 | .702 | .729 | .739 |
+| 1000000 | .654 | .721 | .742 | .771 | .782 |
+
+
+#### Accessing the results derived from the minimum statistic method
+
+*Briefly describe how outputs of minstat test results are saved so that users can do custom plotting*
 
 ### Performing other types of group-level analyses (advanced)
 
@@ -147,7 +243,7 @@ For example, in support vector classification a positive feature weight for feat
 A negative feature weight may instead indicate that low values of feature X are associated with condition Y. 
 In both cases, feature X contains information that can be used to discriminate between conditions.
 
-These absolute feature weights (averaged over all cross-validation steps and decoding analysis repetitions) are then z-standardised across features to obtain a measure of the importance of each feature relative to the other features.
+These absolute feature weights (averaged over all cross-validation steps and decoding analysis repetitions) are then z-scored across features to obtain a measure of the importance of each feature relative to the other features.
 Group-level t tests are then performed on the z-standardised feature weights at each channel, to see if these are larger than zero.
 Features correspond to electrodes in DDTBOX, and so group-level analyses test whether any electrodes are consistently associated with relatively large feature weights across participants.
 
