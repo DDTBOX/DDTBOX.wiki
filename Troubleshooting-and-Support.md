@@ -1,7 +1,20 @@
+## Common Issues
 
+**1.** *MATLAB crashes during decoding analyses when attempting to call the svmtrain function*
+
+Some versions of MATLAB (from 2013a onwards) include a function in the Statistics and Machine Learning Toolbox called `svmtrain.m`. 
+DDTBOX calls a function in LIBSVM which is also named svmtrain.
+On some computers MATLAB will select the svmtrain function from the statistics toolbox instead of the one from LIBSVM, causing MATLAB to crash while running decoding analyses.
+You can check which svmtrain function MATLAB uses by entering `which svmtrain` into the command line. 
+
+To fix this you can move the folder containing LIBSVM functions to the top of the MATLAB search path.
+Click on the "Set Path" button under the "Home" tab which will load the list of MATLAB search paths.
+Select the path ending with `DDTBOX/libsvm3.17/matlab/` and then click "Move to Top".
+Remember to save your search paths if you will use DDTBOX decoding functions across multiple sessions.
+
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/LIBSVM-matlab-path.png)
 
 ## Frequently asked questions
-
 
 
 
