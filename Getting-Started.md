@@ -30,8 +30,22 @@ LIBLINEAR often performs support vector classification and regression much faste
 Some more information on the differences between LIBSVM and LIBLINEAR can be found [here](https://www.csie.ntu.edu.tw/~cjlin/liblinear/index.html).
 We recommend that beginners first use LIBSVM with DDTBOX before using LIBLINEAR.
 
+Some versions of MATLAB (from 2013a onwards) include a function in the Statistics and Machine Learning Toolbox called `svmtrain.m`. 
+DDTBOX calls a function in LIBSVM which is also named svmtrain.
+On some computers MATLAB will select the svmtrain function from the statistics toolbox instead of the one from LIBSVM, causing MATLAB to crash while running decoding analyses.
+
+To fix this you can move the folder containing LIBSVM functions to the top of the MATLAB search path.
+Click on the "Set Path" button under the "Home" tab which will load the list of MATLAB search paths.
+Select the path ending with `DDTBOX/libsvm3.17/matlab/` and then click "Move to Top".
+Remember to save your search paths if you will use DDTBOX decoding functions across multiple sessions.
+
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/LIBSVM-matlab-path.png)
+
+
 
 ## Preparing your data for decoding in DDTBox
+
+*TODO: Also mention that DDTBOX can be arranged in the form of a structure, as used for the flanker data in the tutorial dataset.*
 
 The next step is to organise your data so that it can be read by DDTBOX. 
 How you do this will depend on your EEG preprocessing and analysis software, or the type of data you will be decoding (if not using EEG data). 
