@@ -21,18 +21,31 @@ Remember to save your search paths if you will use DDTBOX decoding functions acr
 
 
 
-## Contact information
+## The DDTBOX mailing list
 
-_Set up an email account for dvelopers of the toolbox, and a mailing list for bugs and announcements. Would a gmail address suffice for the toolbox?_
+We have set up a moderated mailing list for DDTBOX-related announcements, as well as discussion of the DDTBOX and MVPA methods.
+You can subscribe at [freelists.org](https://www.freelists.org/list/ddtbox) or by emailing `ddtbox-request <at> freelists.org`.
+Once subscribed, you can post to this list by emailing `ddtbox <at> freelists.org`.
+All posts are screened by a moderator for appropriateness. 
 
 ## How to ask questions and report bugs
 
+To ask a question please subscribe to the [DDTBBOX mailing list](https://www.freelists.org/list/ddtbox) and post your question there, so that the community of DDTBOX users can benefit from discussion of the issue.
 
+If you encounter a bug, please first read the Matlab command line error messages to determine whether you may be able to solve the problem yourself.
+To report bugs please use the [DDTBOX Issue Tracker](https://github.com/DDTBOX/DDTBOX/issues) on our Github page.
+Please provide a detailed description of the bug, including the conditions in which it has been found, and the versions of MATLAB and any toolboxes that may have interacted with DDTBOX. 
 
 ## Contributing to DDTBox
 
-To make modifications to DDTBox you can [fork the repository](https://help.github.com/articles/fork-a-repo/) which creates a separate copy of the repository. 
+User-contributed features and extensions to DDTBOX are welcome and encouraged.
+If you plan to add a new feature, please first include a description of your proposed feature to the [DDTBOX Issue Tracker](https://github.com/DDTBOX/DDTBOX/issues).
+This helps us coordinate development and ensure that multiple groups are not working independently on the same feature.
+
+To make modifications to DDTBOX you can [fork the repository](https://help.github.com/articles/fork-a-repo/) and make the changes to your forked copy. 
+Once you have made your changes you can submit a pull request, which will be reviewed by the core developers.
+When submitting a pull request, please include a detailed description of your new feature and changes to the code. 
+Please also ensure that the code runs without errors before submitting your pull request.
 
 If you have identified and fixed a bug, please submit a [pull request](https://help.github.com/articles/about-pull-requests/) with detailed information about the bug and what you have done to fix it. 
-
-If you are interested in adding a new feature to the toolbox, this can be done by forking the repository and submitting a pull request, with a detailed description of your new feature. Please also email the developers at _______ beforehand (to ensure that multiple people are not developing the same feature).
+Please log a description of the bug in the [DDTBOX Issue Tracker](https://github.com/DDTBOX/DDTBOX/issues) beforehand, so that we can be aware of the issue and notify users.

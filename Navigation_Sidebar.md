@@ -22,9 +22,11 @@
 
 [**11. Tutorial: Analysing and plotting decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Analysing-and-Plotting-Decoding-Results)
 
-[**12. MVPA resources and advice**](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Resources-and-Advice)
+[**MVPA resources and advice**](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Resources-and-Advice)
 
-[**13. Troubleshooting and support**](https://github.com/DDTBOX/DDTBOX/wiki/Troubleshooting-and-Support)
+[**Troubleshooting and support**](https://github.com/DDTBOX/DDTBOX/wiki/Troubleshooting-and-Support)
+
+[**The DDTBOX mailing list**](https://github.com/DDTBOX/DDTBOX/wiki/The-DDTBOX-Mailing-List)
 
 [**(Advanced) DDTBOX code structure**](https://github.com/DDTBOX/DDTBOX/wiki/DDTBOX-Code-Structure)
 

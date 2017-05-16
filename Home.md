@@ -9,15 +9,12 @@ This documentation explains the main features of the Decision Decoding ToolBox (
 [**1. Introduction to DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Introduction-to-DDTBOX)
 
 - The Decision Decoding ToolBox (DDTBox)
-
 - Analyses supported by DDTBOX
-
 - External dependencies
 
 [**2. Getting started**](https://github.com/DDTBOX/DDTBOX/wiki/Getting-Started)
 
 - Installing and configuring DDTBox
-
 - Preparing your data for decoding in DDTBox
 
 [**3. Multivariate decoding methods**](https://github.com/DDTBOX/DDTBOX/wiki/Multivariate-Decoding-Methods)
@@ -43,17 +40,19 @@ This documentation explains the main features of the Decision Decoding ToolBox (
 
 [**11. Tutorial: Analysing and plotting decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Analysing-and-Plotting-Decoding-Results)
 
-[**12. MVPA resources and advice**](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Resources-and-Advice)
+[**MVPA resources and advice**](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Resources-and-Advice)
 
 - Examples of MVPA on EEG data using DDTBox
 - Advice on running multivariate pattern classification/regression analyses
 
-[**13. Troubleshooting and support**](https://github.com/DDTBOX/DDTBOX/wiki/Troubleshooting-and-Support)
+[**Troubleshooting and support**](https://github.com/DDTBOX/DDTBOX/wiki/Troubleshooting-and-Support)
 
 - Frequently asked questions
 - Contact information
 - How to ask questions and report bugs
 - Contributing to DDTBox
+
+[**The DDTBOX mailing list**](https://github.com/DDTBOX/DDTBOX/wiki/The-DDTBOX-Mailing-List)
 
 [**(Advanced) DDTBOX code structure**](https://github.com/DDTBOX/DDTBOX/wiki/DDTBOX-Code-Structure)
 
