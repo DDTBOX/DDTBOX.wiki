@@ -1,71 +1,112 @@
 # DDTBox Documentation and Tutorials
 
-Welcome to the DDTBox wiki!
+Welcome to the DDTBOX wiki!
 
-This documentation explains the main features of the Decision Decoding ToolBox (DDTBox) and how this toolbox can be used to perform multivariate pattern analyses (MVPA) on EEG and other data. The documentation contains explanations and tutorials for those who want to use MVPA on their data. Advanced sections contain information about the code structure for those who would like to perform nonstandard analyses or add new features to the toolbox. 
+This documentation explains the main features of the Decision Decoding ToolBOX (DDTBOX) and how this toolbox can be used to perform multivariate pattern analyses (MVPA) on EEG and other data. The documentation contains explanations and tutorials for those who want to use MVPA on their data. Advanced sections contain information about the code structure for those who would like to perform nonstandard analyses or add new features to the toolbox. 
 
 ## Contents
 
 [**1. Introduction to DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Introduction-to-DDTBOX)
 
-- The Decision Decoding ToolBox (DDTBox)
-- Analyses supported by DDTBOX
+- The Decision Decoding ToolBOX (DDTBOX)
 - External dependencies
 
 [**2. Getting started**](https://github.com/DDTBOX/DDTBOX/wiki/Getting-Started)
 
-- Installing and configuring DDTBox
-- Preparing your data for decoding in DDTBox
+- What is DDTBOX, and what does it do?
+- Installing and configuring DDTBOX
+- Setting up LIBSVM and LIBLINEAR
+- Preparing your data for decoding in DDTBOX
+- Creating a channel locations file
 
 [**3. Multivariate decoding methods**](https://github.com/DDTBOX/DDTBOX/wiki/Multivariate-Decoding-Methods)
 
-- _Update these once I have reorganised this section_
+- An overview of MVPA in DDTBOX
+- Decoding approaches for EEG data
 
 [**4. Configuring DDTBOX for decoding**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Decoding)
 
-- How DDTBox handles and stores configuration settings
-- List of configuration settings for decoding
+- The decoding configuration script
+- List of configurable settings for decoding
+- SVM backend flags (advanced)
 
 [**5. Tutorial: Decoding epoched EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data)
 
+- The tutorial dataset
+- The decoding approach
+- Step 1: Converting data for use with DDTBOX
+- Step 2: Create a decoding configuration script
+- Step 3: Run the decoding analyses
+
 [**6. Tutorial: Decoding non-EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Non-EEG-Data)
+
+*TODO: Decide whether we will include this section for the first release*
 
 [**7. Analysing decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results)
 
+- Overview of group-level analyses in DDTBOX
+- Decoding performance measures
+- Group-level testing of decoding performance
+
 [**8. Feature weights analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weights-Analyses)
+
+- What are SVM feature weights?
+- Group-level analyses of feature weights
+- Corrections for multiple comparisons
+- Custom analyses of feature weights (advanced)
 
 [**9. Plotting and interpreting your decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Plotting-And-Interpreting-Your-Decoding-Results)
 
+*Still to complete*
+
 [**10. Configuring DDTBOX for group level analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Group-Level-Analyses)
+
+- List of configurable settings for group-level analyses
 
 [**11. Tutorial: Analysing and plotting decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Analysing-and-Plotting-Decoding-Results)
 
+- Tutorial overview
+- Step 1: Organise the single subject decoding results and channel information files
+- Step 2: Create a group-level analysis configuration script
+- Step 3: Run group-level analyses and plot the results
+
 [**MVPA resources and advice**](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Resources-and-Advice)
 
-- Examples of MVPA on EEG data using DDTBox
+- Examples of MVPA on EEG data using DDTBOX
 - Advice on running multivariate pattern classification/regression analyses
 
 [**Troubleshooting and support**](https://github.com/DDTBOX/DDTBOX/wiki/Troubleshooting-and-Support)
 
+- Common issues
 - Frequently asked questions
-- Contact information
 - How to ask questions and report bugs
-- Contributing to DDTBox
 
 [**The DDTBOX mailing list**](https://github.com/DDTBOX/DDTBOX/wiki/The-DDTBOX-Mailing-List)
 
 [**(Advanced) DDTBOX code structure**](https://github.com/DDTBOX/DDTBOX/wiki/DDTBOX-Code-Structure)
 
+- Decoding/MVPA functions
+- Group-level analysis functions
+
 [**(Advanced) DDTBOX Backends**](https://github.com/DDTBOX/DDTBOX/wiki/Backends)
 
+- LIBSVM
+- LIBLINEAR
+- MATLAB Backend
+
 [**(Advanced) Contributing to DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Contributing-to-DDTBOX)
+
+- New features and extensions
+- Bugfixes
 
 [**(Extra) Preprocessing EEG data for MVPA**](https://github.com/DDTBOX/DDTBOX/wiki/Preprocessing-EEG-Data-For-MVPA)
 
 [**(Extra) Correcting for multiple comparisons**](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons)
 
-- Why correct for multiple tests?
+- Why do we need to correct for multiple tests?
 - Types of error rate control
+- Multiple comparisons correction methods in DDTBOX
+- Comparing multiple comparisons correction methods
 
 [**Features under development (watch this space!)**](https://github.com/DDTBOX/DDTBOX/wiki/Features-Under-Development)
 
