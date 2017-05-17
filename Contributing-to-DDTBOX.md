@@ -1,7 +1,7 @@
 ## New features and extensions
 
 User-contributed features and extensions to DDTBOX are welcome and encouraged.
-If you plan to add a new feature, please first include a description of your proposed feature to the [DDTBOX Issue Tracker](https://github.com/DDTBOX/DDTBOX/issues).
+If you would like to request or add a new feature, please first include a description of the proposed feature to the [DDTBOX Issue Tracker](https://github.com/DDTBOX/DDTBOX/issues).
 This helps us coordinate development and ensure that multiple groups are not working independently on the same feature.
 
 To make modifications to DDTBOX you can [fork the repository](https://help.github.com/articles/fork-a-repo/) and make the changes to your forked copy. 

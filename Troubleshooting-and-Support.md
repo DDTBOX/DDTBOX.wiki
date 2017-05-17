@@ -24,6 +24,7 @@ Remember to save your search paths if you will use DDTBOX decoding functions acr
 ## How to ask questions and report bugs
 
 To ask a question please subscribe to the [DDTBOX mailing list](https://www.freelists.org/list/ddtbox) and post your question there, so that the community of DDTBOX users can benefit from discussion of the issue.
+If you would like to request a new feature, please provide a detailed description of the feature using the [DDTBOX Issue Tracker](https://github.com/DDTBOX/DDTBOX/issues).
 
 If you encounter a bug, please first read the Matlab command line error messages to determine whether you may be able to solve the problem yourself.
 To report bugs please use the [DDTBOX Issue Tracker](https://github.com/DDTBOX/DDTBOX/issues) on our Github page.

@@ -111,3 +111,5 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 [**Features under development (watch this space!)**](https://github.com/DDTBOX/DDTBOX/wiki/Features-Under-Development)
 
 [**Release history**](https://github.com/DDTBOX/DDTBOX/wiki/Release-history)
+
+[**Glossary**](https://github.com/DDTBOX/DDTBOX/wiki/Glossary)

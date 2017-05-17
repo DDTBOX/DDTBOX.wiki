@@ -25,7 +25,7 @@ _Describe classification approach and supervised learning. Describe the focus on
 
 *Define conditions. These could be experimental trial types, such as the stimulus type, or the participant response (correct/incorrect etc.)*
 
-*Note: Can DDTBOX do multi-class classification?*
+*Note: Describe multi-class classification and how this is handled in DDTBOX. May need to specify the flags to use with LIBSVM to do multi-class classification*
 
 *Explain how accuracy is calculated for SVM classification*
 
