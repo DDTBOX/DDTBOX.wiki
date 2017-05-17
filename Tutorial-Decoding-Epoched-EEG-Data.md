@@ -1,6 +1,6 @@
 ## The tutorial dataset
 
-The dataset for this tutorial is from an experiment by [Bode & Stahl (2014)](dx.doi.org/10.1016/j.biopsycho.2014.10.002) and is available [here]() *TODO: Upload the dataset and and link to it here. Include link on home page and navigation sidebar*. 
+The dataset for this tutorial is from the experiment described in [Bode & Stahl (2014)](dx.doi.org/10.1016/j.biopsycho.2014.10.002) and is available [here]() *TODO: Upload the dataset and and link to it here. Include link on home page and navigation sidebar*. 
 Experiment methods and EEG data are described as relevant to this tutorial; for further information please see their original publication. 
 
 Their experiment employed a digit flanker task while recording EEG data.
@@ -16,7 +16,7 @@ Characteristics of the epoched EEG dataset are as follows:
 - Data are from 61 scalp channels, referenced against the left mastoid at recording
 - Sample rate 500Hz
 - Low-pass filter (70Hz) applied during recording; no filtering performed offline
-- Epoched from -400ms to +400ms from response onset
+- Epoched from -500ms to +400ms from response onset
 - Epochs baseline-corrected to the average amplitude of the 100ms prestimulus interval for each trial
 - Epochs with amplitudes of ≥100µV at any channel were excluded from analyses
 - Current source density (CSD) estimates were derived from the EEG data and used for decoding analyses
@@ -27,14 +27,13 @@ The aim of the experiment in Bode & Stahl (2014) was to identify the earliest ti
 To do this the EEG epochs were sorted into two sets, based on whether the response was correct or an error. 
 This was done for congruent (flankers associated with same response as target, e.g. 575) and incongruent (flankers associated with opposite response, e.g. 272) conditions separately.
 For each trial type (congruent and incongruent) they used SVM classification based on spatiotemporal patterns of EEG data to discriminate between correct and error response trials.
-For decoding analyses in this tutorial we will only use data from congruent trials.
+For decoding analyses in this tutorial we will use data pooled across congruent and incongruent conditions.
 
 To assess the times at which decodable information was present in the EEG signal, decoding analyses were performed on a series of non-overlapping 10ms time windows of EEG data.
-For example, the first decoding time window spanned -400 to -392ms from response onset, the second window spanned -390 to -382ms, and so on until the end of the epoch.
+For example, the first decoding time window spanned -500 to -491ms from response onset, the second window spanned -490 to -381ms, and so on until the end of the epoch.
 
 To identify channels that contained information used for decoding, feature weights were also extracted for each channel and timepoint within a decoding window. 
 As spatiotemporal decoding was used, feature weights were averaged across timepoints for each channel for group-level analyses.
-
 
 ## Step 1: Converting data for use with DDTBOX
 
@@ -64,6 +63,8 @@ Next we will need to specify the paths of all single subject datasets relative t
 We will store all of our single subject datasets in one folder named `EEG data` within the `bdir` directory, and label the EEG data files as `sbjX_data` for the Xth participant dataset.
 We can use code comments to label each dataset.
 
+*TODO: Modify with dataset names of final dataset. Perhaps rename the original data files to fit this format*
+
 ```
 sbj_code = {...
 
@@ -86,7 +87,7 @@ So we set:
 ```
 nchannels = 61
 sampling_rate = 500
-pointzero = 400
+pointzero = 500
 ```
 
 *TODO: Check whether we need channel information for the decoding script. If not, then scrap the channel_names_file and chanlocs settings in the decoding configuration script, and update the documentation*
@@ -105,7 +106,7 @@ Once we have specified our two conditions, we can define and name the discrimina
 Our discrimination group will compare condition 1 (correct responses) against condition 2 (errors), so we define: 
 
 ```
-dcg{1} = [1, 3];
+dcg{1} = [1, 2];
 dcg_labels{1} = 'Correct vs. Error'
 ```
 
@@ -143,8 +144,8 @@ display_on = 1
 perm_disp = 1
 ```
 
-Finally, we need to specify the single subject datasets on which we will run decoding analyses. 
-We have ____ *TODO: Fill in correct number once received data* subject datasets, so we will set `sbj_todo = [1:_____]`. *TODO: Fill in once received data* With large numbers of subjects the decoding analyses could take a while, so you could first run one or two subjects to check that DDTBOX is working properly before analysing all subjects.
+Finally, we need to specify the single subject datasets on which we will run decoding analyses.
+We have 5 subject datasets in this tutorial dataset, so we will set `sbj_todo = [1:5]`.
 
 We have defined only one discrimination group for our study, so we specify this by setting `dcgs_for_analyses = [1]`.
 We will not be performing cross-condition decoding, so we can set `cross = 0`.
@@ -153,7 +154,7 @@ We will not be performing cross-condition decoding, so we can set `cross = 0`.
 
 The next step is to run the decoding configuration script containing all of your settings, which also runs the DDTBOX function `decoding_erp`. 
 If all of your settings have been entered correctly and your data files are stored in the locations specified by your `bdir` and `sbj_code` filepaths, then DDTBOX will perform decoding analyses and show the decoding results for each single subject dataset.
- 
+
 If MATLAB cannot find `decoding_erp` or other functions, make sure that the folder containing DDTBOX MALTAB scripts has been added to your search path (see this [MATLAB help page](http://au.mathworks.com/help/matlab/matlab_env/add-remove-or-reorder-folders-on-the-search-path.html) for an tutorial on how to set search paths).
 
 
