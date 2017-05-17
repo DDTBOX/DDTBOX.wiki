@@ -42,7 +42,6 @@ Remember to save your search paths if you will use DDTBOX decoding functions acr
 ![](https://github.com/DDTBOX/DDTBOX/wiki/Images/LIBSVM-matlab-path.png)
 
 
-
 ## Preparing your data for decoding in DDTBox
 
 *TODO: Also mention that DDTBOX can be arranged in the form of a structure, as used for the flanker data in the tutorial dataset.*

@@ -7,7 +7,7 @@
 
 ### Filepaths and locations of subject datasets
 
-#### Explanation
+*Include an explanation of this section*
 
 These settings should be the same as those in the decoding configuration script.
 
@@ -22,7 +22,7 @@ These settings should be the same as those in the decoding configuration script.
 
 ### Selecting subject datasets and discrimination groups for analyses
 
-#### Explanation
+*Include an explanation of this section*
 
 
 #### Adjustable settings
@@ -35,7 +35,7 @@ These settings should be the same as those in the decoding configuration script.
 
 ### EEG dataset information
 
-#### Explanation
+*Include an explanation of this section*
 
 *Explain that channel information files are only needed when analysing temporal decoding or feature weights results and plotting scalp maps*
 
@@ -51,7 +51,7 @@ These settings should be the same as those in the decoding configuration script.
 
 ### Condition and discrimination group (dcg) information
 
-#### Explanation
+*Include an explanation of this section*
 
 #### Adjustable settings
 
@@ -63,11 +63,10 @@ These settings should be the same as those in the decoding configuration script.
 
 ### Group-level analysis and plotting parameters
 
-#### Explanation
+*Include an explanation of this section*
 
 Many of these settings appear in the decoding configuration script, for example `analysis_mode` and `stmode`.
 These should be set to the same values as in the decoding configuration script.
-This is because the saved decoding results filenames include the values of many of these settings.
 
 #### Information about decoding settings
 
@@ -80,18 +79,18 @@ This is because the saved decoding results filenames include the values of many 
 **Temporal decoding analysis options**
 
 - `allchan` --- Select whether to analyse decoding results for all channels
-- `relchan` --- Specify channels to be analysed for temporal decoding results
+- `relchan` --- Specify channels to be analysed for temporal decoding results (if using all channels was not selected)
 
 
 #### Group-level statistical analysis settings
 
 - `pstats` --- Set the critical p-value for null hypothesis significance testing
-- `group_level_analysis` --- Select the group-level analysis method to use. DDTBOX currently supports analyses based on paired-samples t tests, or global null and effect prevalence testing using the minimum statistic.
+- `group_level_analysis` --- Select the group-level analysis method to use. DDTBOX currently supports analyses based on paired-samples t tests, or global null testing and population prevalence estimation using the minimum statistic method.
 
 **If using the method based on the minimum statistic**
 
 - `P2` --- The number of second-level permutations to generate
-- `minstat_multcomp` --- Select whether to correct for multiple comparisons using the maximum statistic multiple comparisons method
+- `minstat_multcomp` --- Select whether to correct for multiple comparisons using the [Nicholls & Holmes (2001)](dx.doi.org/10.1002/hbm.1058) method.
 
 **If using paired-samples t tests**
 
@@ -101,12 +100,12 @@ This is because the saved decoding results filenames include the values of many 
 - `use_robust` --- Select whether to use Student's t or the more robust Yuen's t based on trimmed means and winsorized variances
 - `trimming` --- Percent trimming for the trimmed mean
 
-**T tests multiple comparisons correction options**
+**Multiple comparisons correction options when using t tests**
 
 - `multcompstats` --- Select a correction for multiple comparisons. See the [Correcting for multiple comparisons](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons) page for the full list of options
-- `n_iterations` --- The number of permutation or bootstrap samples derived in resampling-based multiple comparisons correction methods
+- `n_iterations` --- The number of permutation or bootstrap samples generated when using resampling-based multiple comparisons correction methods
 - `ktms_u` --- The u parameter of the KTMS Generalised FWER control procedure
-- `cluster_test_alpha` --- The cluster inclusion threshold used in the cluster-based permutation test.
+- `cluster_test_alpha` --- The cluster inclusion p-value threshold used in the cluster-based permutation test.
 
 **Plotting of group-level decoding accuracy results**
 

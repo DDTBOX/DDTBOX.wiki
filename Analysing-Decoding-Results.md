@@ -27,6 +27,8 @@ In general, the theoretical chance level (in percent accuracy) is 100 divided by
 A potentially stricter test is to compare the classifier accuracy scores against results of decoding using randomly-shuffled condition labels (known as the permutation decoding results). 
 Any uneven distributions in category labels (e.g. when one category happens to be over-represented in the data) and other potential biases also affect the shuffled-label analyses, which can help avoid false-positive results due to these biases.
 
+*TODO: Include description of randomly-chosen permutations for empirical chance distribution*
+
 ### SVR performance
 
 Support vector regression differs to classification in that continuous variables can be used as condition labels.

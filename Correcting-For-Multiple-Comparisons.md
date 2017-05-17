@@ -1,5 +1,7 @@
 _Todo: Describe the multiple comparisons corrections in the Allefeld minimum statistic method, including whether they provide strong or weak FWER control_
 
+*TODO: Remember to describe the outputs given by each multiple comparisons correction in the group results file, and where this information can be located*
+
 This page describes some background information about multiple comparison corrections and error rate control, and lists the correction methods implemented in DDTBox.
 
 ## When do we need to correct for multiple tests?
