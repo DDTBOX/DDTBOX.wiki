@@ -195,18 +195,22 @@ Feature weights analyses are usually performed after running group-level analyse
 For example, Bode & Stahl analysed feature weights only for those time windows which showed statistically significantly above chance decoding accuracy; feature weights are very difficult to interpret if we cannot determine whether there is decodable information present in the first place.
 
 We want to analyse feature weights corrected using the [Haufe et al. (2014)](dx.doi.org/10.1016/j.neuroimage.2013.10.067) method, so we set `fw.do = 1` and `fw.corrected = 1`.
-Student's t test will be used for feature weights analyses, so we set `use_robust_fw = 0` and do not need to set `trimming_fw`.
-As we are only interested in feature weights with z-scores above zero, we set `fw_ttest_tail = 'right'`.
+We will use a critical alpha of 0.05, so we set `fw.pstats = 0.05`.
+Student's t test will be used for feature weights analyses, so we set `fw.use_robust = 0` and do not need to set `fw.trimming`.
+As we are only interested in feature weights with z-scores above zero, we set `fw.ttest_tail = 'right'`.
 We will use the permutation test for multiple comparisons corrections by setting `fw.multcompstats = 3`.
-*Add setting of number of permutations and alpha level once these settings have been added to the config scripts and analyse_feature_weights function.*
+. For the permutation test we will generate 5000 permutations to get good probability coverage across the null hypothesis distribution, and so set `fw.n_iterations = 5000`.
+As we are not using the KTMS multiple comparisons correctio procedure we do not need to set `fw.ktms_u`.
 
 ```
 fw.do = 1
 fw.corrected = 1
-use_robust_fw = 0
-trimming_fw = []
-fw_ttest_tail = 'right'
+fw.pstats = 0.05;
+fw.use_robust = 0
+fw.trimming = []
+fw.ttest_tail = 'right'
 fw.multcompstats = 3
+fw.n_iterations = 5000
 ```
 
 Finally, we need to specify how to plot the feature weights results. 
