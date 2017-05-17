@@ -119,10 +119,13 @@ These should be set to the same values as in the decoding configuration script.
 
 - `fw.do` --- Select whether to analyse feature weights
 - `fw.corrected` --- Select whether to use corrected or uncorrected feature weights
-- `use_robust_fw` --- Select whether to use Student's t or the more robust Yuen's t for group-level analyses of feature weights
-- `trimming_fw` --- If using Yuen's t, specify the percentage of trimming to use
-- `fw_ttest_tail` --- Select whether to use one- or two-tailed testing, and direction of the tail. As we usually test for z-standardised absolute feature weights that are larger than zero, this should always be set to `'right'`
+- `fw.pstats` --- The critical p-value for feature weights analyses
+- `fw.use_robust` --- Select whether to use Student's t or the more robust Yuen's t for group-level analyses of feature weights
+- `fw.trimming` --- If using Yuen's t, specify the percentage of trimming to use
+- `fw.ttest_tail` --- Select whether to use one- or two-tailed testing, and direction of the tail. As we usually test for z-standardised absolute feature weights that are larger than zero, this should always be set to `'right'`
 - `fw.multcompstats` --- Select a correction for multiple comparisons
+- `fw.n_iterations` --- The number of permutation or bootstrap samples generated when using resampling-based multiple comparisons correction methods (for feature weights analyses)
+- `ktms_u` --- The u parameter of the KTMS Generalised FWER control procedure (for feature weights analyses)
 
 **Plotting of feature weights results**
 
