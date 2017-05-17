@@ -66,11 +66,16 @@ When performing SVM classification, we train our classifier to discriminate betw
 Accordingly, we need to enter a vector of two condition numbers for each classification dcg. When performing support vector regression we only have one condition (set of data) and are trying to predict the values of labels associated with each epoch.
 In this case, the discrimination group will only include the number of one condition.
 
+When performing support vector regression we also need to specify the set of condition labels to use for each dcg.
+An SVR condition labels array contains multiple cells, each with a vector of condition labels for each trial.
+We can assign different SVR condition labels to each discrimination group.
+
 #### Adjustable settings
 
 - `cond_labels` --- This array stores the names of each condition that you will use for classification or regression. Each number corresponds to a column of the data array used for decoding. For example, data from condition 1 or `cond_labels{1}` is stored in the first column of `eeg_sorted_cond`.
 - `dcg` --- Discrimination groups are defined here. Each entry in this array contains a vector of two or more numbers corresponding to the conditions to be discriminated between. For example, `dcg{1} = [1, 2]` means that condition numbers 1 and 2 will be compared for discrimination group 1.
 - `dcg_labels` --- This array stores the name/label of each discrimination group. For example, if dcg{1} compares correct and incorrect task responses, then we may set `dcg_labels{1} = 'correct vs. incorrect'`.
+- `svr_cond_labels` --- This array denotes the set of condition labels to use with each discrimination group when performing SVR. For example, if we wish to use condition labels from the second cell of the SVR labels array for dcg 1, then we set `svr_cond_labels{1} = [2]`
 
 ---
 

@@ -37,8 +37,6 @@ _Describe classification approach and supervised learning. Describe the focus on
 
 *Explain how accuracy is calculated and how SVR accuracy measures can be interpreted*
 
-*Include in the documentation that for each condition a separate regression labels file should be created, with the same name as the subject EEG dataset followed by 'regress_sorted_data.mat', and including information specific to the EEG condition data that matches this set of labels (e.g. 'regress_sorted_data_correct_RT.mat'. A new file must be created for each participant and each EEG data entry in the eeg_sorted_cond array (i.e. for each condition). The DCG must be set to [1] in all cases, and the regress_label_name variable should be set to the name of the regression labels file. Finally, rename dcg_labels{1} to the name of your analysis so that the files are saved correctly.*
-
 ### Deriving information time courses
 
 *Describe time windows approach and usefulness for obtaining information time-courses*

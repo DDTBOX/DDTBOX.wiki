@@ -44,13 +44,11 @@ Remember to save your search paths if you will use DDTBOX decoding functions acr
 
 ## Preparing your data for decoding in DDTBox
 
-*TODO: Also mention that DDTBOX can be arranged in the form of a structure, as used for the flanker data in the tutorial dataset.*
-
 The next step is to organise your data so that it can be read by DDTBOX. 
 How you do this will depend on your EEG preprocessing and analysis software, or the type of data you will be decoding (if not using EEG data). 
 
-DDTBOX uses epoched single-trial EEG data which has undergone preprocessing and artefact rejection, as usually done for event-related potentials. 
-MVPA is often performed on data that has undergone every processing step normally done for ERPs, but before a trial-averaged ERP is derived.
+DDTBOX uses epoched single-trial EEG data which has undergone preprocessing and artefact rejection, as usually done for analyses of event-related potentials. 
+MVPA is often performed on data that has undergone every processing step normally done for subject-averaged ERPs, except for averaging of data across epochs.
 DDTBOX can also decode a large range of behavioural and neural data types, given that the data is organised in the format described below.
 
 The current version of DDTBOX uses separate MATLAB (.mat) files for each participant dataset. 
@@ -81,6 +79,12 @@ EEGLab data matrices are organised as `(channels, timepoints, trials)`.
 For an example of DDTBOX-compatible data see the [tutorial dataset](). 
 *TODO: Link to an appropriate tutorial dataset directory so that the .mat files are easily accessible*
 
+*NOTE: The flanker tutorial EEG dataset is arranged as a structure. Convert the subject datasets used in the tutorial to arrays before uploading the dataset*
+
+DDTBOX can also accept epoched EEG data that is organised within a structure, organised as follows:  
+`eeg_sorted_cond(condition).data(timepoints, channels, trials)`  
+If a MATLAB structure is detected then DDTBOX will automatically convert the data into the cell array format above.
+However we recommend using the cell array format when preparing your own datasets for decoding.
 
 ### Epoched EEG data from EEGLAB and ERPLAB
 
@@ -91,7 +95,6 @@ These functions will be added to a future release.
 
 *TODO: Include a quick tutorial on extracting epoched data from EEGLAB manually, or using an example script provided with DDTBOX*
 
-
 ### Preprocessing EEG data
 
 There are many approaches to preprocessing EEG data. Different preprocessing methods may be appropriate for different datasets and decoding methods. 
@@ -100,7 +103,6 @@ For a guide and example pipeline please see the workshop slides provided by Dani
 An [example EEG preprocessing pipeline](https://github.com/danielbrianbennett/eeg-preprocessing) is also provided for use with EEGLab.
 
 For more information and some personal recommendations, see the section on [Preprocessing EEG data for MVPA](https://github.com/DDTBOX/DDTBOX/wiki/Preprocessing-EEG-Data-For-MVPA).
-
 
 ### Independent component activations
 
@@ -117,6 +119,28 @@ For these types of data you can substitute `timepoints` and `channels` for dimen
 For example, in an eye tracking experiment the first dimension `timepoints` may refer to a time after stimulus onset. 
 However, two `channels` may separately record the x and y coordinates of the subject's gaze fixation at each timepoint.
 By extension, a large number of predictor variables can be used by assigning each to a separate channel in the dataset.
+
+### Support vector regression (SVR) condition labels
+
+If you plan to perform support vector regression (prediction of ordinal or continuous condition labels for each trial) then you will also need to create files containing the condition labels that correspond to each trial (i.e. each exemplar or epoch of EEG data).
+One set of labels must be created for each subject.
+To do this, first create a file with the same name as the single subject epoched EEG data file, followed by `_regress_sorted_cond`.
+For example, if the epoched EEG data file is called `ID1.mat` then you would create the SVR labels file as `ID1_regress_sorted_cond.mat`.
+
+This file should contain a cell array called `SVR_labels`, which is organised as follows:
+
+```
+SVR_labels{label_set}(trial)
+```
+
+Each `label_set` corresponds to a set of condition labels linked to a set of epochs in the `eeg_sorted_cond` array.
+The SVR condition label for each trial is stored in a vector within that cell.
+The order of condition labels for each `trial` must correspond to the order of trials in the EEG data file `eeg_sorted_cond`.
+
+You can create multiple sets of condition labels for the same set of epoched EEG data by entering each set of condition labels into a different cell. 
+For example, in an experiment in which visual stimuli are presented to participants one may want to use SVR to predict the luminance and contrast of each stimulus.
+Luminance values for each trial could be entered into `SVR_labels{1}` and contrast values into `SVR_labels{2}`.
+You can select the label sets to use for analyses in the decoding configuration script (described [here]((https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Decoding))).
 
 ## Creating a channel locations file
 
