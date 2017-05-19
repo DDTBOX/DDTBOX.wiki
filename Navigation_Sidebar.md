@@ -43,3 +43,5 @@
 [**Release History**](https://github.com/DDTBOX/DDTBOX/wiki/Release-history)
 
 [**Glossary**](https://github.com/DDTBOX/DDTBOX/wiki/Glossary)
+
+[**MVPA datasets**](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Datasets)

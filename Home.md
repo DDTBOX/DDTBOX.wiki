@@ -113,3 +113,5 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 [**Release history**](https://github.com/DDTBOX/DDTBOX/wiki/Release-history)
 
 [**Glossary**](https://github.com/DDTBOX/DDTBOX/wiki/Glossary)
+
+[**MVPA datasets**](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Datasets)
