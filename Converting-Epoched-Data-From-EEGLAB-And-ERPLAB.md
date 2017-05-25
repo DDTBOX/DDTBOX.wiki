@@ -51,11 +51,11 @@ for sbj_todo = subjects
 	
 	
 	% Extract epoched EEG data for use with DDTBOX
-		dd_convert_eeg_data(EEG, events_by_cond, 'DDTBOX-Data/', ['ID' int2str(sbj_todo), '_EEG'], 'eeg_toolbox', 'EEGLAB', 'data_type', 'EEG', 'channels', 1:64, 'timepoints', [-100, 500]);
+	dd_convert_eeg_data(EEG, events_by_cond, 'DDTBOX-Data/', ['ID' int2str(sbj_todo), '_EEG'], 'eeg_toolbox', 'EEGLAB', 'data_type', 'EEG', 'channels', 1:64, 'timepoints', [-100, 500]);
 		
-		% Extract epoched independent component activations for use with DDBOX
-		%(only extract the first 10 components)
-		dd_convert_eeg_data(EEG, events_by_cond, 'DDTBOX-Data/', ['ID' int2str(sbj_todo), '_IC', 'eeg_toolbox', 'EEGLAB', 'data_type', 'ICAACT', 'channels', 1:10, 'timepoints', [-100, 500]);
+	% Extract epoched independent component activations for use with DDBOX
+	%(only extract the first 10 components)
+	dd_convert_eeg_data(EEG, events_by_cond, 'DDTBOX-Data/', ['ID' int2str(sbj_todo), '_IC', 'eeg_toolbox', 'EEGLAB', 'data_type', 'ICAACT', 'channels', 1:10, 'timepoints', [-100, 500]);
 	
 end % of for sbj_todo
 
@@ -105,8 +105,8 @@ for sbj_todo = subjects
 	dd_convert_eeg_data(EEG, events_by_cond, 'DDTBOX-Data/', ['ID' int2str(sbj_todo), '_IC', 'eeg_toolbox', 'ERPLAB', 'data_type', 'ICAACT', 'channels', 1:10, 'timepoints', [-100, 500]);
 	
 	% Create within-subject averaged ERPs (Optional, unrelated to MVPA analyses)
-	ERP = pop_averager(EEG, 'Criterion', 'good', 'ExcludeBoundary', 'on', 'SEM', 'on');                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
-
+	ERP = pop_averager(EEG, 'Criterion', 'good', 'ExcludeBoundary', 'on', 'SEM', 'on');
+		
 end % of for sbj_todo
 
 ```
