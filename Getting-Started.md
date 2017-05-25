@@ -51,18 +51,20 @@ DDTBOX uses epoched single-trial EEG data which has undergone preprocessing and 
 MVPA is often performed on data that has undergone every processing step normally done for subject-averaged ERPs, except for averaging of data across epochs.
 DDTBOX can also decode a large range of behavioural and neural data types, given that the data is organised in the format described below.
 
+### Structure of epoched data used by DDTBOX
+
 The current version of DDTBOX uses separate MATLAB (.mat) files for each participant dataset. 
 Each participant data file contains a MATLAB array, with a three-dimensional matrix contained within each cell of the array. 
 The data is organised as follows:
 
 `eeg_sorted_cond{run, condition}(timepoints, channels, trials)`
 
-- The array name `eeg_sorted_cond` is the default for DDTBOX, however this can be changed in the decoding configuration script.
+- The cell array name `eeg_sorted_cond` is the default for DDTBOX, however this can be changed in the decoding configuration script.
 All files for a given experiment should use the same data array name.
 - For SVM classification, we often have two or more conditions which we train the classifier to discriminate between. 
 Data in each `condition` is stored in a separate column of the array.  
 For example, if we want to discriminate between correct and incorrect responses on a task, we would include data for correct responses in column 1, and incorrect responses in column 2.
-For suppport vector regression (where we are trying to predict the value of a variable in each trial) we only need one condition in our array.
+For suppport vector regression (where we are trying to predict the value of a variable or condition label in each trial) we only need one condition in our array.
 - Data may also be split by experimental block or `run`, with each run in a separate row of the data array.
 Data split into blocks/runs can be averaged over each run during decoding analyses. 
 These run-averaged ERPs can then be used as training and test data for classifiers.
@@ -77,23 +79,24 @@ Please note that the data organisation in DDTBOX differs to that used by EEGLAB 
 EEGLab data matrices are organised as `(channels, timepoints, trials)`.
 
 For an example of DDTBOX-compatible data see the [tutorial dataset](). 
-*TODO: Link to an appropriate tutorial dataset directory so that the .mat files are easily accessible*
+*TODO: Upload and link to tutorial dataset*
 
 *NOTE: The flanker tutorial EEG dataset is arranged as a structure. Convert the subject datasets used in the tutorial to arrays before uploading the dataset*
 
-DDTBOX can also accept epoched EEG data that is organised within a structure, organised as follows:  
+The DDTBOX decoding function `decoding_erp` can also accept epoched EEG data that is organised within a structure, such as:  
 `eeg_sorted_cond(condition).data(timepoints, channels, trials)`  
-If a MATLAB structure is detected then DDTBOX will automatically convert the data into the cell array format above.
+If a MATLAB structure is detected then `decoding_erp` will automatically convert the data into the cell array format described above.
 However we recommend using the cell array format when preparing your own datasets for decoding.
 
 ### Epoched EEG data from EEGLAB and ERPLAB
 
-*TODO Note: Will be implemented in a future release. Find a way to note this in sections that refer to EEGLAB plugin functions*
+DDTBOX includes a function called `dd_convert_eeg_data` which converts EEG data or independent component activations epoched using [EEGLab](https://sccn.ucsd.edu/eeglab/) or [ERPLab](http://erpinfo.org/erplab) into the cell array format described above.
+Support vector regression labels can also be generated using `dd_convert_eeg_data`.
+This function can be added to EEGLAB and ERPLAB processing pipeline scripts to automatically extract data for use with DDTBOX.
 
-DDTBOX EEGlab plugin functions convert epoched EEG data which has been preprocessed in EEGLab and/or [ERPLab](http://erpinfo.org/erplab) into a useable format for decoding.
-These functions will be added to a future release.
+More information about this function can be found [here](https://github.com/DDTBOX/DDTBOX/wiki/Converting-Epoched-Data-From-EEGLAB-And-ERPLAB), or by accessing the function's help page (type `help dd_convert_eeg_data` into the MATLAB command line).
 
-*TODO: Include a quick tutorial on extracting epoched data from EEGLAB manually, or using an example script provided with DDTBOX*
+*TODO Make tutorial page for EEG/IC component data conversion *
 
 ### Preprocessing EEG data
 
@@ -102,7 +105,7 @@ There are many approaches to preprocessing EEG data. Different preprocessing met
 For a guide and example pipeline please see the workshop slides provided by Daniel Bennett in the [DDTBox tutorials repository](https://github.com/DDTBOX/tutorials).
 An [example EEG preprocessing pipeline](https://github.com/danielbrianbennett/eeg-preprocessing) is also provided for use with EEGLab.
 
-For more information and some personal recommendations, see the section on [Preprocessing EEG data for MVPA](https://github.com/DDTBOX/DDTBOX/wiki/Preprocessing-EEG-Data-For-MVPA).
+For more discussion and some personal recommendations, see the section on [Preprocessing EEG data for MVPA](https://github.com/DDTBOX/DDTBOX/wiki/Preprocessing-EEG-Data-For-MVPA).
 
 ### Independent component activations
 
@@ -151,7 +154,7 @@ The name and location of the channel locations file is determined in the configu
 
 An example channel locations file is provided with the [tutorial dataset](). 
 
-*TODO: create a chanlocs file for the tutorial dataset and link to it here.*
+*TODO: link to the tutorial dataset chanlocs file once uploaded.*
 
 
 
