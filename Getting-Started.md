@@ -96,8 +96,6 @@ This function can be added to EEGLAB and ERPLAB processing pipeline scripts to a
 
 More information about this function can be found [here](https://github.com/DDTBOX/DDTBOX/wiki/Converting-Epoched-Data-From-EEGLAB-And-ERPLAB), or by accessing the function's help page (type `help dd_convert_eeg_data` into the MATLAB command line).
 
-*TODO Make tutorial page for EEG/IC component data conversion *
-
 ### Preprocessing EEG data
 
 There are many approaches to preprocessing EEG data. Different preprocessing methods may be appropriate for different datasets and decoding methods. 
