@@ -2,6 +2,11 @@
 
 The function `dd_convert_eeg_data` has been created so that you can extract data epoched using EEGLAB or ERPLAB for use with DDTBOX.
 This function can be integrated into standard ERP processing pipeline scripts, as shown in the examples below. 
+
+This function outputs the epoched datasets in a cell array `eeg_sorted_cond` with the same format as used by DDTBOX decoding functions:
+
+`eeg_sorted_cond{run, condition}(timepoint, channel, epoch)`
+
 ___
 
 **WARNING:** This function is in beta and has not been thoroughly
@@ -29,7 +34,7 @@ For example, if assigning event codes or bin indices 11 and 12 to condition 1, a
 
 ```
 events_by_cond{1, 1} = [11, 12]
-events_by_cond{1, 2} = [11, 12]
+events_by_cond{1, 2} = [13, 14]
 ```
 
 - `save_directory` is the directory in which to save the DDTBOX-compatible dataset.
