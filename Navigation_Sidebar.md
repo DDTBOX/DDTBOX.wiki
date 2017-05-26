@@ -4,23 +4,25 @@
 
 [**2. Getting started**](https://github.com/DDTBOX/DDTBOX/wiki/Getting-Started)
 
-[**3. Multivariate decoding methods**](https://github.com/DDTBOX/DDTBOX/wiki/Multivariate-Decoding-Methods)
+[**3. Preparing your data for analyses in DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Preparing-Your-Data-For-Analyses-In-DDTBOX)
 
-[**4. Configuring DDTBOX for decoding**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Decoding)
+[**4. Multivariate decoding methods**](https://github.com/DDTBOX/DDTBOX/wiki/Multivariate-Decoding-Methods)
 
-[**5. Tutorial: Decoding epoched EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data)
+[**5. Configuring DDTBOX for decoding**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Decoding)
 
-[**6. Tutorial: Decoding non-EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Non-EEG-Data)
+[**6. Tutorial: Decoding epoched EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data)
 
-[**7. Analysing decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results)
+[**7. Tutorial: Decoding non-EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Non-EEG-Data)
 
-[**8. Feature weights analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weights-Analyses)
+[**8. Analysing decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results)
 
-[**9. Plotting and interpreting your decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Plotting-And-Interpreting-Your-Decoding-Results)
+[**9. Feature weights analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weights-Analyses)
 
-[**10. Configuring DDTBOX for group level analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Group-Level-Analyses)
+[**10. Plotting and interpreting your decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Plotting-And-Interpreting-Your-Decoding-Results)
 
-[**11. Tutorial: Analysing and plotting decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Analysing-and-Plotting-Decoding-Results)
+[**11. Configuring DDTBOX for group level analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Group-Level-Analyses)
+
+[**12. Tutorial: Analysing and plotting decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Analysing-and-Plotting-Decoding-Results)
 
 [**MVPA resources and advice**](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Resources-and-Advice)
 
@@ -40,7 +42,7 @@
 
 [**(Extra) Correcting for multiple comparisons**](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons)
 
-[**Features under development (watch this space!)**](https://github.com/DDTBOX/DDTBOX/wiki/Features-Under-Development)
+[**Features under development**](https://github.com/DDTBOX/DDTBOX/wiki/Features-Under-Development)
 
 [**Release History**](https://github.com/DDTBOX/DDTBOX/wiki/Release-history)
 

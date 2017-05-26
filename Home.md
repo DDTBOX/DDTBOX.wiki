@@ -19,18 +19,20 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 - Preparing your data for decoding in DDTBOX
 - Creating a channel locations file
 
-[**3. Multivariate decoding methods**](https://github.com/DDTBOX/DDTBOX/wiki/Multivariate-Decoding-Methods)
+[**3. Preparing your data for analyses in DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Preparing-Your-Data-For-Analyses-In-DDTBOX)
+
+[**4. Multivariate decoding methods**](https://github.com/DDTBOX/DDTBOX/wiki/Multivariate-Decoding-Methods)
 
 - An overview of MVPA in DDTBOX
 - Decoding approaches for EEG data
 
-[**4. Configuring DDTBOX for decoding**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Decoding)
+[**5. Configuring DDTBOX for decoding**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Decoding)
 
 - The decoding configuration script
 - List of configurable settings for decoding
 - SVM backend flags (advanced)
 
-[**5. Tutorial: Decoding epoched EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data)
+[**6. Tutorial: Decoding epoched EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data)
 
 - The tutorial dataset
 - The decoding approach
@@ -38,32 +40,32 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 - Step 2: Create a decoding configuration script
 - Step 3: Run the decoding analyses
 
-[**6. Tutorial: Decoding non-EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Non-EEG-Data)
+[**7. Tutorial: Decoding non-EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Non-EEG-Data)
 
 *TODO: Decide whether we will include this section for the first release*
 
-[**7. Analysing decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results)
+[**8. Analysing decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results)
 
 - Overview of group-level analyses in DDTBOX
 - Decoding performance measures
 - Group-level testing of decoding performance
 
-[**8. Feature weights analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weights-Analyses)
+[**9. Feature weights analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weights-Analyses)
 
 - What are SVM feature weights?
 - Group-level analyses of feature weights
 - Corrections for multiple comparisons
 - Custom analyses of feature weights (advanced)
 
-[**9. Plotting and interpreting your decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Plotting-And-Interpreting-Your-Decoding-Results)
+[**10. Plotting and interpreting your decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Plotting-And-Interpreting-Your-Decoding-Results)
 
 *Still to complete*
 
-[**10. Configuring DDTBOX for group level analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Group-Level-Analyses)
+[**11. Configuring DDTBOX for group level analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Group-Level-Analyses)
 
 - List of configurable settings for group-level analyses
 
-[**11. Tutorial: Analysing and plotting decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Analysing-and-Plotting-Decoding-Results)
+[**12. Tutorial: Analysing and plotting decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Analysing-and-Plotting-Decoding-Results)
 
 - Tutorial overview
 - Step 1: Organise the single subject decoding results and channel information files
@@ -110,7 +112,7 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 - Multiple comparisons correction methods in DDTBOX
 - Comparing multiple comparisons correction methods
 
-[**Features under development (watch this space!)**](https://github.com/DDTBOX/DDTBOX/wiki/Features-Under-Development)
+[**Features under development**](https://github.com/DDTBOX/DDTBOX/wiki/Features-Under-Development)
 
 [**Release history**](https://github.com/DDTBOX/DDTBOX/wiki/Release-history)
 
