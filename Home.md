@@ -40,10 +40,6 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 - Step 2: Create a decoding configuration script
 - Step 3: Run the decoding analyses
 
-[**7. Tutorial: Decoding non-EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Non-EEG-Data)
-
-*TODO: Decide whether we will include this section for the first release*
-
 [**8. Analysing decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results)
 
 - Overview of group-level analyses in DDTBOX
@@ -103,7 +99,7 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 
 [**(Extra) Preprocessing EEG data for MVPA**](https://github.com/DDTBOX/DDTBOX/wiki/Preprocessing-EEG-Data-For-MVPA)
 
-[**(Extra) Converting epcohed data from EEGLAB and ERPLAB**](https://github.com/DDTBOX/DDTBOX/wiki/Converting-Epoched-Data-From-EEGLAB-And-ERPLAB)
+[**(Extra) Converting epoched data from EEGLAB and ERPLAB**](https://github.com/DDTBOX/DDTBOX/wiki/Converting-Epoched-Data-From-EEGLAB-And-ERPLAB)
 
 [**(Extra) Correcting for multiple comparisons**](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons)
 
