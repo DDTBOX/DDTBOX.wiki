@@ -12,23 +12,25 @@ DDTBOX offers a wide range of options for performing MVPA, as well as several me
 These include:
 
 - SVM feature weights extraction, including feature weights corrections as outlined in [Haufe et al., 2014](dx.doi.org/10.1016/j.neuroimage.2013.10.067).
-- Decoding with shuffled condition labels to provide an 'empirical chance distribution', which can protect against spurious results caused by biases in the training and test data (for example imbalances in the numbers of epochs in each condition).
-- MVPA on spatial (across electrodes), temporal (across time) and spatiotemporal patterns of EEG and other data.
-- Population effect prevalence estimates from group-level analyses of classification/regression performance.
+- Decoding with shuffled condition labels to provide an 'empirical chance distribution', which can protect against spurious results caused by biases in the training and test data.
+- MVPA on spatial (across electrodes), temporal (across time) and spatiotemporal patterns of EEG data.
+- Estimates of the population prevalence of decodable information.
 - Standard and robust versions of t tests for classification/regression performance and feature weights analyses, as well as a variety of multiple comparisons correction methods.
+
+For a general overview of the toolbox see the [associated publication]() (preprint coming soon). 
 
 
 ## Downloading, installing and configuring DDTBox
 
-To use DDTBOX you first need to download an official release version from the Github repository [releases page](https://github.com/DDTBOX/DDTBOX/releases). After downloading, add the directory containing the DDTBOX code (and all subdirectories) to your list of directories in the MATLAB search path. If you don't know how to do this, please see this this [MATLAB help page](http://au.mathworks.com/help/matlab/matlab_env/add-remove-or-reorder-folders-on-the-search-path.html).
+To use DDTBOX you first need to download the latest official release version from the Github repository [releases page](https://github.com/DDTBOX/DDTBOX/releases). After downloading, add the directory containing the DDTBOX code (and all subdirectories) to your list of directories in the MATLAB search path. If you don't know how to do this, please see this this [MATLAB help page](http://au.mathworks.com/help/matlab/matlab_env/add-remove-or-reorder-folders-on-the-search-path.html).
 
 
 ## Setting up LIBSVM and LIBLINEAR
 
-LIBSVM and LIBLINEAR are used for support vector machine classification and regression in DDTBOX. 
+LIBSVM (v3.17) and LIBLINEAR (v1.94) are used for support vector machine classification and regression in DDTBOX. 
 These libraries, and the associated MATLAB executable (.mex) files, are included in DDTBOX official releases from v1.0 onwards.
 
-If you would like to use a different version of these libraries to those provided with DDTBOX, you can download LIBSVM from the [LIBSVM Github releases page](https://github.com/cjlin1/libsvm/releases) and LIBLINEAR from the [LIBLINEAR Github releases page](https://github.com/cjlin1/liblinear/releases). 
+If you would like to use different versions of these libraries you can download LIBSVM from the [LIBSVM Github releases page](https://github.com/cjlin1/libsvm/releases) and LIBLINEAR from the [LIBLINEAR Github releases page](https://github.com/cjlin1/liblinear/releases). 
 More information on compiling these libraries can be found [here](https://github.com/DDTBOX/DDTBOX/wiki/Compiling-LIBSVM-And-LIBLINEAR).
 
 LIBLINEAR often performs support vector classification and regression much faster than LIBSVM, however LIBSVM offers some capabilities that are not available in LIBLINEAR. 

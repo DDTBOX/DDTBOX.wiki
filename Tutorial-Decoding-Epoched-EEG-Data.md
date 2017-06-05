@@ -1,6 +1,6 @@
 ## The tutorial dataset
 
-The dataset for this tutorial is from the experiment described in [Bode & Stahl (2014)](dx.doi.org/10.1016/j.biopsycho.2014.10.002) and is available [here]() *TODO: Upload the dataset and and link to it here. Include link on home page and navigation sidebar*. 
+The dataset for this tutorial is from the experiment described in [Bode & Stahl (2014)](dx.doi.org/10.1016/j.biopsycho.2014.10.002) and is available [here]() *TODO: Upload the dataset and and link to it here. Include this dataset in the MVPA Datasets section of the wiki*. 
 Experiment methods and EEG data are described as relevant to this tutorial; for further information please see their original publication. 
 
 Their experiment employed a digit flanker task while recording EEG data.
@@ -35,10 +35,9 @@ For example, the first decoding time window spanned -500 to -491ms from response
 To identify channels that contained information used for decoding, feature weights were also extracted for each channel and timepoint within a decoding window. 
 As spatiotemporal decoding was used, feature weights were averaged across timepoints for each channel for group-level analyses.
 
-## Step 1: Converting data for use with DDTBOX
+## Step 1: Prepare the data for MVPA
 
-*Include this as an optional step, to show how to convert epoched EEG data from EEGLab into a format compatible with DDTBOX. If we only have DDTBOX-compatible data then I can extract this and reshuffle it into a matrix similar to the EEG.data matrices. Only do this for the first subject dataset and leave the other subject datasets, so that users can skip this step and still have a lot of data to decode*
-
+*State that we will use pre-organised data, but list some options for converting EEG data into a format compatible with DDTBOX*
 
 ## Step 2: Create a decoding configuration script
 
@@ -89,8 +88,6 @@ nchannels = 61
 sampling_rate = 500
 pointzero = 500
 ```
-
-*TODO: Check whether we need channel information for the decoding script. If not, then scrap the channel_names_file and chanlocs settings in the decoding configuration script, and update the documentation*
 
 Next we need to label our conditions.
 We are aiming to classify between correct and error responses, so we set our conditions as:
@@ -150,12 +147,12 @@ We have 5 subject datasets in this tutorial dataset, so we will set `sbj_todo = 
 We have defined only one discrimination group for our study, so we specify this by setting `dcgs_for_analyses = [1]`.
 We will not be performing cross-condition decoding, so we can set `cross = 0`.
 
-## Step 3: Run the decoding analyses
+## Step 3: Run the classification analyses
 
 The next step is to run the decoding configuration script containing all of your settings, which also runs the DDTBOX function `decoding_erp`. 
 If all of your settings have been entered correctly and your data files are stored in the locations specified by your `bdir` and `sbj_code` filepaths, then DDTBOX will perform decoding analyses and show the decoding results for each single subject dataset.
 
-If MATLAB cannot find `decoding_erp` or other functions, make sure that the folder containing DDTBOX MALTAB scripts has been added to your search path (see this [MATLAB help page](http://au.mathworks.com/help/matlab/matlab_env/add-remove-or-reorder-folders-on-the-search-path.html) for an tutorial on how to set search paths).
+If MATLAB cannot find `decoding_erp` or other functions, make sure that the folder containing DDTBOX MATLAB functions has been added to your search path (see this [MATLAB help page](http://au.mathworks.com/help/matlab/matlab_env/add-remove-or-reorder-folders-on-the-search-path.html) for an tutorial on how to set search paths).
 
 
 

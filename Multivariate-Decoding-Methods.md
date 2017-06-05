@@ -29,6 +29,8 @@ _Describe classification approach and supervised learning. Describe the focus on
 
 *Explain how accuracy is calculated for SVM classification*
 
+For an accesible introduction to support vector machines for classification and regression see [James, Witten, Hastie & Tibshirani (2013)](http://www-bcf.usc.edu/~gareth/ISL/).
+
 ### Support Vector Regression
 
 *Describe support vector regression*
@@ -92,13 +94,15 @@ For example, if there are 10 samples within the time window of interest and 64 c
 
 *Describe cross-validation and how it can be used to improve classifier accuracy while minimising circularity.*
 
-### Cross-condition decoding and analyses with independent draws
+*Note that DDTBOX also uses repetitions of analyses with independent allocations to each subset, to minimise effects of drawing biases on the results*
+
+*Describe that it is theoretically possible that accuracy estimates are inflated due to chance allocation to training and test datasets, the analyses are usually repeated by performing all cross-validation steps but with a new random assignmed of trials to each subset of trials that makes up each cross-validation set. For example, when using 5-fold cross-validation, a new random subset of trials is allocated to each of the 5 sets used for cross-validation in each full repetition of the cross-validation analyses.*
+
+### Cross-condition decoding
 
 Cross-condition decoding allows you to train the classifier on one set of data and then test the classifier on a separate set of data.
 This approach can be useful to determine whether any observed multivariate pattern differences are stable across different testing conditions.
 For example, cross-condition decoding can be used to test whether differences in multivariate patterns evoked by different object categories (such as faces and chairs) are stable across different experimental tasks.
-
-*Describe that it is theoretically possible that accuracy estimates are inflated due to chance allocation to training and test datasets, the analyses are usually repeated by performing all cross-validation steps but with a new random assignmed of trials to each subset of trials that makes up each cross-validation set. For example, when using 5-fold cross-validation, a new random subset of trials is allocated to each of the 5 sets used for cross-validation in each full repetition of the cross-validation analyses.*
 
 ### Permutation decoding with randomly-shuffled condition labels
 
@@ -110,7 +114,7 @@ This approach is similar to the univariate permutation test.
 
 DDTBox can extract feature weights from the SVM classification results.
 Each EEG data channel is assigned a feature weight based on the relevance of data in that channel for the SVM classification.
-More information on how to analyse and interpret feature weights is provided in the [Analysing Decoding Results](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results#feature-weights-analyses) section.
+More information on how to analyse and interpret feature weights is provided in the [Feature Weights Analyses](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weights-Analyses) section.
 
 DDTBOX offers feature weights extraction for spatial and spatiotemporal decoding (not for temporal decoding).
 For spatiotemporal decoding, feature weights are extracted at each channel for each timepoint in the decoding analysis window. 
