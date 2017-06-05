@@ -40,28 +40,28 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 - Step 2: Create a decoding configuration script
 - Step 3: Run the decoding analyses
 
-[**8. Analysing decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results)
+[**7. Analysing decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results)
 
 - Overview of group-level analyses in DDTBOX
 - Decoding performance measures
 - Group-level testing of decoding performance
 
-[**9. Feature weights analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weights-Analyses)
+[**8. Feature weights analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weights-Analyses)
 
 - What are SVM feature weights?
 - Group-level analyses of feature weights
 - Corrections for multiple comparisons
 - Custom analyses of feature weights (advanced)
 
-[**10. Plotting and interpreting your decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Plotting-And-Interpreting-Your-Decoding-Results)
+[**9. Plotting and interpreting your decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Plotting-And-Interpreting-Your-Decoding-Results)
 
 *Still to complete*
 
-[**11. Configuring DDTBOX for group level analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Group-Level-Analyses)
+[**10. Configuring DDTBOX for group level analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Group-Level-Analyses)
 
 - List of configurable settings for group-level analyses
 
-[**12. Tutorial: Analysing and plotting decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Analysing-and-Plotting-Decoding-Results)
+[**11. Tutorial: Analysing and plotting decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Analysing-and-Plotting-Decoding-Results)
 
 - Tutorial overview
 - Step 1: Organise the single subject decoding results and channel information files

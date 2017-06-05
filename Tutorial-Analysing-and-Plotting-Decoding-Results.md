@@ -7,7 +7,7 @@ The group-level analyses in this tutorial will follow the analysis approach as d
 We will also use some analysis methods that have been added to DDTBOX after this paper was published.
 
 If you have completed the tutorial on decoding epoched EEG data then you can use these single-subject decoding results for the group-level analyses here.
-Otherwise, you can download this [example dataset]() which contains decoding results from the same group of subjects. *TODO: Make and upload this dataset. I can convert the files to single precision before uploading, and state that here (so that they can be downloaded more quickly). Remember to include SVR regression labels and channel locations files*
+Otherwise, you can download this [example dataset]() which contains decoding results from the same group of subjects. *TODO: Make and upload this dataset. I can convert the files to single precision before uploading, and state that here (so that they can be downloaded more quickly). Remember to include channel locations file*
 
 ## Step 1: Organise the single subject decoding results and channel information files
 

@@ -8,10 +8,10 @@ Several open science initiatives provide large-volume data hosting and automatic
 
 ## EEG datasets
 
+### The tutorial dataset
 
-
-
-
+This dataset is from the experiment described in [Bode & Stahl (2014)](dx.doi.org/10.1016/j.biopsycho.2014.10.002) and is available for download [here](). *TODO: Include updated link to dataset*
+The basic experimental design and EEG data is described in the [tutorial on decoding epoched EEG data](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data).
 
 
 ## Non-EEG datasets

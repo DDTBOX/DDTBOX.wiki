@@ -12,9 +12,9 @@ Here are some examples of MPVA using DDTBOX in the published literature:
 [Bode, S., Sewell, D.K., Lilburn, S., Forte, J.D., Smith, P.L., & Stahl, J. (2012)](https://doi.org/10.1523/JNEUROSCI.1708-12.2012). Predicting perceptual decision biases from early brain activity. *Journal of Neuroscience, 32*(36), 12488-12498.
 
 
-## Advice on running multivariate pattern classfication/regression analyses
+## Advice on running multivariate pattern classification/regression analyses
 
-
+A tutorial review on MVPA methods for EEG/MEG can be found in [Grootswagers et al., (2016)](dx.doi.org/10.1162/jocn_a_01068). 
 
 
 
