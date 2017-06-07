@@ -53,7 +53,7 @@ The time windows shaded yellow indicate group-level decoding accuracy scores tha
 
 ### Feature weights results
 
-![](https://github.com/DDTBOX/DDTBOX/wiki/Images/FWs-Plots.png)
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/FWs-Plots-Rearranged.png)
 
 These plots display z-standardised, absolute feature weight values, averaged across participants. 
 Averaging can be performed using the mean, median or trimmed mean (depending on the settings chosen during group level statistical analyses). 
