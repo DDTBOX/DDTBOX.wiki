@@ -57,11 +57,13 @@ The time windows shaded yellow indicate group-level decoding accuracy scores tha
 
 ### Temporal decoding results
 
-*Insert group results image here*
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Temporal-Group-Results.png)
 
 This plot shows results of temporal decoding analyses, using an analysis time window from -50ms to +50ms from response onset.
 The scalp map on the left displays the average classification accuracy for each channel. 
-The scalp map on the right displays locations of channels showing higher than chance classification accuracy, thresholded for statistical significance (and in this this case corrected for multiple comparisons).
+The map in the center displays the mean difference in classification accuracy between the original and permuted-labels analyses.
+The scalp map on the right displays locations of channels showing higher than chance classification accuracy, thresholded for statistical significance. 
+For these data no channel survived multiple comparisons corrections using the strong FWER control test, so the uncorrected results are plotted here to show how statistically significant channels are highlighted.
 
 Temporal decoding analyses are performed for each channel separately, and so these analyses cannot exploit differences in spatial patterns of signals across channels.
 Temporal decoding is usually used to identify channels at which EEG signals differ across conditions (similar to feature weights analyses in DDTBOX). 
