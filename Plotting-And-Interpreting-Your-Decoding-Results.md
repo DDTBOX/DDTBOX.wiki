@@ -53,8 +53,21 @@ The time windows shaded yellow indicate group-level decoding accuracy scores tha
 
 ### Feature weights results
 
-*Note: Might need to export from a larger MATLAB window to get higher quality images for FWs*
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/FWs-Plots.png)
 
+These plots display z-standardised, absolute feature weight values, averaged across participants. 
+Averaging can be performed using the mean, median or trimmed mean (depending on the settings chosen during group level statistical analyses). 
+
+The leftmost image is a time windows by channels matrix of group average feature weights. 
+This plot can show how feature weights (and channels containing information) may change over the time course of the epoch.
+
+The center image shows feature weights averaged over multiple time windows of interest, plotted as a scalp map using EEGLAB's `topoplot` function. 
+These plots are usually created for a time window at which spatial or spatiotemporal decoding accuracy was above chance, in order to make inferences about the likely locations of information during the time periods containing decodable information.
+
+The rightmost plot is a scalp map showing statistically significant features (channels), corrected for multiple comparisons.
+This plot highlights channels that were statistically significantly above zero in the group results. 
+
+The center and rightmost plots above shows feature weights averaged across a number of time steps (-50ms to +50ms from response onset). However the above feature weights plots can also be created for feature weights at individual time windows.
 
 ## Using the custom plotting functions
 
