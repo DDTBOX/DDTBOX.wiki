@@ -15,31 +15,45 @@ Some plots here have been edited using Illustrator to clean them up and add anno
 
 Single subject results plots look much like the group results ones, except that they do not include error bars or markers of statistical significance.
 The single subject results plots just show the average decoding accuracy (averaged over all cross-validation steps and analysis repetitions) at each time window.
-Average accuracy for the permuted-labels analyses can also be plotted.
-
-![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Spatiotemporal-indiv-plot.jpg)
-
+Average accuracy for the permuted labels analyses (permutation decoding results) can also be plotted.
 
 
 ### Spatial and spatiotemporal decoding results
 
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Spatiotemporal-indiv-plot.jpg)
+
+Plots of spatial and spatiotemporal decoding results display the average decoding accuracy at each analysed time window. 
+The red line denotes the timing of event onset (here the timing of a button press response) within the epoch. 
+The X axis values are the timepoints relative to this event.
+Both ordinary decoding and permuted-labels decoding results are plotted here.
+
+Single subject results plots are worth checking to assess the performance of your MVPA approach, as well as check whether the analyses have been set up properly.
+For example, very high accuracies in both ordinary and permuted-labels decoding may indicate a systematic problem with how the data has been sorted or prepared.
 
 
 ### Temporal decoding results
 
+*Organise a special dataset for temporal decoding (e.g. from -50 to 0ms from response onset) and run decoding on a single time window*
 
 
 ## Group decoding results plots
 
 ### Spatial and spatiotemporal decoding results
 
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Spatiotemporal-group-plot.jpg)
+
+Plots of spatial and spatiotemporal decoding results display the group mean, median or trimmed mean decoding accuracy at each analysed time window. 
+The red line denotes the time of event onset (here the timing of a button press response) within the epoch. 
+The X axis values are the timepoints relative to this event.
+Both ordinary decoding results (black points) and permuted-labels decoding results (blue points) are plotted here, with error bars depicting the standard error of the mean across the sample.
+The time windows shaded yellow indicate group-level decoding accuracy scores that were statistically significantly above zero (after correction for multiple comparisons).
 
 ### Temporal decoding results
 
 
 ### Feature weights results
 
-
+*Note: Might need to export from a larger MATLAB window to get higher quality images for FWs*
 
 
 ## Using the custom plotting functions
