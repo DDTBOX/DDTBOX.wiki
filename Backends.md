@@ -86,6 +86,8 @@ These are the default LIBLINEAR flags in DDTBOX:
 Support Vector Classification with liblinear - '-s 2 -c 1'
 ```
 
+An accessible introduction to L1 and L2 regularisation and loss functions can be found in [this blog post](http://www.chioka.in/differences-between-l1-and-l2-as-loss-function-and-regularization/).
+
 
 ## MATLAB Backend
 

@@ -33,7 +33,14 @@ For example, very high accuracies in both ordinary and permuted-labels decoding 
 
 ### Temporal decoding results
 
-*Organise a special dataset for temporal decoding (e.g. from -50 to 0ms from response onset) and run decoding on a single time window*
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Temporal-Decoding-ID9.png)
+
+
+This plot shows results of temporal decoding analyses, using an analysis time window from -50ms to +50ms from response onset.
+The scalp map on the left displays the average classification accuracy for each channel. 
+The scalp map on the right displays the average classification accuracy for the permuted-labels analysis.
+
+For this subject analyses on frontal channels yielded higher-than-chance classification accuracy, whereas analyses at more posterior parietal channels performed below that when using permuted labels analyses.  
 
 
 ## Group decoding results plots
@@ -50,6 +57,14 @@ The time windows shaded yellow indicate group-level decoding accuracy scores tha
 
 ### Temporal decoding results
 
+*Insert group results image here*
+
+This plot shows results of temporal decoding analyses, using an analysis time window from -50ms to +50ms from response onset.
+The scalp map on the left displays the average classification accuracy for each channel. 
+The scalp map on the right displays locations of channels showing higher than chance classification accuracy, thresholded for statistical significance (and in this this case corrected for multiple comparisons).
+
+Temporal decoding analyses are performed for each channel separately, and so these analyses cannot exploit differences in spatial patterns of signals across channels.
+Temporal decoding is usually used to identify channels at which EEG signals differ across conditions (similar to feature weights analyses in DDTBOX). 
 
 ### Feature weights results
 
@@ -57,26 +72,63 @@ The time windows shaded yellow indicate group-level decoding accuracy scores tha
 
 These plots display z-standardised, absolute feature weight values, averaged across participants. 
 Averaging can be performed using the mean, median or trimmed mean (depending on the settings chosen during group level statistical analyses). 
+These plots have been created from results of analyses on the tutorial dataset.
 
-The leftmost image is a time windows by channels matrix of group average feature weights. 
+The top image is a time windows by channels matrix of group average feature weights. 
 This plot can show how feature weights (and channels containing information) may change over the time course of the epoch.
+These windows cover -50ms to +50ms from response onset (time step 50 corresponds to the time of the response).
 
-The center image shows feature weights averaged over multiple time windows of interest, plotted as a scalp map using EEGLAB's `topoplot` function. 
+The bottom left shows feature weights averaged over the time windows of interest (-50 to +50ms from response onset), plotted as a scalp map using EEGLAB's `topoplot` function. 
 These plots are usually created for a time window at which spatial or spatiotemporal decoding accuracy was above chance, in order to make inferences about the likely locations of information during the time periods containing decodable information.
 
-The rightmost plot is a scalp map showing statistically significant features (channels), corrected for multiple comparisons.
-This plot highlights channels that were statistically significantly above zero in the group results. 
+The bottom right plots are scalp maps showing statistically significant features (channels), uncorrected and corrected for multiple comparisons.
+The lighter blue channels were statistically significantly above zero in the group results. 
 
-The center and rightmost plots above shows feature weights averaged across a number of time steps (-50ms to +50ms from response onset). However the above feature weights plots can also be created for feature weights at individual time windows.
+The bottom plots all show results averaged over multiple time windows, however DDTBOX can also produce the same plots for individual analysis time windows.
 
-## Using the custom plotting functions
+## Using the custom plotting scripts
+
+DDTBOX can automatically generate plots of individual and group level results during single subject decoding and group statistical analyses.
+However, these results can also be plotted after running analyses by running the included custom DDTBOX plotting scripts.
+These scripts are useful in that they do not require us to re-run analyses every time we want to plot our data.
+A range of plotting settings can also be changed in these scripts, to customise your own plots.
+Customisable settings in each script are described below.
+
+The custom MATLAB plotting script for displaying single subject results is:
+
+`EXAMPLE_plot_individual_results.m`
+
+And the group results plotting version is:
+
+`EXAMPLE_plot_group_results.m`
+
+As with the decoding and group analyses configuration scripts, you can copy and rename these scripts for your own studies, for example as `MYSTUDY_plot_group_results.m`.
 
 
 ### Individual results plots
 
+
+
+
+
+
+
 ### Group results plots
 
 
+
+
+
+
+
+
 ## Changing default plotting settings
+
+The default settings for creating single subject and group results plots can be changed by editing hard-coded variables in `dd_set_plotting_defaults` (group results plots) and `dd_set_plotting_defaults_indiv` (single subject results plots).
+These functions are called by the decoding function `decoding_erp` and the group level analysis function `analyse_decoding_erp` to generate plotting settings that are used as input to `display_group_results_erp` and `display_indiv_results_erp`. 
+
+Each setting is explained in the code comments.
+Changing these settings requires some knowledge of MATLAB common plotting functions and their inputs. 
+ 
 
 *Describe that many of the same settings as defined in the custom plotting scripts can also be altered in the default plotting parameters functions, to be define the settings for plots that are automatically generated when running decoding analyses (single subject results) and group analyses.*
