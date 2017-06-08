@@ -50,11 +50,16 @@ An optimal linear classifier will cancel out the eyeblink-related activity (i.e.
 Even though only the first channel contains a signal that can discriminate between the conditions, the second channel with the eyeblinks is still assigned a large feature weight.
 
 Using these 'uncorrected' feature weights, we can only infer that there are nonzero weights in some channels (indexing a combination of signal and noise), and that the signal of interest (the source of discriminable multivariate patterns) is present in at least one channel. 
-In other words, we do not know which channels with nonzero feature weights contain the actual signal, and which channels contain the noise. 
+In other words, we do not know which channels with nonzero feature weights contain the actual signal, and which channels contain the noise.
 
 A simple correction is proposed by Haufe et al. (and implemented in DDTBOX) which corrects these feature weights for the influence of the noise components. 
 Using these corrected feature weights we can infer that channels with nonzero weights are those that contain the signal of interest. 
 When performing feature weights analyses, we recommend to always use the corrected feature weights, and to cite the [Haufe et al. (2014)](dx.doi.org/10.1016/j.neuroimage.2013.10.067) paper when doing so.
+
+Here is an example of corrected and uncorrected feature weights, derived from analyses on the same data.
+
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/FWs-Corr-Uncorr.png)
+
 
 ## Corrections for multiple comparisons
 
