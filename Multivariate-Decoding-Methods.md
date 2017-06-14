@@ -13,15 +13,24 @@ Some published examples of applying MVPA to EEG and other data types can be foun
 DDTBOX uses an approach known as supervised learning to perform MVPA. 
 Supervised learning involves presenting a number of examples to the classifier for training. 
 Each data example is also given with a condition label, so that the classifier knows the condition associated with that example. 
-Once the classifier has been given a number of examples, it will create a rule or algorithm for distinguishing between different conditions. 
+For example, in an experiment we could present images of faces and images of chairs to participants.
+EEG responses to faces could be labelled as condition A, whereas responses to chairs would be labelled as condition B.
+Once the classifier has been given a number of examples, it will create a rule for distinguishing between the conditions. 
+
 To test the predictive performance of the trained classifier, we then present a number of examples without their condition labels, and see whether they are classified as the correct conditions. 
 Because we (but not the trained classifier) know the actual conditions associated with these examples, we can evaluate the accuracy of the classifier by seeing how many of the test examples were classified as the correct condition.  
 
+The same process can also be done in a regression context, to predict values of a variable that may vary from trial to trial (such as reaction time or the luminance of a stimulus image).
+
 ### Support Vector Machine Classification
 
-*Define features in this section. Include link between features and dimensions for SVM classifcation*
+The current version of DDTBOX uses support vector machines (SVMs) for classification and regression.
+For a clear and accessible introduction to support vector machines for classification and regression see the book by [James, Witten, Hastie & Tibshirani (2013)](http://www-bcf.usc.edu/~gareth/ISL/).
+How SVMs are used in DDTBOX is briefly described below.
 
-_Describe classification approach and supervised learning. Describe the focus on prediction, and describe the outcome measur as the ability of the classifier to correctly predict the condition labels associated with the data_
+
+
+*Define features in this section. Include link between features and dimensions for SVM classifcation*
 
 *Define conditions. These could be experimental trial types, such as the stimulus type, or the participant response (correct/incorrect etc.)*
 
@@ -29,7 +38,7 @@ _Describe classification approach and supervised learning. Describe the focus on
 
 *Explain how accuracy is calculated for SVM classification*
 
-For an accesible introduction to support vector machines for classification and regression see [James, Witten, Hastie & Tibshirani (2013)](http://www-bcf.usc.edu/~gareth/ISL/).
+
 
 ### Support Vector Regression
 
@@ -39,12 +48,10 @@ For an accesible introduction to support vector machines for classification and 
 
 *Explain how accuracy is calculated and how SVR accuracy measures can be interpreted*
 
-### Deriving information time courses
-
-*Describe time windows approach and usefulness for obtaining information time-courses*
-
 
 ### How DDTBOX performs decoding analyses
+
+*Get from DDTBOX manuscript*
 
 *This section could be an overview of the data transformations at each step up until decoding and feature weights extraction, so that the user can understand each step of the process. Each step of this process is described in more detailed in under the headings below*
 
@@ -52,14 +59,15 @@ For an accesible introduction to support vector machines for classification and 
 
 *Include block/run-averaging of ERPs*
 
-*Note: Go through all of the decoding configuration settings and add each option description here. Ideally the user will read this section and then link the information here to the configuration settings in the next section*
-
 *Describe vector preparation and mention that DDTBOX converts the data into a single vector*
 
 ## Decoding approaches for EEG data
 
 There are three main decoding approaches available in DDTBOX: spatial, temporal and spatiotemporal decoding. 
 These differ with respect to the features used for classification and regression.
+Examples of each decoding approach are shown in the figure below.
+
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Decoding-Approaches.jpg)
 
 ### Spatial decoding
 
@@ -69,7 +77,6 @@ In other words, the mean amplitude of the signal (averaged over the decoding tim
 The features in this decoding approach are the average potential amplitudes within a time window at each electrode. 
 For example, if decoding using 64-channel EEG then there will be 64 features used for analyses (i.e. a 64 dimensions in the dataset).
 
-*Include image displaying spatial decoding approach*
 
 ### Temporal decoding
 
@@ -78,25 +85,49 @@ A separate decoding analysis is done for each electrode.
 The features in this decoding approach are the potential amplitudes at each time point for a given electrode.
 For example, if there are 10 samples within the time window of interest then there will be 10 features used for analyses (i.e. 10 dimensions in the dataset).
 
-*Include image displaying temporal decoding approach*
 
-### Spatio-temporal decoding
+### Spatiotemporal decoding
 
-Spatio-temporal decoding performs MVPA on the pattern of potential amplitudes at each time point within a time window, across all electrodes included in the analysis.
+Spatiotemporal decoding performs MVPA on the pattern of potential amplitudes at each time point within a time window, across all electrodes included in the analysis.
 This is similar to temporal decoding, except that data from all electrodes are used to train and test the classifier (instead of one electrode at a time).
 The features in this decoding approach are the potential amplitudes at each time point, for each electrode included in the analysis.
 For example, if there are 10 samples within the time window of interest and 64 channels then there will be 640 features used for analyses (i.e. 640 dimensions in the dataset).
 
-*Include image displaying spatiotemporal decoding approach*
-
 
 ### Cross-validation
 
-*Describe cross-validation and how it can be used to improve classifier accuracy while minimising circularity.*
+In many machine learning applications, a classifier is trained on a set of data (the training dataset), and is then tested on a separate set of data (the test dataset).
+For example, we could split all of our EEG epochs into two sets, each with epochs corresponding to one of two conditions (faces or chairs).
+We would train the classifier on one dataset and then use this trained classifier to predict the conditions corresponding to each epoch in the test dataset.
+The resulting *classification accuracy* is the proportion of correctly-classified epochs in the test dataset.
 
-*Note that DDTBOX also uses repetitions of analyses with independent allocations to each subset, to minimise effects of drawing biases on the results*
+If there is a very large amount of data available, then this may be a satisfactory way to test the performance of the classifier (and test whether the classification accuracy is above chance).
+However, neuroimaging datasets are usually very small, with only tens or hundreds of epochs available per condition.
+With small amounts of data, the rule that the trained classifier uses to distinguish between conditions can be greatly affected by which data happens to be used for training.
+For example, say we have 50 data points per condition (for conditions A and B).
+We train the classifier on the first 25 data points from A and B, and we then train a separate classifier based on data points 26-50 from A and B. 
+These two trained classifiers may produce very different rules for distinguishing between conditions A and B. 
+This is because when there is a small sample size each datapoint has a large influence on the rule that the classifier creates to distinguish between conditions.
+By extension, any noise or random variability present in these data points will also influence how the classifier forms its discrimination rule.
+This can result in highly variable classification accuracy results, depending on which data are used for training and testing the classifier.
 
-*Describe that it is theoretically possible that accuracy estimates are inflated due to chance allocation to training and test datasets, the analyses are usually repeated by performing all cross-validation steps but with a new random assignmed of trials to each subset of trials that makes up each cross-validation set. For example, when using 5-fold cross-validation, a new random subset of trials is allocated to each of the 5 sets used for cross-validation in each full repetition of the cross-validation analyses.*
+A more stable estimate of classification accuracy can be achieved by performing *k-fold cross-validation*. 
+This involves first splitting the entire dataset into k sets.
+For example, for 5-fold cross validation 20% of the data from each condition are assigned to each of 5 sets.
+Data from the first 4 sets are used to train the classifier, and the 5th set is used to test the classifier. 
+This procedure is performed k times, but with a different set of data used for testing the classifier each time.
+Classification accuracy scores are then averaged over the k analyses, to give a single classification accuracy score.
+
+This approach minimises the influence of individual data points in the training and test set, while still retaining a lot of data to train the classifier for each cross-validation fold. 
+For further discussion and some theoretical motivations for the cross-validation procedure see [James, Witten, Hastie & Tibshirani (2013)](http://www-bcf.usc.edu/~gareth/ISL/).
+
+DDTBOX allows for performing k-fold cross-validation, with the number of folds determined by the user.
+Generally, using 5 or 10 folds has been shown to work well in a wide variety of applications. 
+
+Another important source of variability when using k-fold cross-validation is related to the allocation of data points to each of the k sets.
+For example, the combination of data points that happen to be included in a certain set may increase or decrease classification performance by chance, when this set is used to train or test the classifier.
+To help minimise this variability, DDTBOX can also perform repetitions of the k-fold cross-validation analyses, but with indepent allocations of data points to each of the k sets for each repetition.
+The classification accuracy estimate is averaged over all cross-validation steps and analysis repetitions.
 
 ### Cross-condition decoding
 

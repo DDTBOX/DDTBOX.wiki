@@ -14,4 +14,4 @@ This dataset is from the experiment described in [Bode & Stahl (2014)](dx.doi.or
 The basic experimental design and EEG data is described in the [tutorial on decoding epoched EEG data](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data).
 
 
-## Non-EEG datasets
+## Other types of datasets
