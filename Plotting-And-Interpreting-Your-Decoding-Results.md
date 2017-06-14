@@ -104,33 +104,140 @@ And the group results plotting version is:
 
 `EXAMPLE_plot_group_results.m`
 
-As with the decoding and group analyses configuration scripts, you can copy and rename these scripts for your own studies, for example as `MYSTUDY_plot_group_results.m`.
+As with the decoding and group analyses configuration scripts, you can copy and rename these scripts for your own studies, for example as `MYSTUDYNAME_plot_group_results.m`.
 
 
-### Individual results plots
+### Single subject results plots
 
+In this script `EXAMPLE_plot_individual_results` we first need to set some variables related to how the single subject decoding results files were saved, so that DDTBOX can locate these files. 
 
+We first define which subjects' results we want to plot by setting `sbj_todo` to the subject numbers corresponding to the subject numbers in the decoding configuration script. 
+We then need to specify the study name, the directory in which the results were saved, the discrimination group labels, and the decoding parameters.
+These can be copied from the decoding configuration script.
 
+For example:
 
+```
+% Choose subjects for plotting results
+sbj_todo = [1:5] % Display results for the first 5 subjects
 
+% Set directory containing single subject results
+output_dir = 'Desktop/decoding results' 
+
+% Study name (used for labeling saved single subject results files)
+study_name = 'MYSTUDYNAME'
+
+% Decoding parameters that were used. These can be copied
+% from the decoding configuration script
+cross = 0
+analysis_mode = 1
+st_mode = 3
+avmode = 1
+window_width_ms = 10
+step_width_ms = 10
+
+```
+
+Next, we must specify whether we want to display the results of the permuted-labels decoding analyses (if these were performed). 
+To display the permuted-labels decoding results set `PLOT.perm_disp = 1`.
+
+If plotting temporal decoding results, we must also specify the filepath and name of the channel locations file.
+Temporal decoding results are plotted as a heat map, so we need to specify a colormap that assigns different colours to different values.
+A list of premade colormaps can be found on the [MATLAB documentation site](http://mathworks.com/help/matlab/ref/colormap.html).
+
+```
+PLOT.channellocs = 'My Study Folder/channel locations/'
+PLOT.channel_names_file = 'mystudy_channel_inf.mat'
+PLOT.temporal_decoding_colormap = 'jet'
+
+```
+
+The remaining settings are related to the properties of the lines and text in the results plot figures.
+These are explained in the code comments of `EXAMPLE_plot_individual_results.m`. 
+Changing these requires some basic knowledge of plotting in MATLAB. 
 
 
 ### Group results plots
 
+The group results plotting script `EXAMPLE_plot_group_results` first requires us to set the filepath of the group results file. 
+This is automatically generated when running group-level analyses, and its file name is prefaced by the study name, followed by `_GROUPRES`.
+
+Next, we can decide whether we want to plot the decoding accuracy results and/or the results of feature weights analyses.
+To plot both we can set each to 1:
+
+```
+PLOT.decoding_performance_results = 1
+PLOT.feature_weights_results = 1
+
+```
+
+Next, we specify the types of data used for plotting group decoding results. 
+We can choose whether to display the permuted labels analysis results, whether to highlight time windows with statistically significant decoding accuracies (above chance), and whether to plot the group mean, median, or trimmed mean of decoding accuracy scores.
+If plotting temporal decoding results, we can also specify the colormap used for plotting the scalp maps.
+
+```
+% display the results from permutation test in figure as separate line? 0=no / 1=yes
+ANALYSIS.permdisp = 1
+
+% Display statistically significant steps in results figure? 0=no / 1=yes
+ANALYSIS.disp.sign = 1
+
+% Plot the group mean, median or trimmed mean decoding performance. 
+% 0 = mean / 1 = trimmed mean / 2 = median
+ANALYSIS.plot_robust = 0
+
+% Choose the colormap for temporal decoding results scalp maps
+ANALYSIS.disp.temporal_decoding_colormap = 'jet'
+```
+
+The next section contains a long list of MATLAB plotting parameters related to the properties of axis labels, lines, error bars and statistical significance markers.
+These are explained in the code comments of `EXAMPLE_plot_group_results`.
+Changing these requires some basic knowledge of plotting in MATLAB.  
+
+Finally, there are several options for the display of feature weights analysis results. 
+Feature weights will be displayed for the analysis time windows selected for group-level statistical analyses.
+
+Here we can specify whether to plot maps of the average z-standardised feature weights across subjects, as well as scalp maps thresholded for statistical significance (corrected and uncorrected for multiple comparisons). 
+This can be done for feature weights averaged over all time windows, or for each time window separately.
+We can also specify the colormap used for plotting the feature weights heat maps.
+
+```
+% Maps and stats for averaged analysis time windows (1 = plot / 0 = don't plot)
+
+% z-standardised average FWs
+ANALYSIS.fw.display_average_zmap = 1;
+
+% Significance-thresholded map uncorrected for multiple comparisons
+ANALYSIS.fw.display_average_uncorr_threshmap = 1;
+
+% Significance-thresholded map corrected for multiple comparisons
+ANALYSIS.fw.display_average_corr_threshmap = 1; 
 
 
+% Maps and stats for each analysis time window (1 = plot / 0 = don't plot)
 
+% z-standardised average FWs
+ANALYSIS.fw.display_all_zmaps = 0;
 
+% Significance-thresholded map uncorrected for multiple comparisons
+ANALYSIS.fw.display_all_uncorr_thresh_maps = 0;
 
+% Significance-thresholded map corrected for multiple comparisons
+ANALYSIS.fw.display_all_corr_thresh_maps = 0; 
+
+ % Colormap for plotting of feature weights scalp maps
+ANALYSIS.fw.colormap = 'jet';
+``` 
 
 
 ## Changing default plotting settings
 
 The default settings for creating single subject and group results plots can be changed by editing hard-coded variables in `dd_set_plotting_defaults` (group results plots) and `dd_set_plotting_defaults_indiv` (single subject results plots).
-These functions are called by the decoding function `decoding_erp` and the group level analysis function `analyse_decoding_erp` to generate plotting settings that are used as input to `display_group_results_erp` and `display_indiv_results_erp`. 
+These functions are called by the decoding function `decoding_erp` and the group level analysis function `analyse_decoding_erp` to automatically generate plotting settings that are used as input to `display_group_results_erp` and `display_indiv_results_erp`. 
 
-Each setting is explained in the code comments.
+You can edit the code in these functions to change the defaults to your preferences.
+It is always a good idea to save a backup of each function, in case any changes cause the function to stop working.
+Each setting is explained in the code comments - these are very similar to the settings defined in the custom plotting scripts described above.
+
 Changing these settings requires some knowledge of MATLAB common plotting functions and their inputs. 
- 
-
-*Describe that many of the same settings as defined in the custom plotting scripts can also be altered in the default plotting parameters functions, to be define the settings for plots that are automatically generated when running decoding analyses (single subject results) and group analyses.*
+A basic guide to MATLAB plotting commands can be found [here](https://mathworks.com/help/matlab/learn_matlab/basic-plotting-functions.html). An accessible introduction to plotting in MATLAB can be found in chapter 9 of [MATLAB for Behavioral Scientists](http://cw.routledge.com/textbooks/matlab).
