@@ -53,7 +53,7 @@ You will then be prompted (in the MATLAB command line) to enter the last time wi
 
 ### Limitations of current methods of group-level inference testing
 
-An important issue relating to group-level inference testing of decoding accuracies was recently raised by [Allefeld et al. (2016)](dx.doi.org/10.1016/j.neuroimage.2016.07.040). 
+An important issue relating to group-level inference testing of decoding accuracies was recently raised by [Allefeld et al. (2016)](https://dx.doi.org/10.1016/j.neuroimage.2016.07.040). 
 They show that applying group-level t tests to decoding accuracies derived from decoding of single subject datasets does not provide information that can be used to make inferences about whether the presence of decodable information is typical for the studied population.
 This is because the true values of 'information-like' measures such as decoding accuracy cannot be below chance.mInstead, these group-level tests provide inferences related to the global null, or the hypothesis that there is no effect in any tested subjects in the sample.
 For a more comprehensive explanation see the abovementioned paper by Allefeld et al. (2016).
