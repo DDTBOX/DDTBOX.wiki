@@ -37,7 +37,11 @@ As spatiotemporal decoding was used, feature weights were averaged across timepo
 
 ## Step 1: Prepare the data for MVPA
 
-*State that we will use pre-organised data, but list some options for converting EEG data into a format compatible with DDTBOX*
+First, the EEG datasets must be converted into a format that is compatible with DDTBOX.
+The tutorial dataset has already been converted to this format, so this step can be skipped. 
+
+We have supplied a function that automatically converts data epcohed in EEGLAB or ERPLAB into DDTBOX-compatible datasets, described in more detail [here](https://github.com/DDTBOX/DDTBOX/wiki/Converting-Epoched-Data-From-EEGLAB-And-ERPLAB). 
+If you have epoched your data in a format other than EEGLAB/ERPLAB, then you can adapt the code to convert your epoched dataset.
 
 ## Step 2: Create a decoding configuration script
 
@@ -60,18 +64,17 @@ Also, specify the directory in which the decoding results will be stored, for ex
 
 Next we will need to specify the paths of all single subject datasets relative to the base directory.
 We will store all of our single subject datasets in one folder named `EEG data` within the `bdir` directory, and label the EEG data files as `sbjX_data` for the Xth participant dataset.
-We can use code comments to label each dataset.
-
-*TODO: Modify with dataset names of final dataset. Perhaps rename the original data files to fit this format*
+We can use code comments (text following the % symbol) to label each dataset. 
+For example, here each subject is labeled 'subject 1', 'subject 2', 'subject 3', ... 'subject n'.
 
 ```
 sbj_code = {...
 
-    ['EEG data/sbj1_data'];... % subject 1
-    ['EEG data/sbj2_data'];... % subject 2 
-    ['EEG data/sbj3_data'];... % subject 3
-    ['EEG data/sbj4_data'];... % subject 4
-    ['EEG data/sbj5_data'];... % subject 5
+    ['EEG data/sbj1'];... % subject 1
+    ['EEG data/sbj2'];... % subject 2 
+    ['EEG data/sbj3'];... % subject 3
+    ['EEG data/sbj4'];... % subject 4
+    ['EEG data/sbj5'];... % subject 5
 
     };
 ```
