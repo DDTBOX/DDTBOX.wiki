@@ -1,15 +1,24 @@
 
 ## List of configurable settings for group level analyses
 
-*Include an overview of the analyses config script and mention that everything (settings and results) is saved in the ANALYSIS structure*
+Group analysis settings are defined in the configuration script `EXAMPLE_analyse_decoding_results`.
+This script also calls the DDTBOX functions that perform group-level statistical analyses of decoding performance and feature weights.
+The configuration script can be copied and renamed for your own studies, for example as `MYSTUDYNAME_analyse_decoding_results`.
+
+This script, like the decoding configuration script, contains a list of settings that need to be determined by the user.
+
+All settings defined in this script are also saved with the group results in a single matlab file.
+This file is prefixed by the study name (e.g. EXAMPLE) followed by `_GROUPRES`. 
+The settings are saved in the `ANALYSIS` structure within this file.
 
 ---
 
 ### Filepaths and locations of subject datasets
 
-*Include an explanation of this section*
+Here we need to set the study name and decoding results directory filepaths (as defined in the decoding configuration script), which will help DDTBOX find our single subject decoding results files.
+The base directory `bdir` also must be defined if we are analysing temporal decoding results or feature weights, so that DDTBOX can find an appropriate channel locations file.
 
-These settings should be the same as those in the decoding configuration script.
+Unless you have moved your single subject decoding results, these settings should be the same as those in the decoding configuration script.
 
 #### Adjustable settings
 
@@ -22,8 +31,7 @@ These settings should be the same as those in the decoding configuration script.
 
 ### Selecting subject datasets and discrimination groups for analyses
 
-*Include an explanation of this section*
-
+Here you can select the subjects to include in group-level analyses, and specify the discrimination group(s) used for decoding.
 
 #### Adjustable settings
 
@@ -35,9 +43,9 @@ These settings should be the same as those in the decoding configuration script.
 
 ### EEG dataset information
 
-*Include an explanation of this section*
-
-*Explain that channel information files are only needed when analysing temporal decoding or feature weights results and plotting scalp maps*
+In this section you need to provide some details about the EEG dataset (used for plotting the results). 
+Setting the filepaths and filenames in `channel_names_file` and `channellocs` is only required when plotting temporal decoding results or feature weights.
+The settings in this section can also be copied from the decoding configuration script.
 
 #### Adjustable settings
 
@@ -51,19 +59,20 @@ These settings should be the same as those in the decoding configuration script.
 
 ### Condition and discrimination group (dcg) information
 
-*Include an explanation of this section*
+In this section the condition and discrimination group labels are defined, which are used for finding the single subject results files and labeling the plots of group results.
+These can be copied from the decoding configuration script.
 
 #### Adjustable settings
 
 - `cond_labels` --- This array stores the names of each condition used for classification or regression. Each number corresponds to a column of the data array used for decoding. For example, data from condition 1 or `cond_labels{1}` is stored in the first column of `eeg_sorted_cond`.
-- `dcg` --- Discrimination groups are defined here. Each entry in this array contains a vector of two or more numbers corresponding to the condition labels. For example, `dcg{1} = [1, 2]` means that condition numbers 1 and 2 will be compared for this discrimination group. *Check whether SVR just needs one entry for the dcg, and modify this section accordingly*
+- `dcg` --- Discrimination groups are defined here. Each entry in this array contains a vector of two or more numbers corresponding to the condition labels. For example, `dcg{1} = [1, 2]` means that condition numbers 1 and 2 will be compared for this discrimination group. SVR analyses only require one condition per discrimination group.
 - `dcg_labels` --- This array stores the name/label of each discrimination group. For example, if dcg{1} compares correct and incorrect task responses, then we may set `dcg_labels{1} = 'correct vs. incorrect'`.
 
 ---
 
 ### Group-level analysis and plotting parameters
 
-*Include an explanation of this section*
+This section contains information about the settings used at decoding (used to find the correct single subjects decoding results files), as well as the settings for group-level analyses of decoding performance and feature weights. 
 
 Many of these settings appear in the decoding configuration script, for example `analysis_mode` and `stmode`.
 These should be set to the same values as in the decoding configuration script.
@@ -76,7 +85,7 @@ These should be set to the same values as in the decoding configuration script.
 - `window_width_ms` --- The width of the sliding analysis window in ms
 - `step_width_ms` --- The step size with which the sliding window was moved through the epoch
 
-**Temporal decoding analysis options**
+**Options specific to temporal decoding analyses**
 
 - `allchan` --- Select whether to analyse decoding results for all channels
 - `relchan` --- Specify channels to be analysed for temporal decoding results (if using all channels was not selected)
@@ -85,19 +94,19 @@ These should be set to the same values as in the decoding configuration script.
 #### Group-level statistical analysis settings
 
 - `pstats` --- Set the critical p-value for null hypothesis significance testing
-- `group_level_analysis` --- Select the group-level analysis method to use. DDTBOX currently supports analyses based on paired-samples t tests, or global null testing and population prevalence estimation using the minimum statistic method.
+- `group_level_analysis` --- Select the group-level analysis method to use. DDTBOX currently supports analyses based on: 1) paired-samples t tests, or 2) global null testing and population prevalence estimation using the minimum statistic method.
 
 **If using the method based on the minimum statistic**
 
 - `P2` --- The number of second-level permutations to generate
-- `minstat_multcomp` --- Select whether to correct for multiple comparisons using the [Nicholls & Holmes (2001)](dx.doi.org/10.1002/hbm.1058) method.
+- `minstat_multcomp` --- Select whether to correct for multiple comparisons using the method in [Nicholls & Holmes (2001)](dx.doi.org/10.1002/hbm.1058).
 
 **If using paired-samples t tests**
 
-- `permstats` --- Specify whether to test against theoretical chance or the permutation test results
-- `drawmode` --- If testing against the permutation test results, select whether to derive the permutation results from within-subject averaged accuracies, or results of randomly-selected analyses (full sets of cross-validation) from each participant (stricter)
-- `groupstats_ttest_tail` --- Select whether to use one- or two-tailed testing. If using one-tailed testing, specify the expected direction of effects (left/right tailed testing)
-- `use_robust` --- Select whether to use Student's t or the more robust Yuen's t based on trimmed means and winsorized variances
+- `permstats` --- Specify whether to test against theoretical chance or the permuted labels decoding results
+- `drawmode` --- If testing against the permuted labels results, select whether to derive the permuted labels results from within-subject averaged accuracies, or results of randomly-selected analyses (full sets of cross-validation) from each participant. The latter approach results in a more conservative test.
+- `groupstats_ttest_tail` --- Select whether to use one- or two-tailed testing. If using one-tailed testing, specify the expected direction of effects (left/right tailed testing). 
+- `use_robust` --- Select whether to use Student's t or the more robust Yuen's t (based on trimmed means and winsorized variances)
 - `trimming` --- Percent trimming for the trimmed mean
 
 **Multiple comparisons correction options when using t tests**
