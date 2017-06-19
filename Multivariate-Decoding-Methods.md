@@ -34,9 +34,23 @@ How SVMs are used in DDTBOX is briefly described below.
 
 *Define conditions. These could be experimental trial types, such as the stimulus type, or the participant response (correct/incorrect etc.)*
 
-*Note: Describe multi-class classification and how this is handled in DDTBOX. May need to specify the flags to use with LIBSVM to do multi-class classification*
-
 *Explain how accuracy is calculated for SVM classification*
+
+
+### Classification using more than 2 classes
+
+In DDTBOX classification when there are more than 2 categories is performed using the 'all pairs' method.
+A classifier is tested on each pair of categories (e.g. for 3 categories: 1 vs. 2, 1 vs. 3, 2 vs. 3). 
+The predicted category label is that which was chosen the most across comparisons.
+For example, with 3 categories, let's say that category 1 was chosen when testing against both 2 and 3, and that category 2 was chosen over category 3. Category 1 has two votes, category 2 has one vote, and category 3 has zero votes (as it was never chosen by the classifier). 
+Category 1 is the winner over all pairs of decisions, and so the classifier decides that this exemplar comes from category 1.
+
+Sometimes there will be tied values across categories. 
+For example, with 4 categories it is possible that two categories will be chosen an equal number of times.
+In this case, the decision value output by LIBSVM or LIBLINEAR are used to choose a winner among these tied categories.
+The Category with a the largest summed decision value across comparisons is declared the winner, and selected by the classifier. 
+
+*Note: I will need to explain how decision values in LIBSVM work, or provide an intuitive explanation here.*
 
 
 
