@@ -127,8 +127,13 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 
 [**Features under development**](https://github.com/DDTBOX/DDTBOX/wiki/Features-Under-Development)
 
+- List of proposed features
+
 [**Release history**](https://github.com/DDTBOX/DDTBOX/wiki/Release-history)
 
 [**Glossary**](https://github.com/DDTBOX/DDTBOX/wiki/Glossary)
 
 [**MVPA datasets**](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Datasets)
+
+- EEG datasets
+- Other types of datasets
