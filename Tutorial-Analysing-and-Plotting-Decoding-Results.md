@@ -138,6 +138,7 @@ The value for the next setting `group_level_analysis` depends on whether we will
 - For the minimum statistic method set `group_level_analysis = 1`. 
 - For t tests set `group_level_analysis = 2`.
 
+We will use paired-samples t tests in this tutorial, but please try running the analyses using the minimum statistic method for comparison.
 
 ### Settings for the minimum statistic method
 
@@ -158,7 +159,7 @@ To follow Bode & Stahl (2014) we will use student's t rather than the more robus
 The parameter `trimming` does not need to be set when using Student's t.
 
 ```
-permststs = 2
+permstats = 2
 drawmode = 1
 groupstats_ttest_tail = 'right'
 use_robust = 0
@@ -297,24 +298,55 @@ The map that is corrected for multiple comparisons is much more conservative aft
 
 ### Accessing the outputs of DDTBOX group-level statistical analyses
 
+While the above figures give a nice summary of the results, we also want direct access to the results of our statistical analyses. 
+To access these results first load the group results file in the output directory (where the single subject results were also saved). 
+This is a .mat file created during group analyses, and will have the prefix of the study name `FLANKER` followed by `_GROUPRES_`.
+
+This file contains two MATLAB structures: `ANALYSIS` and `FW_ANALYSIS`.
+Structures contain different types of MATLAB data types, such as vectors, matrices and cell arrays - double click on one of these structures to see the data contained within.
+
+The `ANALYSIS` structure contains all configuration settings for decoding performance and feature weight analyses, as well as the results of decoding performance analyses.
+The `FW_ANALYSIS` structure contains the feature weight analysis results.
+You can check how the group analyses were performed (as well as other aspects of the EEG dataset) by accessing the information in these structures. 
+
+#### Decoding performance analysis results
+
+Results of decoding analyses are stored in the structure `RES` inside the `ANALYSIS` structure.
+The relevant statistical outputs for our analyses are listed below:
+
+`t_ttest` - t values resulting from the paired-samples t tests at each analysis time window
+
+`p_ttest` - the p-value from t tests for each analysis time window
+
+`h_ttest_uncorrected` - results of null hypothesis tests for each analysis time window, not corrected for multiple comparisons (0 = don't reject null hypothesis / 1 = reject null hypothesis)
+
+`h_ttest` - results of null hypothesis tests for each analysis time window, corrected for multiple comparisons (0 = don't reject null hypothesis / 1 = reject null hypothesis)
+
+Mean classification accuracy scores and feature weights for each subject are also stored in the `RES` structure, which you can use for your own analyses or to check the validity of the assumptions behind your chosen statistical analysis method.
 
 
+#### Feature weight analysis results
 
-*Show examples of outputs from each analysis method, and annotate the results figures. Also explain the statistical outputs in the GROUPRES file. Perhaps write an example results section to show how these outputs are integrated into results text in a manuscript*
+Results of feature weights analyses are stored in `FW_ANALYSIS`.
+As we are mainly interested in analyses of feature weights averaged across our selected analysis time windows, the following vectors are most relevant:
 
+`p_matrix_z_averagestep_uncorr` - p-values from paired-samples t tests at each channel (not corrected for multiple comparisons).
 
+`p_matrix_z_averagestep_corr` - p-values from paired-samples t tests at each channel (not corrected for multiple comparisons).
+The strong FWER control permutation test generates corrected p-values (see the section on "permutation testing based on maximum t statistics" in the [correcting for multiple comparisons](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons) section).
 
+`h_matrix_z_averagestep_uncorr` - results of null hypothesis tests for each electrode, not corrected for multiple comparisons (0 = don't reject null hypothesis / 1 = reject null hypothesis)
 
-
-
-
-
-
-
-
-
-
+`h_matrix_z_averagestep_corr` - results of null hypothesis tests for each electrode, corrected for multiple comparisons (0 = don't reject null hypothesis / 1 = reject null hypothesis)
 
 
+## Tutorial summary
 
+After completing this tutorial and the [decoding epoched EEG data tutorial](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data) you should have a good idea of how to run MVPA on single subject datasets, and analyse these results at the group level.
+If you would like to do some more MVPA practice, try different decoding or group analysis settings to that which we have used in the tutorial.
+You could also design your own analyses based on our library of user-contributed [MVPA datasets](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Datasets).
 
+If you are interested in running MVPA on your own data, we strongly suggest that you read the methods papers mentioned in the tutorials and the wiki.
+Optimal experimental designs and analysis approaches for MVPA can have subtle differences when compared to univariate analyses.
+Further discussion and recommended reading is provided in the [MVPA resources and advice](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Resources-and-Advice) section of the wiki.
+You can also ask questions using the [DDTBOX mailing list](https://github.com/DDTBOX/DDTBOX/wiki/The-DDTBOX-Mailing-List).
