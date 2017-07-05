@@ -7,7 +7,7 @@ The group-level analyses in this tutorial will follow the analysis approach as d
 We will also use some analysis methods that have been added to DDTBOX after this paper was published.
 
 If you have completed the tutorial on decoding epoched EEG data then you can use these single-subject decoding results for the group-level analyses here.
-Otherwise, you can download this [example dataset]() which contains decoding results from the same group of subjects. *TODO: Make and upload this dataset. I can convert the files to single precision before uploading, and state that here (so that they can be downloaded more quickly). Remember to include channel locations file*
+Otherwise, you can download this [example dataset]() which contains decoding results from the same group of subjects.
 
 ## Step 1: Organise the single subject decoding results and channel information files
 
@@ -91,8 +91,7 @@ channellocs = [bdir, 'locations/']
 
 ### Defining conditions and discrimination groups
 
-The condition labels and discrimination group information should be the same as set in the [EEG decoding tutorial configuration script](). *Link to the page with this script example*
-To complete this section you can just copy the settings from that script, however we will go through the settings again here.
+The condition labels and discrimination group information should be the same as set in the [EEG decoding tutorial configuration script](). To complete this section you can just copy the settings from that script, however we will go through the settings again here.
 
 This experiment trained classifiers to discriminate betweeen correct responses (condition 1) and error responses (condition 2), so we set our conditions as:
 
@@ -190,9 +189,13 @@ plot_robust_trimming = 20
 ### Options for feature weights analyses
 
 We are now at the last section in the configuration script, and almost ready to run our group-level analyses. 
-We just need to configure our feature weights analyses.
+However we still need to configure our feature weights analyses.
 Feature weights analyses are usually performed after running group-level analyses once to get the classification accuracy results. 
-For example, Bode & Stahl analysed feature weights only for those time windows which showed statistically significantly above chance decoding accuracy; feature weights are very difficult to interpret if we cannot determine whether there is decodable information present in the first place.
+This is because feature weights are very difficult to interpret if we cannot determine whether there is decodable information present in the first place.
+
+In this tutorial we analyse feature weights using a different time window to that in Bode & Stahl (2014).
+We will examine feature weights during the error positivity component (evident between 100-300ms from response onset in their study).
+This analysis was chosen to show that this ERP effect with a well-defined topography is also reflected in the spatial distribution of feature weights results.
 
 We want to analyse feature weights corrected using the [Haufe et al. (2014)](dx.doi.org/10.1016/j.neuroimage.2013.10.067) method, so we set `fw.do = 1` and `fw.corrected = 1`.
 We will use a critical alpha of 0.05, so we set `fw.pstats = 0.05`.
@@ -201,6 +204,7 @@ As we are only interested in feature weights with z-scores above zero, we set `f
 We will use the permutation test for multiple comparisons corrections by setting `fw.multcompstats = 3`.
 . For the permutation test we will generate 5000 permutations to get good probability coverage across the null hypothesis distribution, and so set `fw.n_iterations = 5000`.
 As we are not using the KTMS multiple comparisons correctio procedure we do not need to set `fw.ktms_u`.
+For now we will leave `fw.steps_for_testing` and `fw.disp_steps` blank, as we can set these later when running our decoding analyses.
 
 ```
 fw.do = 1
@@ -211,6 +215,8 @@ fw.trimming = []
 fw.ttest_tail = 'right'
 fw.multcompstats = 3
 fw.n_iterations = 5000
+fw.steps_for_testing = [];
+fw.disp_steps = [];
 ```
 
 Finally, we need to specify how to plot the feature weights results. 
@@ -236,11 +242,62 @@ fw.display_all_corr_thresh_maps = 0
 
 ## Step 3: Run group-level analyses and plot the results
 
-We are now ready to run the group-level analyses.
+We can now run the group-level analyses by executing the configuration script.
+This will pass your settings into the DDTBOX group analysis functions, which will complete statistical analyses and plot the results.
 
-*Go through group-level analyses and record the prompted input settings - explain these and what to enter for each.*
+If the setting for `laststep` is left blank, then DDTBOX will print the total number of analysis time windows to the command line, and ask you to input the last analysis time window that you want to include in statistical analyses. 
+For example, if we were only interested in time windows leading up to (but not following) response onset, we would select time window 49 as the last time step.
+We will analyse results from all time windows, and so we will enter 90 into the command line.
 
-*Include what to input when prompted after running the group-level analyses script (i.e. the last time window to analyse - just analyse them all)*
+Similarly, we have not defined `fw.steps_for_testing` or `fw.disp_steps` in the configuration script, and will be prompted to enter the time windows for feature weights analysis and plotting.
+Usually we first look at the decoding performance results to identify time windows of interest with statistically significant above-chance decoding results, and then re-run our analyses to specify the time windows for feature weights.
+This is because our feature weights results are very difficult to interpret for a time window in which the classifiers could not distinguish between correct and error responses.
+For this example we will set both `fw.steps_for_testing` and `fw.disp_steps` to [60:80], corresponding to time windows spanning 100ms to 300ms from participant response onset.
+
+### Interpreting the decoding performance results figure
+
+After statistical analyses are completed DDTBOX will produce figures as requested in the configuration script.
+The first figure that we should check displays the results of the decoding performance analyses. 
+The figure below has been edited to label some important aspects of the plots, but your plot should look similar.
+
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Tutorial-Accuracy-Results.png)
+
+This figure displays the average classification accuracy across subjects for each analysis time window in the epoch, for the actual and permuted-labels decoding analyses.
+Error bars are standard errors of the mean in these plots.
+Timepoints that are shaded yellow are those during which the actual decoding results were statistically significantly higher than that found using permuted-labels analyses, after correction for multiple comparisons.
+We can see in this plot that the response type (correct vs. error) could be decoded from multivariate EEG activity at some time windows before stimulus onset. 
+These results indicate that errors can be detected even before a response has been made, leading to different patterns of EEG activity relative to that preceding correct responses.
+
+### Interpreting the feature weight analysis results figures
+
+Next, let's examine the feature weight analysis results. 
+The first plot that DDTBOX will produce is a matrix of the Z-scored absolute feature weights at each time step, averaged over participants (plotted below).
+
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/FWs_Matrix.png)
+
+This plot is useful for checking whether the feature weights are stable, or whether they vary substantially across analysis time windows.
+If there are distinct sets of analysis time windows with different feature weight patterns across electrodes then it statistical analyses using the average feature weight values across these time windows might not be a good idea.
+The feature weights appear to be stable over time in this case, with relatively large feature weights for central and frontal electrodes.
+You can also verify this by setting `fw.display_all_zmaps = 1` in the configuration script and rerunning the analyses, to plot scalp maps of feature weights at each analysis time window.
+
+DDTBOX will also plot the feature weights averaged over all selected analysis time windows, and a map denoting the locations of feature weights that are statistically significantly above zero, as shown below.
+
+
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Group-Analyses-Tutorial-FWs.png)
+
+
+The average Z-scores are displayed for each electrode in the left panel. 
+We can see high Z-scores at FCz (where the error positivity was prominent in this experiment) as well as across bilateral frontal electrodes.
+This is very similar to the topography of the error positivity in Bode & Stahl (2014) over a similar time range, indicating that our SVM classifiers made use of information related to the ERP differences across correct and error response conditions during this time period.
+While this is not surprising (as the grand average ERPs following correct and error responses were very different during this time range) it shows that feature weight maps can provide useful information regarding the topography of ERP effects.
+
+We have also chosen to plot separate significance-thesholded maps for results that are corrected and uncorrected for multiple comparisons (center and left panels, respectively).
+The map uncorrected for multiple comparisons highlights many of the electrodes with high feature weights in the scalp map of Z-scores.
+The map that is corrected for multiple comparisons is much more conservative after correcting over 64 tests (one for each channel), and only a subset of these electrodes remain statistically significant.
+
+### Accessing the outputs of DDTBOX group-level statistical analyses
+
+
 
 
 *Show examples of outputs from each analysis method, and annotate the results figures. Also explain the statistical outputs in the GROUPRES file. Perhaps write an example results section to show how these outputs are integrated into results text in a manuscript*
