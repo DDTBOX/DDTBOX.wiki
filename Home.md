@@ -114,7 +114,7 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 
 [**(Extra) Converting epoched data from EEGLAB and ERPLAB**](https://github.com/DDTBOX/DDTBOX/wiki/Converting-Epoched-Data-From-EEGLAB-And-ERPLAB)
 
-- Using `dd_converg_eeg_data`
+- Using `dd_convert_eeg_data`
 - Creating SVR condition labels
 - Example EEG processing scripts
 
