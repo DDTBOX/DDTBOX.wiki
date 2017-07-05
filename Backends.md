@@ -5,7 +5,7 @@ Both LIBSVM and LIBLINEAR require installing additional libraries.
 For a guide on how to do this, see the [Getting Started](https://github.com/DDTBOX/DDTBOX/wiki/Getting-Started#setting-up-libsvm-and-liblinear) section of the wiki.
 
 
-## LibSVM
+## LIBSVM
 
 The citation for LIBSVM is as follows:
 
@@ -48,7 +48,7 @@ Support Vector Regression with libsvm - '-s 3 -t 0 -c 0.1'
 Support Vector Regression (continuous) with libsvm - '-s 3 -t 0 -c 0.1'
 ```
 
-## LibLINEAR
+## LIBLINEAR
 
 The citation for LIBLINEAR is as follows:
 

@@ -1,10 +1,8 @@
-_Todo: Describe the multiple comparisons corrections in the Allefeld minimum statistic method, including whether they provide strong or weak FWER control_
-
-*TODO: Remember to describe the outputs given by each multiple comparisons correction in the group results file, and where this information can be located*
-
 This page describes some background information about multiple comparison corrections and error rate control, and lists the correction methods implemented in DDTBox.
 
-## When do we need to correct for multiple tests?
+## Basics of multiple comparisons correction methods
+
+### When do we need to correct for multiple tests?
 
 Before describing the multiple comparisons correction methods in DDTBox we will first describe some core concepts relating to error rate control. Readers familiar with these concepts can skip to the descriptions of each method. Error rate control is a controversial area of statistical theory and practice. We hope that this background information provides context for when you should correct for multiple comparisons in DDTBox MVPA analyses.
 
@@ -20,9 +18,17 @@ The families of tests (and the number of comparisons) is defined by your theoret
 
 In DDTBox we often perform decoding over a large number of successive time windows. This allows us to assess the time windows at which we can differentiate patterns of EEG (or other) responses relative to a stimulus, behavioural response or other event. Because all of our tested time windows are potentially interesting (i.e. related to our hypothesis), each time window (with one test per time window) is included in the 'family'. Searching over a very large time range can involve more tests, involving more severe multiple comparisons corrections and reduced power. Restricting your time window of interest _a priori_ based on theoretical considerations is a powerful way to retain power and sensitivity in your analyses.
 
-### Dependency of EEG signals
+### Temporal dependency of EEG signals
 
-_Describe temporal autocorrelation and state that we can exploit this using certain multiple comparisons procedures_
+EEG amplitude data often exhibits substantial *temporal autocorrelation*, which means that amplitudes are highly correlated across timepoints in the epoched data.
+By knowing the amplitude at one timepoint you can predict the range of plausible amplitudes at nearby timepoints because EEG waveforms are often smooth and continuous.
+MVPA results may also be highly similar across analysis time windows due to this temporal autocorrelation.
+
+This aspect of EEG data also means that the statistical tests that we perform are not completely independent across time windows.
+Consequently, the number of truly independent tests that were are performing can be much lower than the number of analysis time windows in our decoding analyses.
+Some multiple comparisons correction methods can exploit the properties of temporal autocorrelation to give us substantially more power to detect effects compared to methods like the Bonferroni correction.
+Among the measures in DDTBOX these include permutation testing based on maximum t-statistics, and cluster-based permutation tests.
+Both of these correction methods flexibly adapt to the level of temporal autocorrelation, to consistently achieve a good balance between error rate control and sensitivity to detect real effects.
 
 
 ## Types of error rate control
@@ -49,13 +55,13 @@ _Describe methods in DDTBOX to control strong and weak FWER_
 
 
 
-### The false discovery proprition (FDP)
+### The false discovery proportion (FDP)
 
 
 
-## Multiple comparisons correction methods in DDTBox
+## Multiple comparisons correction methods in DDTBOX
 
-DDTBox provides several options for multiple comparisons correction procedures.
+DDTBOX provides several options for multiple comparisons correction procedures.
 Many of these have been adopted from methods used in mass univariate analysis of ERPs, which take advantage of the signal correlations across time points and electrodes in EEG data. 
 
 These methods differ with regard to their ability to detect real effects but also in the inferences that can be made from each corrected family of tests.
@@ -94,7 +100,7 @@ p(2) refers to the second smallest p-value, p(3) refers to the third smallest p-
 
 3. Set k = 1.
 
-4. Check whether p(k) is larger than the critical alpha level / (m + 1 - k). *Check how to do mathematical notation in markdown*
+4. Check whether p(k) is larger than the critical alpha level / (m + 1 - k).
 
 5. If p(k) is larger than this value, then do not reject the null hypothesis H(k) and stop the procedure.
 If the procedure is stopped then all untested null hypotheses H(k + 1) ... H(m) are also not rejected.
@@ -121,7 +127,7 @@ All other tests are not declared statistically-significant.
 
 
 
-### Cluster-based permutation testing using cluster mass
+### Cluster-based permutation testing using the cluster mass statistic
 
 Cluster-based permutation testing ([Bullmore et al., 1999](dx.doi.org/10.1109/42.750253), see also [Maris & Oostenveld, 2007](dx.doi.org/10.1016/j.jneumeth.2007.03.024)) is a method that is very sensitive for detecting effects that span several adjacent time windows.
 It is similar to the Blair-Karniski permutation test above, but uses test statistics derived from clusters (i.e. groups of temporally adjacent statistically significant effects).
@@ -177,5 +183,9 @@ For a more detailed discussion of the properties of false discovery rate control
 
 ## Comparing multiple comparisons correction methods
 
-*Compare results from each correction method on the tutorial dataset results, showing how each method may be more/less sensitive to detect different effects*
+Comparisons and simulation results coming soon!
 
+
+_TODO: Describe the multiple comparisons corrections in the Allefeld minimum statistic method, including whether they provide strong or weak FWER control_
+
+*TODO: Remember to describe the outputs given by each multiple comparisons correction in the group results file, and where this information can be located*

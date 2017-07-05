@@ -14,12 +14,18 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 [**2. Getting started**](https://github.com/DDTBOX/DDTBOX/wiki/Getting-Started)
 
 - What is DDTBOX, and what does it do?
-- Installing and configuring DDTBOX
+- Downloading, installing and configuring DDTBOX
 - Setting up LIBSVM and LIBLINEAR
-- Preparing your data for decoding in DDTBOX
-- Creating a channel locations file
 
 [**3. Preparing your data for analyses in DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Preparing-Your-Data-For-Analyses-In-DDTBOX)
+
+- Structure of epoched data used by DDTBOX
+- Epoched EEG data from EEGLAB and ERPLAB
+- Preprocessing EEG data
+- Independent component activations
+- Other types of data
+- Support vector regresion (SVR) condition labels
+- Creating a channel locations file
 
 [**4. Multivariate decoding methods**](https://github.com/DDTBOX/DDTBOX/wiki/Multivariate-Decoding-Methods)
 
@@ -36,9 +42,10 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 
 - The tutorial dataset
 - The decoding approach
-- Step 1: Converting data for use with DDTBOX
+- Step 1: Prepare the data for MVPA
 - Step 2: Create a decoding configuration script
-- Step 3: Run the decoding analyses
+- Step 3: Run the classification analyses
+- Step 4: Plot the single subject results
 
 [**7. Analysing decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results)
 
@@ -55,7 +62,10 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 
 [**9. Plotting and interpreting your decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Plotting-And-Interpreting-Your-Decoding-Results)
 
-*Still to complete*
+- Single subject decoding results plots
+- Group decoding results plots
+- Using the custom plotting scripts
+- Changing default plotting settings
 
 [**10. Configuring DDTBOX for group level analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Group-Level-Analyses)
 
@@ -67,6 +77,7 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 - Step 1: Organise the single subject decoding results and channel information files
 - Step 2: Create a group-level analysis configuration script
 - Step 3: Run group-level analyses and plot the results
+- Tutorial summary
 
 [**MVPA resources and advice**](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Resources-and-Advice)
 
@@ -99,11 +110,17 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 
 [**(Extra) Preprocessing EEG data for MVPA**](https://github.com/DDTBOX/DDTBOX/wiki/Preprocessing-EEG-Data-For-MVPA)
 
+- Resources for optimising classification performance
+
 [**(Extra) Converting epoched data from EEGLAB and ERPLAB**](https://github.com/DDTBOX/DDTBOX/wiki/Converting-Epoched-Data-From-EEGLAB-And-ERPLAB)
+
+- Using `dd_converg_eeg_data`
+- Creating SVR condition labels
+- Example EEG processing scripts
 
 [**(Extra) Correcting for multiple comparisons**](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons)
 
-- Why do we need to correct for multiple tests?
+- Basics of multiple comparisons correction methods
 - Types of error rate control
 - Multiple comparisons correction methods in DDTBOX
 - Comparing multiple comparisons correction methods
