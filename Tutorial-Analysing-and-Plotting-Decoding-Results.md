@@ -7,7 +7,7 @@ The group-level analyses in this tutorial will follow the analysis approach as d
 We will also use some analysis methods that have been added to DDTBOX after this paper was published.
 
 If you have completed the tutorial on decoding epoched EEG data then you can use these single-subject decoding results for the group-level analyses here.
-Otherwise, you can download this [example dataset]() which contains decoding results from the same group of subjects.
+Otherwise, you can download this [example dataset]() which contains decoding results from the same group of subjects. *TODO: Provide a link to this dataset when uploaded*
 
 ## Step 1: Organise the single subject decoding results and channel information files
 
@@ -35,7 +35,8 @@ Save this file somewhere within the directory `bdir` as set in the EEG decoding 
 
 ## Step 2: Create a group-level analysis configuration script
 
-Next we need to create a group-level analysis configuration script, to tell DDTBOX how we want to run our analyses. 
+Next we need to create a group-level analysis configuration script, to tell DDTBOX how we want to run our analyses.
+An example group-level analysis configuration script for the tutorial dataset is available [here](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Config-Scripts/FLANKER_analyse_decoding_results.m).
 
 The easiest way to do this is to make a copy of the example group-level analysis configuration script `EXAMPLE_analyse_decoding_results.m`. 
 Save a copy of this script with a new name, for example `FLANKER_analyse_decoding_results.m`. 
@@ -66,6 +67,12 @@ Each discrimination group is defined later in the script and contains informatio
 In this study there is only one discrimination group (correct vs. errors), so we set `dcg_todo = [1]`.
 We will not be using cross-condition decoding, so we set `cross = 0`.
 
+```
+sbjs_todo = [1:40]
+dcg_todo = [1]
+cross = 0
+```
+
 ### Specifying information about the EEG data
 
 EEG dataset information is used for plotting of group-level results. 
@@ -85,7 +92,7 @@ We also need to tell DDTBOX about the filepath of our channel locations file.
 Here the channel locations file, called `channel_inf.mat` is stored in a directory named `locations` within the base directory.
 
 ```
-channel_names_file = 'channel_inf.mat'
+channel_names_file = 'channel_inf_flanker.mat'
 channellocs = [bdir, 'locations/']
 ```
 
@@ -140,12 +147,14 @@ The value for the next setting `group_level_analysis` depends on whether we will
 
 We will use paired-samples t tests in this tutorial, but please try running the analyses using the minimum statistic method for comparison.
 
+We will leave the variable `laststep` as an empty vector by setting `laststep = []`. We will be prompted to enter this later when running the group-level analysis. 
+
 ### Settings for the minimum statistic method
 
 There are only two settings for the minimum statistic method: `P2` and `minstat_multcomp`. 
 
 The setting `P2` determines the number of second-level permutations to generate when creating the null hypothesis distribution.
-Following the example in Allefeld et al. (2016) we will use `P2 = 10^7` second-level permutations, however this many permutations takes a long time to generate, so you could just use `P2 = 100000` for this tutorial.
+Following the example in Allefeld et al. (2016) we should use a large number such as `P2 = 10^7` second-level permutations, however it takes a long time to generate this many permutations, so you could just use `P2 = 100000` for this tutorial.
 
 The next setting specifies whether we will plot our results with multiple comparisons corrections.
 We plot corrected results, so we set `minstat_multcomp = 1`.
@@ -174,10 +183,11 @@ multcompstats = 3
 n_iterations = 5000
 ```
 
-### Options for plotting classifier accuracy results
+### Options for plotting classification accuracy results
 
 Once we have done the hard work of data analysis we want to see our results, so we tell DDTBOX to show us the decoding results, permutation decoding results, and to indicate statistically-significant time windows (corrected for multiple comparisons). 
 We will plot group mean classification accuracy scores, and so don't need to worry about the trimming parameters.
+We also don't need to set `disp.temporal_decoding_colormap` as this is only used when running analyses on temporal decoding results (we have used spatiotemporal decoding here).
 
 ```
 disp.on = 1
@@ -187,7 +197,7 @@ plot_robust = 0
 plot_robust_trimming = 20
 ```
 
-### Options for feature weights analyses
+### Options for feature weight analyses
 
 We are now at the last section in the configuration script, and almost ready to run our group-level analyses. 
 However we still need to configure our feature weights analyses.
@@ -205,18 +215,18 @@ As we are only interested in feature weights with z-scores above zero, we set `f
 We will use the permutation test for multiple comparisons corrections by setting `fw.multcompstats = 3`.
 . For the permutation test we will generate 5000 permutations to get good probability coverage across the null hypothesis distribution, and so set `fw.n_iterations = 5000`.
 As we are not using the KTMS multiple comparisons correctio procedure we do not need to set `fw.ktms_u`.
-For now we will leave `fw.steps_for_testing` and `fw.disp_steps` blank, as we can set these later when running our decoding analyses.
+For now we will leave `fw.steps_for_testing` and `fw.disp_steps` in the next section blank, as we can set these later when running our decoding analyses.
 
 ```
 fw.do = 1
 fw.corrected = 1
+fw.steps_for_testing = [];
 fw.pstats = 0.05;
 fw.use_robust = 0
 fw.trimming = []
 fw.ttest_tail = 'right'
 fw.multcompstats = 3
 fw.n_iterations = 5000
-fw.steps_for_testing = [];
 fw.disp_steps = [];
 ```
 
@@ -274,7 +284,7 @@ These results indicate that errors can be detected even before a response has be
 Next, let's examine the feature weight analysis results. 
 The first plot that DDTBOX will produce is a matrix of the Z-scored absolute feature weights at each time step, averaged over participants (plotted below).
 
-![](https://github.com/DDTBOX/DDTBOX/wiki/Images/FWs_Matrix.png)
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/FWs-Matrix.png)
 
 This plot is useful for checking whether the feature weights are stable, or whether they vary substantially across analysis time windows.
 If there are distinct sets of analysis time windows with different feature weight patterns across electrodes then it statistical analyses using the average feature weight values across these time windows might not be a good idea.
