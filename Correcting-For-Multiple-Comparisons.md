@@ -8,15 +8,40 @@ Before describing the multiple comparisons correction methods in DDTBox we will 
 
 ### Core concepts of error rate control
 
-_describe the core idea behind error rates and why this is important in NHST_
+Null hypothesis statistical testing (NHST) as commonly performed using frequentist statistics has a strong focus on error rate control. 
+More specifically, we are usually concerned about controlling the proportion of type 1 errors (i.e. rejecting the null hypothesis when there is no real effect present).
+We usually set an alpha level for each test - p-values below this alpha level are labeled as statistically significant.
+This alpha level is typically set at 0.05 by convention, and so when the data fit the assumptions of the statistical test (and in the absence of dubious-but-prevalent research practices like [p-hacking](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124)), we expect to see type-1 errors around 5% of the time when using this alpha level.
+
+However, if we perform a large number of different tests in relation to a hypothesis then the probability of a false positive within this 'family' of tests rises above the error rate of each individual test.
+That is, the probability that at least one of these result is a type 1 error rises above 0.05.
+This probability is known as the **family-wise error rate**.
+
+The family-wise error rate rises with the number of tests included in the family.
+We can easily verify this by simulation - the figure below shows the results of a simulation in which two samples of 50 data points were generated from the same Gaussian distribition (i.e. there were no true differences in the processes that generated the data).
+These samples were compared using a paired-samples t test, and the result (reject or don't reject null hypothesis) was recorded (remember that all rejected null hypotheses in this simulation are type 1 errors).
+The simulation was then repeated 1000 times and then rerun using different numbers of independent random samples and hypthesis tests (ranging from 1 to 50).
+
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/FWER-Sim-Results.png)
+
+The resulting figure plots the familywise error rate as a function of the number of independent tests (note that here the y-axis value of 1 means 100%, 0.5 means 50% etc).
+We can see that the probability of making at least one type 1 error somewhere within the family of tests increases quickly as we add more tests.
+A central concept of multiple comparisons correction methods is to compensate for this increase in the familywise error rate.
 
 ### Defining a 'family' of tests 
 
 A family of tests can be broadly defined as "any collection of inferences for which it is meaningful to take into account some combined measures of errors" ([Hochberg & Tamhane, 1987)](http://onlinelibrary.wiley.com/book/10.1002/9780470316672), p.5). This has led to much confusion and debate regarding how (and when) we should correct for multiple comparisons (for some recent insights on this issue see blog posts by [Daniel Lakens](http://daniellakens.blogspot.com.au/2016/02/why-you-dont-need-to-adjust-you-alpha.html) and [John Kruschke](http://doingbayesiandataanalysis.blogspot.com.au/2016/10/should-researchers-be-correcting-for.html)). 
 
-The families of tests (and the number of comparisons) is defined by your theoretical questions, or 'inferences of interest'. In this explanation we adopt the view of [Hochberg & Tamhane (1987, p.6)](http://onlinelibrary.wiley.com/book/10.1002/9780470316672): If "inferences are unrelated in terms of their content or intended use (although they may be statistically dependent), then they should be treated separately and not jointly. If a decision (or conclusion) is to be based on these inferences and its accuracy depends on some joint measure of erroneous statements in the given set of inferences, then that collection of inferences should be considered jointly as a family". Stated differently, if you run multiple statistical tests, but each test is related to a different and unrelated hypothesis, then you do not need to correct for multiple comparisons (as each test is in it's own 'family'). However, if you have a single hypothesis that relies on a combination of tests (for example in an ANOVA model hypothesis A predicts an interaction and a main effect) then these tests are included in the same family. In exploratory research where any tested effect would be of interest you should correct for all conducted tests.
+The families of tests (and the respective numbers of comparisons) are defined by your theoretical questions, or 'inferences of interest'. In this explanation we adopt the view of [Hochberg & Tamhane (1987, p.6)](http://onlinelibrary.wiley.com/book/10.1002/9780470316672): If "inferences are unrelated in terms of their content or intended use (although they may be statistically dependent), then they should be treated separately and not jointly. If a decision (or conclusion) is to be based on these inferences and its accuracy depends on some joint measure of erroneous statements in the given set of inferences, then that collection of inferences should be considered jointly as a family". 
+Stated differently, if you run multiple statistical tests, but each test is related to a different and unrelated hypothesis, then you do not need to correct for multiple comparisons (as each test is in it's own 'family'). 
+However, if you have a single hypothesis or theory that relies on a combination of tests (for example in an ANOVA model hypothesis A predicts both an interaction and a main effect) then these tests should be included in the same family. 
+In exploratory research, where any tested effect would be of interest, you should correct for all conducted tests (and then replicate these findings in a confirmatory study).
 
-In DDTBox we often perform decoding over a large number of successive time windows. This allows us to assess the time windows at which we can differentiate patterns of EEG (or other) responses relative to a stimulus, behavioural response or other event. Because all of our tested time windows are potentially interesting (i.e. related to our hypothesis), each time window (with one test per time window) is included in the 'family'. Searching over a very large time range can involve more tests, involving more severe multiple comparisons corrections and reduced power. Restricting your time window of interest _a priori_ based on theoretical considerations is a powerful way to retain power and sensitivity in your analyses.
+Analyses in DDTBOX often involve performing decoding analyses over a large number of successive time windows. 
+This allows us to assess the time windows at which we can differentiate patterns of EEG (or other) responses relative to a stimulus, behavioural response or other event. 
+Because all of our tested time windows are potentially interesting (i.e. related to our hypothesis), each time window (with one test per time window) is included in the 'family'. 
+Searching over a very large time range can involve more tests, involving more severe multiple comparisons corrections and reduced statistical power. 
+Restricting your time window of interest _a priori_ based on theoretical considerations is a powerful way to retain power and sensitivity in your analyses.
 
 ### Temporal dependency of EEG signals
 
@@ -30,12 +55,16 @@ Some multiple comparisons correction methods can exploit the properties of tempo
 Among the measures in DDTBOX these include permutation testing based on maximum t-statistics, and cluster-based permutation tests.
 Both of these correction methods flexibly adapt to the level of temporal autocorrelation, to consistently achieve a good balance between error rate control and sensitivity to detect real effects.
 
-
 ## Types of error rate control
 
-There are multiple types of error rates used in the statistics and research literature. The type of error rate control that you use will affect the sensitivity or power of your tests, but also the inferences which you can draw from your test results. Selecting an appropriate multiple comparisons correction method can be difficult, as these error rates are not often clearly differentiated in the research literature. This section is an attempt to explain each type of error rate and the associated error rate corrections available in DDTBox. 
+There are several types of error rates that are widely-used in the statistics and experimental research literature. 
+The type of error rate control that you use will affect the sensitivity or power of your tests, but also the inferences which you can draw from your test results. 
+Selecting an appropriate multiple comparisons correction method can be difficult, as these error rates are not often clearly differentiated in the literature. 
+This section is an attempt to explain each type of error rate and list the respective corrections available in DDTBOX. 
 
-For an accessible introduction to multiple comparisons in ERP research see [Groppe et al. (2011)](dx.doi.org/10.1111/j.1469-8986.2011.01273.x). This review contains a clear discussion of how some correction methods can take advantage of the signal features of EEG data (for example strong temporal autocorrelation). DDTBox includes many of the correction methods mentioned in the Groppe et al. paper. For a more general review of error rate control procedures see [Farcomeni (2008)](dx.doi.org/10.1177/0962280206079046).
+For an accessible and highly-relevant introduction to multiple comparisons in ERP research see [Groppe et al. (2011)](dx.doi.org/10.1111/j.1469-8986.2011.01273.x). 
+This review contains a clear discussion of how some correction methods can take advantage of the signal features of EEG data (for example strong temporal autocorrelation). 
+DDTBOX includes many of the correction methods mentioned in the Groppe et al. paper. For a more general review of error rate control procedures see [Farcomeni (2008)](dx.doi.org/10.1177/0962280206079046).
 
 ### The family-wise error rate (FWER)
 
