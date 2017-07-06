@@ -45,7 +45,7 @@ If you have epoched your data in a format other than EEGLAB/ERPLAB, then you can
 ## Step 2: Create a decoding configuration script
 
 The next step is to define all of the settings related to decoding analyses. 
-An example of this configuration script for the tutorial can be found [here](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Config-Scripts/FLANKER_run_decoding_analyses).
+An example of this configuration script for the tutorial can be found [here](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Config-Scripts/FLANKER_run_decoding_analyses.m).
 
 We begin by making a copy of the example configuration script `EXAMPLE_run_decoding_analyses.m` for our own experiment. 
 Save a copy of this script with a new name, for example `FLANKER_run_decoding_analyses.m`. 
