@@ -45,7 +45,7 @@ If you have epoched your data in a format other than EEGLAB/ERPLAB, then you can
 ## Step 2: Create a decoding configuration script
 
 The next step is to define all of the settings related to decoding analyses. 
-An example of this configuration script for the tutorial can be found [here]() *TODO: Make page with list of settings and complete link*
+An example of this configuration script for the tutorial can be found [here](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Config-Scripts/FLANKER_run_decoding_analyses).
 
 We begin by making a copy of the example configuration script `EXAMPLE_run_decoding_analyses.m` for our own experiment. 
 Save a copy of this script with a new name, for example `FLANKER_run_decoding_analyses.m`. 
@@ -54,7 +54,14 @@ We will then need to adjust each setting based on the type of analyses that we w
 These settings are covered here in the order that they appear in the decoding configuration script. 
 Please note that we have removed semicolons from our example settings, but you may want to include these to prevent MATLAB from printing your settings to the command line.
 
-First we need to define a study name, used as a prefix for our decoding results files.
+First we need to specify the single subject datasets on which we will run decoding analyses.
+We have 40 subject datasets in this tutorial dataset, however each single subject decoding analysis can take a long time, so for now we will set `sbj_todo = [1:5]`.
+If you have time you can rerun analyses using all 40 subjects, provided that you also add the EEG data filepaths for each subject (see below).
+
+We will only define one discrimination group, and we can select to use this dcg for analyses by setting `dcgs_for_analyses = [1]`.
+We will not be performing cross-condition decoding, so we can set `cross = 0`.
+
+Next we need to define a study name, used as a prefix for our decoding results files.
 Here we will set `study_name = 'FLANKER'`.
 
 We also need to set the path to the base directory, where single subject data files and channel locations files are stored. 
@@ -142,12 +149,6 @@ To do this we set:
 display_on = 1
 perm_disp = 1
 ```
-
-Finally, we need to specify the single subject datasets on which we will run decoding analyses.
-We have 5 subject datasets in this tutorial dataset, so we will set `sbj_todo = [1:5]`.
-
-We have defined only one discrimination group for our study, so we specify this by setting `dcgs_for_analyses = [1]`.
-We will not be performing cross-condition decoding, so we can set `cross = 0`.
 
 ## Step 3: Run the classification analyses
 
