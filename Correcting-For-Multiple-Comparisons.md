@@ -28,7 +28,7 @@ The resulting figure plots the familywise error rate as a function of the number
 We can see that the probability of making at least one type 1 error somewhere within the family of tests increases quickly as we add more tests.
 A central concept of multiple comparisons correction methods is to compensate for this increase in the familywise error rate.
 
-### Defining a 'family' of tests 
+### Defining a family of tests 
 
 A family of tests can be broadly defined as "any collection of inferences for which it is meaningful to take into account some combined measures of errors" ([Hochberg & Tamhane, 1987)](http://onlinelibrary.wiley.com/book/10.1002/9780470316672), p.5). This has led to much confusion and debate regarding how (and when) we should correct for multiple comparisons (for some recent insights on this issue see blog posts by [Daniel Lakens](http://daniellakens.blogspot.com.au/2016/02/why-you-dont-need-to-adjust-you-alpha.html) and [John Kruschke](http://doingbayesiandataanalysis.blogspot.com.au/2016/10/should-researchers-be-correcting-for.html)). 
 
@@ -68,24 +68,53 @@ DDTBOX includes many of the correction methods mentioned in the Groppe et al. pa
 
 ### The family-wise error rate (FWER)
 
+There are two types of family-wise error rate control: strong and weak.
+**Strong FWER control** methods are the most widely used understood; such corrections control the probability that there is at least one type-1 error in a family of tests.
+**Weak FWER control** instead ensures that the probability of at least one type-1 error is controlled only if there are no real effects present in the data.
 
-_Describe strong FWER and weak FWER control_
+There are some subtle distinctions between these types of error rate control, as discussed in Groppe et al. (2011).
+One important distinction is that with weak FWER control you can be confident that there is at least some effect in the data, but you can be less confident about the which statistically-significant test results represent true effects and which effects are type-1 errors.
+With strong FWER control you can be more confident about each individual test result, as the probability of *any* test result being a type-1 error is controlled at the set alpha level.
 
-_Describe methods in DDTBOX to control strong and weak FWER_
+In DDTBOX weak FWER corrections are useful for detecting the presence of data patterns that discriminate between conditions, but provide only an approximate estimate of the onset and duration of such effects. 
+In contrast, strong FWER correction methods allow much more confidence about the exact onset and duration of decodable information, but are more conservative and more severely limit sensitivity to detect true effects.
 
+Strong FWER control methods in DDTBOX are:
+
+- Bonferroni
+- Holm-Bonferroni
+- Permutation testing based on maximum t statistics
+
+Weak FWER control methods in DDTBOX are:
+
+- Cluster-based permutation testing using cluster mass
 
 
 ### The generalised family-wise error rate (GFWER)
 
+As described above, the FWER is defined as the probability of finding at least one false positive within a family of tests.
+This concept can be viewed as a special case of the generalised FWER, which is the probability of finding at least **n** false positives within a family of tests.
+By setting **n** to a value higher than 1 we can decide to tolerate some false positives, and in exchange we are able to use correction methods that less conservative, granting more sensitivity to detect real effects when they exist.
 
+GFWER control methods in DDTBOX are:
 
+- Generalised family-wise error rate control using permutation tests
 
 ### The false discovery rate (FDR)
 
+A popular alternative to controlling the FWER is to instead control the false discovery proportion, or the proportion of statistically-significant results which are false positives.
+This approach has been widely used in DNA microarray studies to identify candidate genes (i.e. those that show different levels of expression among groups) for more intensive study.
+A central idea underlying these corrections is that we retain power to detect real effects, while reducing the number of spurious results.
 
+False discovery rate control measures control the average proportion of false discoveries (type-1 errors) with respect to the number of detected real effects.
+By extension, if there are no real effects in the data then these procedures also control the weak FWER.
+One important thing to note is that FDR control measures control the **average** proportion of false discoveries; there appears to be a wide range of possible proportions of false positive results using the corrections described below, which can sometimes exceed the nominal alpha level in individual studies.
 
-### The false discovery proportion (FDP)
+Methods which control the false discovery rate are:
 
+- Benjamini-Hochberg false discovery rate control
+- Benjamini-Krieger-Yekutieli false discovery rate control
+- Benjamini-Yekutieli false discovery rate control
 
 
 ## Multiple comparisons correction methods in DDTBOX
@@ -108,20 +137,35 @@ The options available in DDTBox are:
 8. Benjamini-Krieger-Yekutieli false discovery rate control
 9. Benjamini-Yekutieli false discovery rate control
 
+The algorithms used by each method are described below.
+The outputs of each correction method are also listed, which can be accessed by loading the group results file into the MATLAB workspace.
+
 ### No correction for multiple comparisons
+
 This option does not control for multiple comparisons.
 
+---
+
 ### Bonferroni correction
+
 The Bonferroni correction (Dunn, [1959](10.1214/aoms/1177706374), [1961](10.1080/01621459.1961.10482090)) divides the critical alpha level (commonly 0.05) by the number of tests.
 P-values that are smaller than this adjusted alpha level are declared statistically significant.
 This method controls the family-wise error rate, but can be overly conservative when there are a large number of tests (and so may fail to detect real effects).
 
+#### Outputs
+
+
+
+---
+
 ### Holm-Bonferroni correction
-The Holm-Bonferroni correction ([Holm, 1979](http://www.jstor.org/stable/4615733)) controls the family-wise error rate in the strong sense but is less conservative than the Bonferroni correction.
-One advantage of the Holm-Bonferroni method is that it does not rely on assumptions about the independence of tests at different time windows.
+
+The Holm-Bonferroni correction ([Holm, 1979](http://www.jstor.org/stable/4615733)) controls the strong family-wise error rate but is less conservative than the Bonferroni correction.
+The Holm-Bonferroni method does not rely on assumptions about the independence of tests at different time windows.
+
 The method is described as follows:
 
-1. Conduct m tests (for example using paired-samples t tests or Yuen's t test).
+1. Conduct m tests (for example using paired-samples t tests or Yuen's t).
 
 2.	Sort the resulting p-values from lowest to highest: p(1), p(2) ... p(m).
 p(1) refers to the smallest p-value, and so H(1) refers to the null hypothesis test with the smallest p-value.
@@ -137,24 +181,31 @@ If p(1) is not larger than this value, then reject null hypothesis H(k).
 
 6. If the procedure has not been stopped then repeat steps 4 and 5 for k = 2, k = 3, ... k = m.
 
+---
 
 ### Permutation testing based on maximum t statistics
+
 This option uses the approach described in [Blair and Karniski (1993)](dx.doi.org/10.1111/j.1469-8986.1993.tb02075.x).
-Their method is guaranteed to control the family-wise error rate in the strong sense but is usually more sensitive to detect effects compared to the Bonferroni correction.
+Their method controls the strong family-wise error rate but is usually more sensitive to detect effects compared to the Bonferroni and Bonferroni-Holm corrections.
+
+A similar approach is used in the minimum statistic-based method, except using the minimum statistic instead of the t statistic. 
+For more details see [Allefeld et al. (2016)](https://dx.doi.org/10.1016/j.neuroimage.2016.07.040).
+
 The method is implemented in DDTBox as follows:
 
 1.	Run paired-samples t-tests for each analysis time window and record t statistics resulting from each test.
-2.	For each time window generate a permutation sample of decoding accuracies (randomly switching condition labels between the actual test and permutation decoding results, or the actual results and the theoretical chance level).
+2.	For each time window generate a permutation sample of decoding accuracies (randomly switching condition labels between the actual and permuted-labels decoding results, or the actual results and the theoretical chance level).
 3.	Repeat step 2 B times (B = number of permutations to use).
-B should be set as at least 1000 for inferences using a critical alpha of p = 0.05, and at least 5000-10000 for inferences at p = 0.01.
-4.	For each set of permutations (i.e. one permutation sample for each time window makes a set of tests) calculate the maximum absolute t-value (positive or negative).
+B should be set as at least 1000 for inferences using a critical alpha of p = 0.05, and at least 5000-10000 for inferences using a cutoff of p = 0.01.
+4.	For each set of permutations (i.e. one permutation sample for each time window makes a set of tests) calculate the maximum absolute t-value (i.e. the maximum t-value, regardless of whether this is positive or negative).
 For example, get the 1st permutation sample for each time window and then find the maximum absolute t-value, and then get the 2nd permutation sample for each time window and find the maximum absolute t-value, etc.
 5.	Calculate the 95th percentile of the distribution of these maximum t-values. This is the adjusted statistical significance threshold.
-6.	Check whether each of the original tests (not using the permutation samples) gives a t-value above the threshold.
+6.	Check whether each of the original tests (not using the permutation samples) gives a t-value above the statistical signifiance threshold.
 Tests yielding larger absolute t-values (positive or negative) than the threshold are declared statistically significant.
 All other tests are not declared statistically-significant. 
 
 
+---
 
 ### Cluster-based permutation testing using the cluster mass statistic
 
@@ -186,6 +237,9 @@ Cluster-based permutation test results are also influenced by the critical alpha
 A threshold of p = 0.05 is useful for detecting effects that persist over time windows, but may lack the sensitivity to detect effects that are limited to a single time window.
 Stricter thresholds such as p = 0.01 are useful for detecting effects isolated to a single time window when these effects give very large t statistics, but are less effective at detecting weaker broadly-distributed effects over time.
 
+
+---
+
 ### Generalised family-wise error rate control using permutation tests
 
 This method controls the generalised family-wise error rate, which means, with the probability of the set critical alpha, that the number of false discoveries does not exceed a set parameter u.
@@ -197,8 +251,9 @@ The method is implemented as follows:
 1.	For m tests, sort p-values from the entire family of tests from smallest to largest.
 2.	Automatically reject the u null hypotheses with the smallest p-values. 
 The p-values for the automatically-rejected null hypotheses is set to zero.
-3.	For the remaining m – u hypotheses obtain the adjusted p-values via the Blair-Karniski permutation test, but for each permutation extract the u + 1th most postive/negative t statistic to create the null hypothesis distribution. 
+3.	For the remaining m – u hypotheses obtain the adjusted p-values via the Blair-Karniski permutation test, but for each permutation extract the u + 1th most postive/negative t statistic to create the null hypothesis distribution and statistical signifiance theshold. 
 
+---
 
 ### False discovery rate control methods
 
@@ -214,7 +269,3 @@ For a more detailed discussion of the properties of false discovery rate control
 
 Comparisons and simulation results coming soon!
 
-
-_TODO: Describe the multiple comparisons corrections in the Allefeld minimum statistic method, including whether they provide strong or weak FWER control_
-
-*TODO: Remember to describe the outputs given by each multiple comparisons correction in the group results file, and where this information can be located*
