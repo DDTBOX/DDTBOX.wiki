@@ -144,6 +144,12 @@ The outputs of each correction method are also listed, which can be accessed by 
 
 This option does not control for multiple comparisons.
 
+#### Outputs
+
+(Stored in the group results file)
+
+`ANALYSIS.RES.h_ttest` - Null hypothesis test results for each analysis time window (1 = reject / 0 = don't reject)
+
 ---
 
 ### Bonferroni correction
@@ -154,6 +160,11 @@ This method controls the family-wise error rate, but can be overly conservative 
 
 #### Outputs
 
+(Stored in the group results file)
+
+`ANALYSIS.RES.h_ttest` - Corrected null hypothesis test results (1 = reject / 0 = don't reject)
+
+`ANALYSIS.RES.bonferroni_adjusted_alpha` - The corrected alpha level (p-values lower than this are declared statistically significant)
 
 
 ---
@@ -181,6 +192,15 @@ If p(1) is not larger than this value, then reject null hypothesis H(k).
 
 6. If the procedure has not been stopped then repeat steps 4 and 5 for k = 2, k = 3, ... k = m.
 
+
+#### Outputs
+
+(Stored in the group results file)
+
+`ANALYSIS.RES.h_ttest` - Corrected null hypothesis test results (1 = reject / 0 = don't reject)
+
+`ANALYSIS.RES.holm_adjusted_alpha` - The corrected alpha level (p-values lower than this are declared statistically significant)
+
 ---
 
 ### Permutation testing based on maximum t statistics
@@ -203,7 +223,19 @@ For example, get the 1st permutation sample for each time window and then find t
 6.	Check whether each of the original tests (not using the permutation samples) gives a t-value above the statistical signifiance threshold.
 Tests yielding larger absolute t-values (positive or negative) than the threshold are declared statistically significant.
 All other tests are not declared statistically-significant. 
+P-values for each test are calculated as the proportion of maximum t-values from the null distribution that are larger than the observed t-value for each test.
+For example, if 9% of the maximum t-values from the null distribution are larger than the t-value for a given analysis time window, then the p-value for the test on that time window is 0.09.
 
+
+#### Outputs
+
+(Stored in the group results file)
+
+`ANALYSIS.RES.h_ttest` - Corrected null hypothesis test results (1 = reject / 0 = don't reject)
+
+`ANALYSIS.RES.p_ttest` - Adjusted p-values for each test
+
+`ANALYSIS.RES.critical_t` - The critical t value (results showing absolute t values larger than this declared statistically significant)
 
 ---
 
@@ -227,7 +259,9 @@ Adjacent statistically-significant tests that change sign (i.e. a positive diffe
 This becomes the adjusted statistical significance threshold.
 6.	Check whether each cluster in the original (non-permutation) tests gives a cluster mass above the threshold.
 Tests in clusters with larger cluster masses than the threshold are declared statistically significant.
-All other tests are not declared statistically-significant. 
+All other tests are not declared statistically-significant.
+Cluster-level p-values are defined as the proportion of the maximum cluster mass distribution that is larger than the mass of each cluster in the oberved data. 
+For example, if 7% of null distribution maximum cluster masses are larger than a given cluster, then the p-value for that cluster is 0.07.
 
 Cluster-based permutation tests control the family-wise error rate in the weak sense.
 Weak family-wise error rate control means that the type 1 error rate control is guaranteed only when all tested null hypotheses are true (i.e. there are no real effects in the data).
@@ -237,6 +271,21 @@ Cluster-based permutation test results are also influenced by the critical alpha
 A threshold of p = 0.05 is useful for detecting effects that persist over time windows, but may lack the sensitivity to detect effects that are limited to a single time window.
 Stricter thresholds such as p = 0.01 are useful for detecting effects isolated to a single time window when these effects give very large t statistics, but are less effective at detecting weaker broadly-distributed effects over time.
 
+#### Outputs
+
+(Stored in the group results file)
+
+`ANALYSIS.RES.h_ttest` - Corrected null hypothesis test results for each analysis time window (1 = reject / 0 = don't reject)
+
+`ANALYSIS.RES.critical_cluster_mass` - The critical cluster mass value (clusters showing absolute cluster mass values larger than this declared statistically significant)
+
+`ANALYSIS.RES.n_sig_clusters` - The number of statistically significant clusters in the results
+
+`ANALYSIS.RES.cluster_masses` - The cluster mass values of each identified cluster in the results, whether statistically significant or not
+
+`ANALYSIS.RES.cluster_sig` - Marks whether each identified cluster in the data is statistically significant (1 - yes / 0 = no)
+
+`ANALYSIS.RES.cluster_p` - The p-value associated with each cluster
 
 ---
 
@@ -251,7 +300,19 @@ The method is implemented as follows:
 1.	For m tests, sort p-values from the entire family of tests from smallest to largest.
 2.	Automatically reject the u null hypotheses with the smallest p-values. 
 The p-values for the automatically-rejected null hypotheses is set to zero.
-3.	For the remaining m – u hypotheses obtain the adjusted p-values via the Blair-Karniski permutation test, but for each permutation extract the u + 1th most postive/negative t statistic to create the null hypothesis distribution and statistical signifiance theshold. 
+3.	For the remaining m – u hypotheses obtain the adjusted p-values and perform hypothesis tests using the Blair-Karniski permutation test, but for each permutation sample extract the u + 1th most postive/negative t statistic to create the null hypothesis distribution and statistical significance theshold. 
+
+#### Outputs
+
+(Stored in the group results file)
+
+`ANALYSIS.RES.h_ttest` - Corrected null hypothesis test results for each analysis time window (1 = reject / 0 = don't reject)
+
+`ANALYSIS.RES.t_values` - t values resulting from tests at each time window
+
+`ANALYSIS.RES.critical_t` - The critical t value (results showing absolute t values larger than this declared statistically significant)
+
+`ANALYSIS.RES.ktms_u` - The *u* parameter used in the KTMS method.
 
 ---
 
@@ -265,7 +326,21 @@ The [Benjamini-Krieger-Yekutieli procedure](dx.doi.org/10.1093/biomet/93.3.491) 
 The [Benjamini-Yekutieli procedure](dx.doi.org/10.1198/016214504000001907) does not make assumptions about the independence of results across time windows, but is more conservative than the other FDR control procedures.
 For a more detailed discussion of the properties of false discovery rate control see [Groppe, Urbach and Kutas (2011)](http://onlinelibrary.wiley.com/doi/10.1111/j.1469-8986.2011.01273.x/full) and [Romano et al. (2008)](dx.doi.org/10.1177/0962280206079046).
 
+
+#### Outputs
+
+(Stored in the group results file)
+
+`ANALYSIS.RES.h_ttest` - Corrected null hypothesis test results for each analysis time window (1 = reject / 0 = don't reject)
+
+`ANALYSIS.RES.bh_crit_alpha` - The adjusted critical alpha level for the Benjamini-Hochberg method (p-values lower than this are declared statistically significant).
+
+`ANALYSIS.RES.bky_crit_alpha` - The adjusted critical alpha level for the Benjamini-Krieger-Yekutieli method 
+
+`ANALYSIS.RES.by_crit_alpha` - The adjusted critical alpha level for the Benjamini-Yekutieli method 
+
+
 ## Comparing multiple comparisons correction methods
 
-Comparisons and simulation results coming soon!
+Examples and simulation results coming soon!
 
