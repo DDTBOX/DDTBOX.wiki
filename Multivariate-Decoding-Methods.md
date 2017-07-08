@@ -41,12 +41,12 @@ The same idea applies to using a larger number of features (e.g. 128), although 
 In all of these cases the 'vectors' in SVM are the coordinates in multidimensional space relative to a point which has a value of zero in all dimensions. 
 
 After being given the training data and the associated category labels the SVM computes a **decision boundary**.
-Data points that lie on one side of the decision boundary are classified as belonging to one category, and data points that lie on the other side are classifier as belonging to the other category.
-In our two-dimensional example this decision boundary would be a line, in our 3-dimensional example it would be a plane, and in higher dimensions it is called a **hyperplane**. 
+Data points that lie on one side of the decision boundary are classified as belonging to one category, and data points that lie on the other side are classified as belonging to the other category.
+In our two-dimensional example this decision boundary would be a line (as in the figure below), in our 3-dimensional example it would be a plane, and in higher dimensions it is called a **hyperplane**. 
 
 The decision boundary is created by finding the line that maximally separates the data points belonging to each category.
-This is done by finding the line that is the farthest from the closest data points belonging to each category.
-The distance between the decision boundary and the closest points is known as the margin, and so SVMs try to maximise this margin to maximise the separability of the two categories.
+This is done by finding the line that is the furthest from the closest data points belonging to each category.
+The distance between the decision boundary and the closest points is known as the **margin**, and SVMs attempt to maximise this margin to maximise the separability of the two categories.
 Since we often work with high-dimensional data when using SVMs, the decision boundary is often called the **maximal margin hyperplane**.
 
 Importantly, only the closest points to the decision boundary are used to determine the margins (and how the decision boundary itself is formed).
@@ -56,6 +56,8 @@ In contrast, the decision boundary is unaffected by values of any data points th
 
 ![](https://github.com/DDTBOX/DDTBOX/wiki/Images/SVM-Example.png)
 
+In the figure above we can see that categories A and B would not easily be separated if the decision rule was derived using the X or Y coordinates alone (i.e. using a univariate approach).
+It is the combinations of X and Y values that are the best indicators of category membership.
 
 In many cases, we cannot completely separate data points from each category.
 Noise or other sources of variance could lead to some data points in associated with Category A having very similar coordinates to data points typically found in category B. 
@@ -66,6 +68,8 @@ In this case the misclassified training data points are also support vectors, si
 
 Finally, the decision rule created using the training data is used to classify a separate set of data (known as the test dataset). 
 The classifier is not given the category labels for this dataset, and must predict them using the decision rule for each data point.
+
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/SVM-Testing-Example.png)
 
 The accuracy of the classifier (applied to the test dataset) is defined as the percentage of times the classifier predicted the correct category based on the patterns of EEG data (or any other data type that you may use).
 For two classes/categories, the classifier should achieve a classification accuracy of 50% (i.e. theoretical chance level) when there are no consistent patterns that discriminate the classes. 
