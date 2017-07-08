@@ -112,12 +112,14 @@ These more complex error functions can have desirable properties.
 For example, Huber's psi acts to reduce the influence of data points with relatively large error terms and so can minimise the effects of outliers.
 
 SVM regression uses an error function in which data points with small residuals (i.e. small differences between the data points and regression line) are ignored; only data points with relatively large error terms are used to estimate the regression line (see p435 of [Hastie et al., 2009](https://statweb.stanford.edu/~tibs/ElemStatLearn/) and the figure below).
-More specifically, residuals smaller than a prespecified epsilon parameter are ignored, and residuals larger than the epsilon value have an error term of `absolute error - epsilon`.
-This is known as **epsilon-insensitive error function**, as depicted in the figure below.
-This is similar to the absolute (i.e. not quadratic) error function, in which each error term is reduced by epsilon and negative error values are changed to zero.
-In the case of support vector regression the "large error" data points are the support vectors, as changing the values of these points will change the slope of the regression line. 
 
 ![](https://github.com/DDTBOX/DDTBOX/wiki/Images/SVR-Loss-Functions.png)
+
+More specifically, residuals smaller than a prespecified epsilon parameter are ignored, and residuals larger than the epsilon value have an error term of `absolute error - epsilon`.
+This is known as **epsilon-insensitive error function**, which is similar to the absolute (i.e. not quadratic) error function, in which each error term is reduced by epsilon and negative error values are adjusted to zero.
+In the case of support vector regression the "large error" data points are the support vectors, as changing the values of these points will change the slope of the regression line. 
+
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/SVR-Example.png)
 
 The definition of support vectors in SVR differs to that of support vector classification, however both types of support vectors share that they are typically those that are the hardest to confidently classify (i.e. they are the closest points to the decision boundary) or the hardest to predict (i.e. the points that are the farthest away from the predictions defined by the regression line).
 
