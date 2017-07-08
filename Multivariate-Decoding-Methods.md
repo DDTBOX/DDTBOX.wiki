@@ -72,11 +72,11 @@ The classifier is not given the category labels for this dataset, and must predi
 ![](https://github.com/DDTBOX/DDTBOX/wiki/Images/SVM-Testing-Example.png)
 
 The accuracy of the classifier (applied to the test dataset) is defined as the percentage of times the classifier predicted the correct category based on the patterns of EEG data (or any other data type that you may use).
-For two classes/categories, the classifier should achieve a classification accuracy of 50% (i.e. theoretical chance level) when there are no consistent patterns that discriminate the classes. 
+For two classes/categories, when there are no consistent patterns that discriminate between the classes the classifier should achieve a classification accuracy of 50% (i.e. theoretical chance level). 
 In other words, the classifier cannot pick up on any useful information for discriminating the categories, but can still predict the correct category 50% of the time even when arbitrarily selecting categories for each data point.
 
 For situations with more than two classes the theoretical chance level (in percent) is 100 divided by the number of classes.
-For example, in three-class classification situations the theoretical chance level is 33.3%.
+For example, in three-class classification situations the theoretical chance level is 33.3%, for four-class situations it is 25%, etc.
 
 ### Classification using more than 2 categories
 
@@ -111,8 +111,13 @@ Some widely-used error functions behave differently based on the distance of dat
 These more complex error functions can have desirable properties.
 For example, Huber's psi acts to reduce the influence of data points with relatively large error terms and so can minimise the effects of outliers.
 
-SVM regression uses an error function in which data points with small residuals (small differences between the data points and regression line) are ignored; only data points with relatively large error terms are used to form the regression line (see p435 of [Hastie et al., 2009](https://statweb.stanford.edu/~tibs/ElemStatLearn/)).
-In the case of support vector regression these "large error" data points are the support vectors, as changing the values of these points will change the slope of the regression line.
+SVM regression uses an error function in which data points with small residuals (i.e. small differences between the data points and regression line) are ignored; only data points with relatively large error terms are used to estimate the regression line (see p435 of [Hastie et al., 2009](https://statweb.stanford.edu/~tibs/ElemStatLearn/) and the figure below).
+More specifically, residuals smaller than a prespecified epsilon parameter are ignored, and residuals larger than the epsilon value have an error term of `absolute error - epsilon`.
+This is known as **epsilon-insensitive error function**, as depicted in the figure below.
+This is similar to the absolute (i.e. not quadratic) error function, in which each error term is reduced by epsilon and negative error values are changed to zero.
+In the case of support vector regression the "large error" data points are the support vectors, as changing the values of these points will change the slope of the regression line. 
+
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/SVR-Loss-Functions.png)
 
 The definition of support vectors in SVR differs to that of support vector classification, however both types of support vectors share that they are typically those that are the hardest to confidently classify (i.e. they are the closest points to the decision boundary) or the hardest to predict (i.e. the points that are the farthest away from the predictions defined by the regression line).
 
