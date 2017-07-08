@@ -175,7 +175,7 @@ We would train the classifier on one dataset and then use this trained classifie
 The resulting *classification accuracy* is the proportion of correctly-classified epochs in the test dataset.
 
 If there is a very large amount of data available, then this may be a satisfactory way to test the performance of the classifier (and test whether the classification accuracy is above chance).
-However, neuroimaging datasets are usually very small, with only tens or hundreds of epochs available per category.
+However, neuroimaging datasets are usually very small, with only tens or hundreds of exemplars available per category.
 With small amounts of data, the rule that the trained classifier uses to distinguish between categories can be greatly affected by which data happens to be used for training.
 For example, say we have 50 data points per category (for categories A and B).
 We train the classifier on the first 25 data points from A and B, and we then train a separate classifier based on data points 26-50 from A and B. 
@@ -188,18 +188,19 @@ A more stable estimate of classification accuracy can be achieved by performing 
 This involves first splitting the entire dataset into k sets.
 For example, for 5-fold cross validation 20% of the data from each category are assigned to each of 5 sets.
 Data from the first 4 sets are used to train the classifier, and the 5th set is used to test the classifier. 
-This procedure is performed k times, but with a different set of data used for testing the classifier each time.
+This procedure is performed *k* times, but with a different set of data used for testing the classifier each time.
 Classification accuracy scores are then averaged over the k analyses, to give a single classification accuracy score.
 
-This approach minimises the influence of individual data points in the training and test set, while still retaining a lot of data to train the classifier for each cross-validation fold. 
-For further discussion and some theoretical motivations for the cross-validation procedure see [James, Witten, Hastie & Tibshirani (2013)](http://www-bcf.usc.edu/~gareth/ISL/).
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Crossval-Procedure.png)
 
+This approach minimises the influence of individual data points in the training and test set, while still retaining a lot of data to train the classifier for each cross-validation fold. 
 DDTBOX allows for performing k-fold cross-validation, with the number of folds determined by the user.
 Generally, using 5 or 10 folds has been shown to work well in a wide variety of applications. 
+For further discussion and some theoretical motivations for the cross-validation procedure see [James, Witten, Hastie & Tibshirani (2013)](http://www-bcf.usc.edu/~gareth/ISL/).
 
-Another important source of variability when using k-fold cross-validation is related to the allocation of data points to each of the k sets.
+Another important source of variability when using k-fold cross-validation is related to the allocation of data points to each of the *k* sets.
 For example, the combination of data points that happen to be included in a certain set may increase or decrease classification performance by chance, when this set is used to train or test the classifier.
-To help minimise this variability, DDTBOX can also perform repetitions of the k-fold cross-validation analyses, but with indepent allocations of data points to each of the k sets for each repetition.
+To help minimise this variability, DDTBOX can also perform repetitions of the k-fold cross-validation analyses, but with independent allocations of data points to each of the *k* sets for each analysis repetition.
 The classification accuracy estimate is averaged over all cross-validation steps and analysis repetitions.
 
 ### Cross-condition decoding
@@ -208,11 +209,11 @@ Cross-condition decoding allows you to train the classifier on one set of data a
 This approach can be useful to determine whether any observed multivariate pattern differences are stable across different testing conditions.
 For example, cross-condition decoding can be used to test whether differences in multivariate patterns evoked by different object categories (such as faces and chairs) are stable across different experimental tasks.
 
-### Permutation decoding with randomly-shuffled category labels
+### Permuted-labels decoding using shuffled category labels
 
-Permutation decoding is the same as the above MVPA approaches but with the category labels randomly-assigned to each trial for each analysis. 
-Permutation decoding can be used to generate a distribution for the null hypothesis (in this case the null hypothesis is that the data patterns associated with each category are exchangeable).
-This approach is similar to the univariate permutation test.
+Permuted-labels decoding is performed in the same way as the MVPA methods described above, but with the category labels randomly-assigned to each exemplar. 
+Permuted-labels decoding can be used to estimate a distribution for the null hypothesis (in this case the null hypothesis is that the data patterns associated with each category are exchangeable).
+This approach is similar to the null distribution estimated using permutation tests in univariate analyses.
 
 ### Extraction of feature weights
 
