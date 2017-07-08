@@ -1,8 +1,12 @@
-# DDTBox Documentation and Tutorials
+# DDTBOX Documentation and Tutorials
 
 Welcome to the DDTBOX wiki!
 
-This documentation explains the main features of the Decision Decoding ToolBOX (DDTBOX) and how this toolbox can be used to perform multivariate pattern analyses (MVPA) on EEG and other data. The documentation contains explanations and tutorials for those who want to use MVPA on their data. Advanced sections contain information about the code structure for those who would like to perform nonstandard analyses or add new features to the toolbox. 
+This documentation explains the core features of the Decision Decoding ToolBOX (DDTBOX) and how this toolbox can be used to perform multivariate pattern analyses (MVPA) on EEG and other types of data.
+ 
+Tutorials on running MVPA and group-level analyses of decoding results are also included. 
+The (advanced) sections contain information about the code structure for those who would like to perform nonstandard analyses or contribute to the toolbox.
+Other sections contain advice on running MVPA analyses on neuroimaging data, example datasets, and links to relavant literature.
 
 ## Contents
 
@@ -24,15 +28,15 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 - Preprocessing EEG data
 - Independent component activations
 - Other types of data
-- Support vector regresion (SVR) condition labels
+- Support vector regression (SVR) condition labels
 - Creating a channel locations file
 
 [**4. Multivariate decoding methods**](https://github.com/DDTBOX/DDTBOX/wiki/Multivariate-Decoding-Methods)
 
-- An overview of MVPA in DDTBOX
+- An overview of MVPA methods in DDTBOX
 - Decoding approaches for EEG data
 
-[**5. Configuring DDTBOX for decoding**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Decoding)
+[**5. Configuring DDTBOX for decoding analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Decoding-Analyses)
 
 - The decoding configuration script
 - List of configurable settings for decoding
@@ -81,7 +85,7 @@ This documentation explains the main features of the Decision Decoding ToolBOX (
 
 [**MVPA resources and advice**](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Resources-and-Advice)
 
-- Examples of MVPA on EEG data using DDTBOX
+- Examples of MVPA of EEG data using DDTBOX
 - Advice on running multivariate pattern classification/regression analyses
 
 [**Troubleshooting and support**](https://github.com/DDTBOX/DDTBOX/wiki/Troubleshooting-and-Support)

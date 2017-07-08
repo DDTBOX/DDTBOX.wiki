@@ -8,7 +8,7 @@
 
 [**4. Multivariate decoding methods**](https://github.com/DDTBOX/DDTBOX/wiki/Multivariate-Decoding-Methods)
 
-[**5. Configuring DDTBOX for decoding**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Decoding)
+[**5. Configuring DDTBOX for decoding analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Decoding-Analyses)
 
 [**6. Tutorial: Decoding epoched EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data)
 

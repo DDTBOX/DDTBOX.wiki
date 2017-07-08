@@ -1,7 +1,7 @@
 
 This page contains some general advice regarding how to run multivariate pattern classification/regression analyses, as well as some examples of MVPA analyses using DDTBox in the literature.
 
-## Examples of MVPA on EEG data using DDTBox
+## Examples of MVPA of EEG data using DDTBOX
 
 Here are some examples of MPVA using DDTBOX in the published literature:
 
