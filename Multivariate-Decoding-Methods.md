@@ -191,7 +191,7 @@ Data from the first 4 sets are used to train the classifier, and the 5th set is 
 This procedure is performed *k* times, but with a different set of data used for testing the classifier each time.
 Classification accuracy scores are then averaged over the k analyses, to give a single classification accuracy score.
 
-![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Crossval-Procedure.png)
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Crossval-Procedure.jpg)
 
 This approach minimises the influence of individual data points in the training and test set, while still retaining a lot of data to train the classifier for each cross-validation fold. 
 DDTBOX allows for performing k-fold cross-validation, with the number of folds determined by the user.
