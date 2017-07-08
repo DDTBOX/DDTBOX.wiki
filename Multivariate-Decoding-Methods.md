@@ -106,7 +106,7 @@ This excellent machine learning textbook can be freely downloaded from the websi
 
 In linear regression we often use a quadratic error function to calculate a regression line (i.e. we minimise the sum of squared differences between the data points and the values predicted by the regression line).
 However there are many other error functions that we could use. 
-For example, we could calculate the regression line by minimising the absolute (i.e. not squared) differences between the data points and predicted values.
+For example, we could calculate the regression line by minimising the absolute (i.e. not squared) differences between the data points and predicted values (i.e. the absolute-difference error function).
 Some widely-used error functions behave differently based on the distance of data points from the regression line, such as Huber's psi.
 These more complex error functions can have desirable properties.
 For example, Huber's psi acts to reduce the influence of data points with relatively large error terms and so can minimise the effects of outliers.
@@ -115,8 +115,9 @@ SVM regression uses an error function in which data points with small residuals 
 
 ![](https://github.com/DDTBOX/DDTBOX/wiki/Images/SVR-Loss-Functions.png)
 
-More specifically, residuals smaller than a prespecified epsilon parameter are ignored, and residuals larger than the epsilon value have an error term of `absolute error - epsilon`.
-This is known as **epsilon-insensitive error function**, which is similar to the absolute (i.e. not quadratic) error function, in which each error term is reduced by epsilon and negative error values are adjusted to zero.
+More specifically, residuals smaller than a prespecified epsilon value are ignored, and residuals larger than the epsilon value have an error term of `absolute error - epsilon`.
+This is known as **epsilon-insensitive error function**. 
+The epsilon-insensitive error function is similar to the absolute-difference error function, however each error term is reduced by epsilon and negative error values are adjusted to zero.
 In the case of support vector regression the "large error" data points are the support vectors, as changing the values of these points will change the slope of the regression line. 
 
 ![](https://github.com/DDTBOX/DDTBOX/wiki/Images/SVR-Example.png)
@@ -228,7 +229,7 @@ In group-level analyses the feature weights from spatiotemporal decoding are ave
 When extracting feature weights, DDTBOX automatically calculates and stores feature weights corrected according to the method in [Haufe et al. (2014)](dx.doi.org/10.1016/j.neuroimage.2013.10.067) as well as uncorrected feature weights.
 The difference between these is explained in their paper, and also in the [Analysing Decoding Results](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results#corrected-and-uncorrected-feature-weights) section of this wiki.
 
-### Decoding Z-scored data
+### MVPA on Z-scored data
 
 For some analyses it can be useful to convert the EEG or other data into Z-scores before running MVPA.
 This can be useful for identifying patterns across sensors and/or time that are independent of overall amplitude differences across categories.
@@ -243,10 +244,3 @@ The way in which data are converted into z-scores depends on the analysis type:
 **Temporal decoding**: Data are z-scored across time-points for each individual electrode.
 
 **Spatio-temporal decoding**: Data are z-scored across time-points for each individual electrode.
-
-
-
-
-
-
-
