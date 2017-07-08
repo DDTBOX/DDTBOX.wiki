@@ -216,6 +216,8 @@ Permuted-labels decoding is performed in the same way as the MVPA methods descri
 Permuted-labels decoding can be used to estimate a distribution for the null hypothesis (in this case the null hypothesis is that the data patterns associated with each category are exchangeable).
 This approach is similar to the null distribution estimated using permutation tests in univariate analyses.
 
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Permuted-Labels-Example.png)
+
 ### Extraction of feature weights
 
 DDTBox can extract feature weights from the SVM classification results.
