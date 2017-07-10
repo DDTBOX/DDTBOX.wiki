@@ -6,8 +6,8 @@ You can complete this tutorial without first completing the other tutorial, howe
 The group-level analyses in this tutorial will follow the analysis approach as described in the Bode & Stahl paper.
 We will also use some analysis methods that have been added to DDTBOX after this paper was published.
 
-If you have completed the tutorial on decoding epoched EEG data then you can use these single-subject decoding results for the group-level analyses here.
-Otherwise, you can download this [example dataset]() which contains decoding results from the same group of subjects. *TODO: Provide a link to this dataset when uploaded*
+If you have completed the tutorial on decoding epoched EEG data then you can use the single-subject decoding results produced in that tutorial for the group-level analyses here.
+Otherwise, you can download this [example dataset](https://osf.io/bndjg/) which contains decoding results from the same group of subjects.
 
 ## Step 1: Organise the single subject decoding results and channel information files
 
