@@ -29,16 +29,16 @@ SVMs were designed for discriminating between two categries (i.e. two classes) a
 The classifier is first trained through supervised learning, in which multiple examples of data from each class are used to create a decision rule for distinguishing between the categories. 
 At this point the classifier 'knows' which sets of data belong to which categories (which is not the case when we test the performance of the classifier later).
 
-The data typically used in EEG (and in most machine learning problems) has a large number of **features** or dimensions.
-In the faces vs. chairs analysis described above we might use the amplitudes at each electrode at a certain timepoint from stimulus onset to train a classifier to distinguish between the two stimulus categories.
+The types of data used in EEG-based classification (and in most machine learning problems) usually have a large number of **features** or dimensions.
+In the faces vs. chairs classification example described above we might use the amplitudes at each electrode at a certain timepoint from stimulus onset to train the classifier.
 In this case the amplitude at each electrode is a different 'feature' of the data.
 
 We can represent the combination of these amplitude values as a vector with *n* dimensions, to form a set of coordinates.
 If we are using amplitudes from only two electrodes (i.e. two features), then we can represent each data point as a set of X and Y coordinates.
 X is the value of feature 1, and Y is the value of feature 2.
 If we are using 3 electrodes, then each data point could be represented as a coordinate in 3-dimensional space. 
-The same idea applies to using a larger number of features (e.g. 128), although it is very difficult to visualise a 128-dimensional space!
-In all of these cases the 'vectors' in SVM are the coordinates in multidimensional space relative to a point which has a value of zero in all dimensions. 
+The same idea applies to using a larger number of features, for example 128, although it is very difficult to visualise a 128-dimensional space!
+In all of these cases the **vectors** in SVM are the coordinates in multidimensional space, relative to a point which has a value of zero in all dimensions. 
 
 After being given the training data and the associated category labels the SVM computes a **decision boundary**.
 Data points that lie on one side of the decision boundary are classified as belonging to one category, and data points that lie on the other side are classified as belonging to the other category.
@@ -86,7 +86,7 @@ The method is as follows:
 A classifier is tested on each pair of categories (e.g. for 3 categories we compare A vs. B, A vs. C, and B vs. C). 
 The predicted category label is that which was chosen most often across comparisons.
 For example, with 3 categories, let's say that category A was chosen when testing against both B and C, and that category B was chosen over category C. Category A has two votes, category B has one vote, and category C has zero votes (as it was never chosen by the classifier). 
-Category A is the winner over all pairs of decisions, and so the classifier decides that this exemplar belongs to category A.
+Category A is the winner overall, and so the classifier decides that this exemplar belongs to category A.
 
 Sometimes there will be tied values across categories. 
 For example, with 4 categories it is possible that 2 categories will be chosen an equal number of times.
@@ -97,7 +97,7 @@ The category with a the largest summed decision values (summed over instances in
 
 ### Support vector regression (SVR)
 
-SVMs can also be used to predict continuous or ordinary category labels, for example reaction time in a given trial, the contrast of a visual stimulus, or the arousal rating of a stimulus.
+SVMs can also be used to predict continuous or ordinary category labels, for example the response time in a given trial or the subjective arousal rating of a stimulus.
 This approach is known as **Support Vector Regression** (SVR).
 
 SVR is based on a different method to SVM classification, and is most easily understood in relation to linear regression.
@@ -111,20 +111,21 @@ Some widely-used error functions behave differently based on the distance of dat
 These more complex error functions can have desirable properties.
 For example, Huber's psi acts to reduce the influence of data points with relatively large error terms and so can minimise the effects of outliers.
 
-SVM regression uses an error function in which data points with small residuals (i.e. small differences between the data points and regression line) are ignored; only data points with relatively large error terms are used to estimate the regression line (see p435 of [Hastie et al., 2009](https://statweb.stanford.edu/~tibs/ElemStatLearn/) and the figure below).
+Support vector regression as implemented in DDTBOX uses an error function in which data points with small residuals (i.e. small differences between the data points and regression line) are ignored; only data points with relatively large error terms are used to estimate the regression line (see p435 of [Hastie et al., 2009](https://statweb.stanford.edu/~tibs/ElemStatLearn/) and the figure below).
 
 ![](https://github.com/DDTBOX/DDTBOX/wiki/Images/SVR-Loss-Functions.png)
 
 More specifically, residuals smaller than a prespecified epsilon value are ignored, and residuals larger than the epsilon value have an error term of `absolute error - epsilon`.
-This is known as **epsilon-insensitive error function**. 
-The epsilon-insensitive error function is similar to the absolute-difference error function, however each error term is reduced by epsilon and negative error values are adjusted to zero.
-In the case of support vector regression the "large error" data points are the support vectors, as changing the values of these points will change the slope of the regression line. 
+This is known as the **epsilon-insensitive error function**. 
+This error function is similar to the absolute-difference error function, but with each error term reduced by epsilon and any resulting negative error values adjusted to zero.
+In the case of support vector regression the 'larger-than-epsilon error' data points are the **support vectors**, as changing the values of these points will change the slope of the regression line.
 
 ![](https://github.com/DDTBOX/DDTBOX/wiki/Images/SVR-Example.png)
 
 The definition of support vectors in SVR differs to that of support vector classification, however both types of support vectors share that they are typically those that are the hardest to confidently classify (i.e. they are the closest points to the decision boundary) or the hardest to predict (i.e. the points that are the farthest away from the predictions defined by the regression line).
 
-In DDTBOX continuous or ordinal values of a variable are used as labels associated with each data exemplar, which are used to create a regression line that predicts the values of that variable depending on the multivariate patterns of EEG data.
+In DDTBOX values of a continuous or ordinal variable are used as condition labels associated with each data exemplar to form a regression model. 
+This model predicts the values of condition labels based on multivariate patterns of EEG data.
 
 This regression line is then used to predict the labels (i.e. values of the same variable) of a separate set of data (the test dataset).
 It is usually very difficult to predict the exact values of continuous variables (as regression models always have some error in their predictions).
@@ -149,7 +150,7 @@ Spatial decoding involves performing MVPA on patterns of EEG potential amplitude
 In other words, the mean amplitude of the signal (averaged over the decoding time window) is calculated for each electrode. 
 
 The features in this decoding approach are the average potential amplitudes within a time window at each electrode. 
-For example, if decoding using 64-channel EEG then there will be 64 features used for analyses (i.e. a 64 dimensions in the dataset).
+For example, if decoding using 64-channel EEG then there will be 64 features used for analyses (i.e. 64 dimensions in the dataset).
 
 
 ### Temporal decoding
@@ -162,35 +163,35 @@ For example, if there are 10 samples within the time window of interest then the
 
 ### Spatiotemporal decoding
 
-Spatiotemporal decoding involves performing MVPA on patterns of potential amplitudes at each time point within a time window, across all electrodes included in the analysis.
+Spatiotemporal decoding involves performing MVPA on patterns of potential amplitudes at each time point within a time window of interest, across all electrodes included in the analysis.
 This is similar to temporal decoding, except that data from all electrodes are used to train and test the classifier (instead of one electrode in each analysis).
 The features in this decoding approach are the potential amplitudes at each time point, for each electrode included in the analysis.
-For example, if there are 10 samples within the time window of interest and 64 channels, then there will be 640 features used for analyses (i.e. 640 dimensions in the dataset).
+For example, if there are 10 timepoints within the time window of interest and 64 channels, then there will be 640 features used for analyses (i.e. 640 dimensions in the dataset).
 
 
 ### Cross-validation
 
-In many machine learning applications, a classifier is trained on a set of data (the training dataset), and is then tested on a separate set of data (the test dataset).
-For example, we could split all of our EEG epochs into two sets, each containing epochs corresponding to one of two categories (faces or chairs).
-We would train the classifier on one dataset and then use this trained classifier to predict the categories corresponding to each epoch in the test dataset.
-The resulting *classification accuracy* is the proportion of correctly-classified epochs in the test dataset.
+In many machine learning applications a classifier is trained on a set of data (the training set), and is then tested on a separate set of data (the test set).
+For example, we could split all of our EEG epochs into two sets.
+We would train the classifier on one set, and then use this trained classifier to predict the category membership of each epoch in the test set.
+The resulting classification accuracy is the proportion of correctly-classified epochs in the test set.
 
-If there is a very large amount of data available, then this may be a satisfactory way to test the performance of the classifier (and test whether the classification accuracy is above chance).
+If there is a very large amount of data available, then splitting data into two sets may be a satisfactory way to test the performance of a classifier.
 However, neuroimaging datasets are usually very small, with only tens or hundreds of exemplars available per category.
-With small amounts of data, the rule that the trained classifier uses to distinguish between categories can be greatly affected by which data happens to be used for training.
+With small amounts of data the rule that the trained classifier uses to distinguish between categories can be greatly affected by which data happens to be used for training.
 For example, say we have 50 data points per category (for categories A and B).
 We train the classifier on the first 25 data points from A and B, and we then train a separate classifier based on data points 26-50 from A and B. 
-These two trained classifiers may produce very different rules for distinguishing between categories A and B. 
-This is because when there is a small sample size each datapoint has a large influence on the rule that the classifier creates to distinguish between categories.
-By extension, any noise or random variability present in these data points will also influence how the classifier forms its discrimination rule.
+These two trained classifiers may produce very different decision rules for distinguishing between categories A and B. 
+This is because when there is a small sample size each datapoint has a large influence on the decision rule created to distinguish between categories.
+By extension, any noise or random variability present in these data points will also influence how the classifier forms its decision rule.
 This can result in highly variable classification accuracy results, depending on which data are used for training and testing the classifier.
 
-A more stable estimate of classification accuracy can be achieved by performing *k-fold cross-validation*. 
-This involves first splitting the entire dataset into k sets.
-For example, for 5-fold cross validation 20% of the data from each category are assigned to each of 5 sets.
+A more stable estimate of classification accuracy can be achieved by performing **k-fold cross-validation**.
+This involves first splitting the entire dataset into *k* sets.
+For example, for 5-fold cross validation 20% of the data from each category are assigned to each of 5 sets (as in the figure below).
 Data from the first 4 sets are used to train the classifier, and the 5th set is used to test the classifier. 
 This procedure is performed *k* times, but with a different set of data used for testing the classifier each time.
-Classification accuracy scores are then averaged over the k analyses, to give a single classification accuracy score.
+Classification accuracy percentages are then averaged over the *k* analyses, to produce a single classification accuracy score.
 
 ![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Crossval-Procedure.png)
 
@@ -202,7 +203,7 @@ For further discussion and some theoretical motivations for the cross-validation
 Another important source of variability when using k-fold cross-validation is related to the allocation of data points to each of the *k* sets.
 For example, the combination of data points that happen to be included in a certain set may increase or decrease classification performance by chance, when this set is used to train or test the classifier.
 To help minimise this variability, DDTBOX can also perform repetitions of the k-fold cross-validation analyses, but with independent allocations of data points to each of the *k* sets for each analysis repetition.
-The classification accuracy estimate is averaged over all cross-validation steps and analysis repetitions.
+The classification accuracy estimate is calculated as the average over all cross-validation steps and analysis repetitions.
 
 ### Cross-condition decoding
 
@@ -210,7 +211,7 @@ Cross-condition decoding allows you to train the classifier on one set of data a
 This approach can be useful to determine whether any observed multivariate pattern differences are stable across different testing conditions.
 For example, cross-condition decoding can be used to test whether differences in multivariate patterns evoked by different object categories (such as faces and chairs) are stable across different experimental tasks.
 
-### Permuted-labels decoding using shuffled category labels
+### Permuted-labels decoding
 
 Permuted-labels decoding is performed in the same way as the MVPA methods described above, but with the category labels randomly-assigned to each exemplar. 
 Permuted-labels decoding can be used to estimate a distribution for the null hypothesis (in this case the null hypothesis is that the data patterns associated with each category are exchangeable).
@@ -220,16 +221,16 @@ This approach is similar to the null distribution estimated using permutation te
 
 ### Extraction of feature weights
 
-DDTBox can extract feature weights from the SVM classification results.
-Each EEG data channel is assigned a feature weight based on the relevance of data in that channel for the SVM classification.
+DDTBOX can extract feature weights from trained SVM classification models.
+Each EEG data channel is assigned a feature weight based on the relevance of data in that channel for creating the decision rule.
 More information on how to analyse and interpret feature weights is provided in the [Feature Weights Analyses](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weights-Analyses) section.
 
-DDTBOX offers feature weights extraction for spatial and spatiotemporal decoding (not for temporal decoding).
-For spatiotemporal decoding, feature weights are extracted at each channel for each timepoint in the decoding analysis window. 
-In group-level analyses the feature weights from spatiotemporal decoding are averaged over all timepoints within the decoding window, to result in one feature weight per channel. 
+DDTBOX offers feature weights extraction for spatial and spatiotemporal decoding (but not currently for temporal decoding).
+For spatiotemporal decoding the feature weights are derived for each channel/timepoint combination within each analysis time window. 
+In group-level analyses the feature weights from spatiotemporal decoding are averaged over all timepoints within each analysis time window, to result in one feature weight per channel. 
 
-When extracting feature weights, DDTBOX automatically calculates and stores feature weights corrected according to the method in [Haufe et al. (2014)](dx.doi.org/10.1016/j.neuroimage.2013.10.067) as well as uncorrected feature weights.
-The difference between these is explained in their paper, and also in the [Analysing Decoding Results](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results#corrected-and-uncorrected-feature-weights) section of this wiki.
+When extracting feature weights, DDTBOX automatically calculates and stores feature weights corrected according to the method in [Haufe et al. (2014)](dx.doi.org/10.1016/j.neuroimage.2013.10.067); uncorrected feature weights are also calculated and stored.
+The difference between corrected and uncorrected feature weights is explained in their paper, and also in the [Analysing Decoding Results](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results#corrected-and-uncorrected-feature-weights) section of this wiki.
 
 ### MVPA on Z-scored data
 
