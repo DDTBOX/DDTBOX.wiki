@@ -208,8 +208,9 @@ The classification accuracy estimate is calculated as the average over all cross
 ### Cross-decoding
 
 Cross-condition decoding allows you to train the classifier on one set of data and then test the classifier on a separate set of data.
-This approach can be useful to determine whether any observed multivariate pattern differences are stable across different testing conditions.
-For example, cross-condition decoding can be used to test whether differences in multivariate patterns evoked by different object categories (such as faces and chairs) are stable across different experimental tasks.
+In the figure below, a classifier is trained using data from categories A and B, in order to see if the same decision rule can distinguish between categories C and D.
+This approach can be useful to determine whether any observed multivariate pattern differences between experimental conditions are stable across different stimuli, settings or tasks.
+For example, cross-decoding can be used to test whether differences in multivariate patterns evoked by different object categories (such as faces and chairs) are stable across different experimental tasks.
 
 ![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Cross-Decoding-Example.png)
 
