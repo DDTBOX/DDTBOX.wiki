@@ -205,11 +205,13 @@ For example, the combination of data points that happen to be included in a cert
 To help minimise this variability, DDTBOX can also perform repetitions of the k-fold cross-validation analyses, but with independent allocations of data points to each of the *k* sets for each analysis repetition.
 The classification accuracy estimate is calculated as the average over all cross-validation steps and analysis repetitions.
 
-### Cross-condition decoding
+### Cross-decoding
 
 Cross-condition decoding allows you to train the classifier on one set of data and then test the classifier on a separate set of data.
 This approach can be useful to determine whether any observed multivariate pattern differences are stable across different testing conditions.
 For example, cross-condition decoding can be used to test whether differences in multivariate patterns evoked by different object categories (such as faces and chairs) are stable across different experimental tasks.
+
+![](https://github.com/DDTBOX/DDTBOX/wiki/Images/Cross-Decoding-Example.png)
 
 ### Permuted-labels decoding
 
