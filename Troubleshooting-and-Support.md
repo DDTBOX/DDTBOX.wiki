@@ -16,9 +16,8 @@ Remember to save your search paths if you will use DDTBOX decoding functions acr
 
 ## Frequently asked questions
 
-
-
-
+We haven't had any questions of notable frequency yet, but will add any that we come across. 
+Plenty of exciting and frequent questions coming soon!
 
 
 ## How to ask questions and report bugs
@@ -26,7 +25,7 @@ Remember to save your search paths if you will use DDTBOX decoding functions acr
 To ask a question please subscribe to the [DDTBOX mailing list](https://www.freelists.org/list/ddtbox) and post your question there, so that the community of DDTBOX users can benefit from discussion of the issue.
 If you would like to request a new feature, please provide a detailed description of the feature using the [DDTBOX Issue Tracker](https://github.com/DDTBOX/DDTBOX/issues).
 
-If you encounter a bug, please first read the Matlab command line error messages to determine whether you may be able to solve the problem yourself.
+If you encounter a bug, please first read the MATLAB command line error messages to determine whether you may be able to solve the problem yourself.
 To report bugs please use the [DDTBOX Issue Tracker](https://github.com/DDTBOX/DDTBOX/issues) on our Github page.
 Please provide a detailed description of the bug, including the conditions in which it has been found, and the versions of MATLAB and any toolboxes that may have interacted with DDTBOX. 
 

@@ -1,11 +1,13 @@
 ## Using `dd_convert_eeg_data`
 
-The function `dd_convert_eeg_data` has been created so that you can extract data epoched using EEGLAB or ERPLAB for use with DDTBOX.
+The function `dd_convert_eeg_data` allows you to extract data epoched using EEGLAB or ERPLAB for use with DDTBOX.
 This function can be integrated into standard ERP processing pipeline scripts, as shown in the examples below. 
 
-This function outputs the epoched datasets in a cell array `eeg_sorted_cond` with the same format as used by DDTBOX decoding functions:
+`dd_convert_eeg_data` stores the epoched datasets in a cell array `eeg_sorted_cond` with the same format as used by DDTBOX decoding functions:
 
 `eeg_sorted_cond{run, condition}(timepoint, channel, epoch)`
+
+The cell array data format above is further explained in the section on [preparing your data for analyses in DDTBOX](https://github.com/DDTBOX/DDTBOX/wiki/Preparing-Your-Data-For-Analyses-In-DDTBOX#structure-of-epoched-data-used-by-ddtbox).
 
 ___
 
@@ -48,27 +50,29 @@ This is denoted in MATLAB function headers by `varargin`.
 To use one of these optional inputs, input the name of optional input (e.g. 'channels') followed by the value for that input (e.g. [1:64]).
 
 - `eeg_toolbox` denotes the toolbox used to epoch EEG data. 
-You can input 'EEGLAB' or 'ERPLAB'. The default setting is 'EEGLAB'.
+You can input `'EEGLAB'` or `'ERPLAB'`. The default setting is `'EEGLAB'`.
 
 - `data_type` allows you to select EEG data or independent component activations for use with DDTBOX. Input either `EEG` or `ICAACT`. Default is `EEG`.
 
-- `channels` specifies the channels or independent components to include in the DDTBOX-compatible dataset. Input a vector of channel/component numbers for example `[1:64]` or `[2, 4, 10, 20]`, or input 'All' to use all channels/components. Default is 'All'.
+- `channels` specifies the channels or independent components to include in the DDTBOX-compatible dataset. Input a vector of channel/component numbers for example `[1:64]` or `[2, 4, 10, 20]`, or input `'All'` to use all channels/components. Default is `'All'`.
 
 - `timepoints` denotes the start and end points of the epochs for the DDTBOX-compatible dataset, allowing you to select a subset of the original EEG epochs for MVPA. 
-Input a vector of two timepoints denoting the start and end of the epoch (in ms) relative to the event of interest, such as `[-100, 400]`, or input 'All' to use the entire epoch length as defined in EEGLAB/ERPLAB. 
-Default is 'All'.
+Input a vector of two timepoints denoting the start and end of the epoch (in ms) relative to the event of interest, such as `[-100, 400]`, or input `'All'` to use the entire epoch length as defined in EEGLAB/ERPLAB. 
+Default is `'All'`.
 
 For example, to extract the first 15 independent component activations between 50-300ms from event onset, using data epoched in ERPLAB we could call the function as:
 
 ```
 dd_convert_eeg_data(EEG, events_by_cond, 'DDTBOX-Data', 'ID1_ICs', ...
-'eeg_toolbox, 'ERPLAB', 'data_type', 'ICAACT', 'channels', 1:15, ...
+'eeg_toolbox, 'ERPLAB', ...
+'data_type', 'ICAACT', ...
+'channels', 1:15, ...
 'timepoints', [50, 300])
 ```
 
 ## Creating SVR condition labels
 
-An extra optional input, `svr_labels_vector` allows creation of SVR condition labels corresponding to each epoch in the DDTBOX-compatible epoched dataset.
+An extra optional input, `svr_labels_vector` allows creation of support vector regression (SVR) condition labels corresponding to each epoch in the DDTBOX-compatible epoched dataset.
 This input is a vector of SVR labels that is the same length as the number of epochs in the dataset epoched in EEGLAB or ERPLAB.
 The first entry in this vector is the label for the first epoch, the second entry corresponds to the second epoch, and so on.
 The vector of SVR labels must be equal in length to the number of epochs in the dataset.
@@ -89,7 +93,7 @@ If you plan to create multiple sets of SVR labels for different SVR analyses, yo
 ## Example EEG processing scripts
 
 Here are some examples of EEG data processing scripts for EEGLAB and ERPLAB that include extraction of DDTBOX-compatible data using `dd_convert_eeg_data`.
-Each script begins with epoching the EEG data, either in EEGLAB or ERPLAB, and then a simple amplitude threshold-based check for bad epochs.
+Each script begins with epoching the EEG data, either in EEGLAB or ERPLAB, and then a simple amplitude threshold-based check for bad epochs and artefacts.
 Data extraction using `dd_convert_eeg_data` is usually done right before averaging of ERPs.
 
 The event codes/bins that correspond to each condition for DDTBOX are defined in `events_by_cond`.

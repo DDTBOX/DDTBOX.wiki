@@ -7,9 +7,9 @@ If you would like to request or implement a new feature please see our guideline
 
 ## List of proposed features
 
-###EEGLAB Plugin
+### EEGLAB Plugin
 
-Functions are being developed that allow DDTBOX to be used as an EEGLAB plugin using data epoched using EEGLAB or ERPLAB.
+Functions are being developed that allow DDTBOX to be used as an EEGLAB plugin.
 Toolbox functions will be accessible via EEGLAB menus and will include GUIs for configuring decoding and group-level analysis settings. 
 Plotting functions will also be accessible through the EEGLAB GUI.
 
@@ -29,7 +29,9 @@ Options for optimisation of classifier/regression performance while minimising c
 
 ### OCTAVE compatibility
 
+We plan to make our toolbox compatible with OCTAVE (an open-source alternative to MATLAB) in the future.
+
 ### Support for other classifiers/backends
 
-DDTBOX could easily be extended to support other methods of MVPA, for example random forests or linear discriminant analysis.
+DDTBOX could easily be extended to support other classifiers, for example linear discriminant analysis or naive bayes.
 If you believe that a particular method would be useful for your research (or have implemented this method) please let us know.

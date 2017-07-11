@@ -3,3 +3,4 @@ These may differ from terms used by some research groups, and so definitions are
 
 ## List of terms
 
+We are currently compiling a list of terms for the glossary, and will add this list soon.

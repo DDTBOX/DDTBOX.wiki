@@ -1,7 +1,8 @@
 DDTBOX supports several backends for multivariate pattern classification and regression, currently including [LIBSVM](https://www.csie.ntu.edu.tw/~cjlin/libsvm/) and [LIBLINEAR](https://www.csie.ntu.edu.tw/~cjlin/liblinear/).
 
 LIBSVM was the original backend and as such is the most extensively tested. 
-Both LIBSVM and LIBLINEAR require installing additional libraries. 
+Both LIBSVM and LIBLINEAR are included with DDTBOX releases from v1.0 onwards.
+To use different versions to those provided, you will need to install additional libraries. 
 For a guide on how to do this, see the [Getting Started](https://github.com/DDTBOX/DDTBOX/wiki/Getting-Started#setting-up-libsvm-and-liblinear) section of the wiki.
 
 
@@ -15,11 +16,13 @@ LIBSVM is available at [https://www.csie.ntu.edu.tw/~cjlin/libsvm](https://www.c
 
 ### Backend flags
 
-Here is a list of backend flags for use with LibSVM, along with the DDTBOX default flags. 
+Here is a list of backend flags for use with LIBSVM, along with the DDTBOX default flags. 
 These are currently hard-coded and can be changed by modifying decoding_erp.m. 
 Further information on these settings for support vector machines can be found in machine learning textbooks such as [Hastie, Tibshirani & Friedman (2009)](http://statweb.stanford.edu/~tibs/ElemStatLearn/printings/ESLII_print10.pdf), [Bishop (2006)](http://www.springer.com/gp/book/9780387310732) and [Murphy (2012)](https://mitpress.mit.edu/books/machine-learning-0). A succinct and accessible description of SVMs can be found in [James, Witten, Hastie & Tibshirani (2013)](http://www-bcf.usc.edu/~gareth/ISL/). 
 
 **WARNING:** Do not change these unless you know exactly what you are doing!
+
+For the full list of available flags see the [LIBSVM site](https://www.csie.ntu.edu.tw/~cjlin/libsvm/) or the `libsvm_README` provided with LIBSVM.
 
 The following inputs are used as flags for LIBSVM in DDTBOX:
 
@@ -38,7 +41,7 @@ The following inputs are used as flags for LIBSVM in DDTBOX:
  	3 -- sigmoid: tanh(gamma*u'*v + coef0)
 ```
 
-Additional flags can also be specified by modifying the `decoding_erp` function.
+Additional flags can be specified by modifying the `decoding_erp` function.
 
 These are the default LIBSVM flags in DDTBOX:
 
@@ -61,6 +64,10 @@ LIBLINEAR is available at [https://www.csie.ntu.edu.tw/~cjlin/liblinear/](https:
 Here is a list of backend flags for use with LIBLINEAR, along with the DDTBOX default settings. 
 These are currently hard-coded and can be modified in the decoding_erp.m script. 
 Please note that DDTBOX does not currently include support vector regression using LIBLINEAR.
+
+For the full list of available flags see the `README` provided with LIBLINEAR.
+
+The following flags are used in DDTBOX:
 
 **WARNING:** Do not change these unless you know exactly what you are doing!
 

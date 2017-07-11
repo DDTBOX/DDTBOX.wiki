@@ -21,11 +21,11 @@ Note that the name of this configuration script can be changed without affecting
 Alternatively, `decoding_erp` is called by an EEGLAB plugin function; in this case all configuration settings are defined by the user in EEGLAB. 
 
 The function `decoding_erp` loads the relevant dataset and organises the data for decoding, including the allocation of training and test set data for each cross-validation step. 
-For each decoding analysis this function passes a training and test dataset to `prepare_my_vectors_erp`, which sorts these datasets into vectors for LibSVM and LibLINEAR. 
-`prepare_my_vectors_erp` then calls `do_my_classification`, which trains and tests the classifiers and calculates the observed classification accuracy. 
-`prepare_my_vectors_erp` receives this output and saves the classification accuracy scores and feature weights for each decoding analysis. 
+For each decoding analysis this function passes a training and test dataset to `prepare_my_vectors_erp`, which sorts these datasets into vectors for LIBSVM and LIBLINEAR. 
+`prepare_my_vectors_erp` then calls `do_my_classification`, which trains and tests the SVMs and calculates the resulting decoding performance. 
+`prepare_my_vectors_erp` receives this output and saves the decoding performance scores and feature weights from each decoding analysis. 
 After classifier training and testing is complete, `prepare_my_vectors_erp` returns the RESULTS structure (containing classifier accuracy and feature weights results) to `decoding_erp`. 
-The function `decoding_erp` then calculates the average decoding accuracy for each time window, saves the `cfg` and `RESULTS` structures to a .mat file, and displays the averaged single subject classification accuracy scores.
+The function `decoding_erp` then calculates the average decoding accuracy for each time window, saves the `cfg` and `RESULTS` structures to a .mat file, and displays the averaged single subject decoding performance scores.
 
 
 <br/>
@@ -42,7 +42,7 @@ The function `analyse_decoding_erp` sorts the classification accuracy and featur
 
 Depending on the group-level analysis method chosen, either `min_statistic_classifier_accuracies` or `t_tests_classifier_accuracies` is called. 
 For all analyses, the group-level statistical outputs are saved back into the `ANALYSIS` structure.
-The function `min_statistic_classifier_accuracies` organises the group classification accuracy data for analyses in `allefeld_algorithm`. 
+The function `min_statistic_classifier_accuracies` organises the group decoding performance data for analyses in `allefeld_algorithm`. 
 Results and analysis parameters from `allefeld_algorithm` are copied into the ANALYSIS structure. 
 Multiple comparisons corrections are handled within the `allefeld_algorithm` function, using the method provided by Allefeld and colleagues.
 If the user has instead chosen to use t tests, the function `t_tests_classifier_accuracies` is called. 
@@ -55,17 +55,4 @@ This function sorts the feature weights data for analyses, converts feature weig
 Single sample t tests are performed on z-scored feature weights by calling `ttest` or `yuend_ttest`, and corrections for multiple comparisons performed by calling one of the `multcomp` functions.
 The function `analyse_feature_weights_erp` then plots group-level feature weights results for all time windows selected by the user.
 
-After all analyses have been completed, the function `analyse_decoding_erp` saves the `ANALYSIS` structure containing all analysis settings and results, and then plots the group level classification accuracy results.
-  
-
-
-
-
-
-
-
-
-
-
-
-
+After all analyses have been completed, the function `analyse_decoding_erp` saves the `ANALYSIS` structure containing all analysis settings and results, and then plots the group decoding performance results.

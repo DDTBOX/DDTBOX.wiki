@@ -44,12 +44,14 @@ Other sections contain advice on running MVPA analyses on neuroimaging data, exa
 
 [**6. Tutorial: Decoding epoched EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data)
 
+- Tutorial overview
 - The tutorial dataset
 - The decoding approach
 - Step 1: Prepare the data for MVPA
 - Step 2: Create a decoding configuration script
 - Step 3: Run the classification analyses
 - Step 4: Plot the single subject results
+- Tutorial summary
 
 [**7. Analysing decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results)
 
@@ -81,6 +83,7 @@ Other sections contain advice on running MVPA analyses on neuroimaging data, exa
 - Step 1: Organise the single subject decoding results and channel information files
 - Step 2: Create a group-level analysis configuration script
 - Step 3: Run group-level analyses and plot the results
+- Step 4: Access the outputs of group-level statistical analyses
 - Tutorial summary
 
 [**MVPA resources and advice**](https://github.com/DDTBOX/DDTBOX/wiki/MVPA-Resources-and-Advice)
@@ -124,9 +127,9 @@ Other sections contain advice on running MVPA analyses on neuroimaging data, exa
 
 [**(Extra) Correcting for multiple comparisons**](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons)
 
-- Basics of multiple comparisons correction methods
+- Why do we correct for multiple comparisons?
 - Types of error rate control
-- Multiple comparisons correction methods in DDTBOX
+- Multiple comparisons correction methods implemented in DDTBOX
 - Comparing multiple comparisons correction methods
 
 [**Features under development**](https://github.com/DDTBOX/DDTBOX/wiki/Features-Under-Development)
