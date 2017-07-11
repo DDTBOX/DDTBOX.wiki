@@ -5,7 +5,7 @@ Configuring and running the analysis in this tutorial should give you an idea of
 
 ## The tutorial dataset
 
-The dataset for this tutorial is from an experiment described in [Bode & Stahl (2014)](dx.doi.org/10.1016/j.biopsycho.2014.10.002) and is available for download [here](https://osf.io/bndjg/). Experimental methods and EEG data are described as relevant to this tutorial; for further information please see Bode & Stahl (2014). 
+The dataset for this tutorial is from an experiment described in [Bode & Stahl (2014)](https://dx.doi.org/10.1016/j.biopsycho.2014.10.002) and is available for download [here](https://osf.io/bndjg/). Experimental methods and EEG data are described as relevant to this tutorial; for further information please see Bode & Stahl (2014). 
 
 Their experiment employed a digit flanker task while recording EEG data.
 DDTBOX was used to test for multivariate patterns of EEG activity that contained information about whether a response in a given trial was correct or an error. In each trial a number between 1-8 was presented for 67ms. 

@@ -13,7 +13,7 @@ The data is organised as follows:
 
 `eeg_sorted_cond{run, condition}(timepoints, channels, epochs)`
 
-- The cell array name `eeg_sorted_cond` is the default for DDTBOX, however this can be changed in the decoding configuration script (see [section 5](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Decoding)).
+- The cell array name `eeg_sorted_cond` is the default for DDTBOX, however this can be changed in the decoding configuration script (see the section on [configuring DDTBOX for decoding analyses](https://github.com/DDTBOX/DDTBOX/wiki/Configuring-DDTBOX-For-Decoding-Analyses)).
 All files for a given experiment should use the same data array name.
 - For SVM classification, we train a classifier to discriminate between two or more conditions. 
 Data in each `condition` are stored in a separate column of the array.  
@@ -47,7 +47,7 @@ DDTBOX includes a function called `dd_convert_eeg_data` which converts EEG data 
 Support vector regression labels can also be generated using `dd_convert_eeg_data`.
 This function can be added to EEGLAB and ERPLAB processing pipeline scripts to automatically extract data for use with DDTBOX.
 
-More information about this function can be found in the section on [converting epoched data from and ERPLAB](https://github.com/DDTBOX/DDTBOX/wiki/Converting-Epoched-Data-From-EEGLAB-And-ERPLAB), or by accessing the function's help page (type `help dd_convert_eeg_data` into the MATLAB command line).
+More information about this function can be found in the section on [converting epoched data from EEGLAB and ERPLAB](https://github.com/DDTBOX/DDTBOX/wiki/Converting-Epoched-Data-From-EEGLAB-And-ERPLAB), or by accessing the function's help page (type `help dd_convert_eeg_data` into the MATLAB command line).
 
 ## Preprocessing EEG data
 
@@ -66,7 +66,7 @@ In some cases multiple distinct components can be identified that contribute to 
 A tutorial on performing ICA in EEGLab can be found in [the EEGLAB wiki](http://sccn.ucsd.edu/wiki/Chapter_09:_Decomposing_Data_Using_ICA).
 
 Independent components can be extracted from EEGLAB EEG data structures in the same way as epoched EEG data, however this epoched data is stored in `EEG.icaact`.
-The included function `dd_convert_eeg_data` can be used to organise prepare component activation data for decoding, which is further described in the section on [converting epoched data from and ERPLAB](https://github.com/DDTBOX/DDTBOX/wiki/Converting-Epoched-Data-From-EEGLAB-And-ERPLAB).
+The included function `dd_convert_eeg_data` can be used to organise prepare component activation data for decoding, which is further described in the section on [converting epoched data from EEGLAB and ERPLAB](https://github.com/DDTBOX/DDTBOX/wiki/Converting-Epoched-Data-From-EEGLAB-And-ERPLAB).
 
 ## Other types of data
 

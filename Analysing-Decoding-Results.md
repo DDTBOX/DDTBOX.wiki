@@ -80,11 +80,11 @@ See the [Correcting for Multiple Comparisons](https://github.com/DDTBOX/DDTBOX/w
 
 #### Robust statistical inference tests
 
-Analyses in DDTBOX can also be performed using the paired-samples version of Yuen's t test ([Yuen, 1974](dx.doi.org/10.1093/biomet/61.1.165)) which is a robust alternative to the paired-samples t test.
+Analyses in DDTBOX can also be performed using the paired-samples version of Yuen's t test ([Yuen, 1974](https://dx.doi.org/10.1093/biomet/61.1.165)) which is a robust alternative to the paired-samples t test.
 Paired-samples t tests can perform poorly and give inflated variance estimates when data distributions are not Gaussian (i.e. not normally-distributed) or when there are outliers.
 Yuen's t test generally performs well under normality, but can guard against problems caused by non-Gaussian data distributions.
 For an accessible introduction to robust statistical methods see [Wilcox (2012)](http://www.sciencedirect.com/science/book/9780123869838).
-We ask that you cite [Yuen (1974)](dx.doi.org/10.1093/biomet/61.1.165) when using this robust inference test.
+We ask that you cite [Yuen (1974)](https://dx.doi.org/10.1093/biomet/61.1.165) when using this robust inference test.
 
 #### Accessing the results of group-level t tests
 
@@ -125,7 +125,7 @@ Other outputs may also be saved in `ANALYSIS.RES`, depending on the chosen metho
 
 ### Group-level analyses using the minimum statistic method
 
-The minimum statistic-based method is described in [Allefeld et al. (2016)](dx.doi.org/10.1016/j.neuroimage.2016.07.040) and the implementation in DDTBOX is adapted from code in Carsten Allefeld's [prevalence-permtation Github repository](https://github.com/allefeld/prevalence-permutation).
+The minimum statistic-based method is described in [Allefeld et al. (2016)](https://dx.doi.org/10.1016/j.neuroimage.2016.07.040) and the implementation in DDTBOX is adapted from code in Carsten Allefeld's [prevalence-permtation Github repository](https://github.com/allefeld/prevalence-permutation).
 We ask that you cite Allefeld et al. (2016) when using this method.
 
 This group-level analysis method offers tests of the global null (i.e. the null hypothesis that there is no decodable information for any subject in the sample), as well as lower bound estimates of the prevalence of decodable information in the population (i.e. what proportion of subjects are likely to show differences in multivariate patterns across conditions).
@@ -155,8 +155,8 @@ If `P2` is less than this (e.g. when generating the full range of permutations i
 3) The p-value for the test of the global null for each time window is calculated as the proportion of minimum statistics from second-level permutations that are larger than or equal to the minimum statistic from the actual decoding results in that time window. 
 For example, if 2% of the minimum statistics from second-level permutations are larger or equal to the minimum statistic for the actual decoding results, then p = 0.02.
 
-4) To correct for multiple comparisons across time windows (one time window = one test) we use a method described in [Nicholls & Holmes (2001)](dx.doi.org/10.1002/hbm.1058). 
-This method is similar to the method in DDTBOX for correcting for multiple comparisons across t tests, developed by [Blair & Karniski (1993)](dx.doi.org/10.1111/j.1469-8986.1993.tb02075.x), as also described in the section on [Correcting for Multiple Comparisons](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons). 
+4) To correct for multiple comparisons across time windows (one time window = one test) we use a method described in [Nicholls & Holmes (2001)](https://dx.doi.org/10.1002/hbm.1058). 
+This method is similar to the method in DDTBOX for correcting for multiple comparisons across t tests, developed by [Blair & Karniski (1993)](https://dx.doi.org/10.1111/j.1469-8986.1993.tb02075.x), as also described in the section on [Correcting for Multiple Comparisons](https://github.com/DDTBOX/DDTBOX/wiki/Correcting-For-Multiple-Comparisons). 
 
 For each of `P2` second-level permutations, we calculate the minimum statistic for all time windows, for each second-level permutation.
 We then find the maximum of these minimum statistics across all time windows within each second-level permutation.

@@ -12,7 +12,7 @@ For an example of this type of analysis please see [Bode et al. (2012)](https://
 DDTBOX offers a wide range of options for multivariate pattern analyses, as well as several methods for performing group-level analyses on classification/regression performance results.
 These include:
 
-- Extraction of SVM feature weights, including feature weight corrections as outlined in [Haufe et al., 2014](dx.doi.org/10.1016/j.neuroimage.2013.10.067).
+- Extraction of SVM feature weights, including feature weight corrections as outlined in [Haufe et al., 2014](https://dx.doi.org/10.1016/j.neuroimage.2013.10.067).
 - Decoding analyses using permuted condition labels to generate an 'empirical chance distribution'.
 Testing against this distribution can protect against spurious results caused by biases in the training and test data.
 - MVPA on spatial (across electrodes), temporal (across time) and spatiotemporal patterns of EEG data.

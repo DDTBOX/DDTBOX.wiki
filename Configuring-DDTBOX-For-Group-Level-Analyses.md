@@ -116,7 +116,7 @@ Such settings should be set to the same values as in the decoding configuration 
 
 - `P2` --- The number of second-level permutations to generate
 
-- `minstat_multcomp` --- Select whether to correct for multiple comparisons using the method in [Nicholls & Holmes (2001)](dx.doi.org/10.1002/hbm.1058).
+- `minstat_multcomp` --- Select whether to correct for multiple comparisons using the method in [Nicholls & Holmes (2001)](https://dx.doi.org/10.1002/hbm.1058).
 
 **If using paired-samples t tests**
 

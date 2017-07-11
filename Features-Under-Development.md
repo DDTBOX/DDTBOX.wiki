@@ -15,7 +15,7 @@ Plotting functions will also be accessible through the EEGLAB GUI.
 
 ### Temporal generalisation
 
-We plan to implement the temporal generalisation method, as described in [King & Dehaene (2014)](dx.doi.org/10.1016/j.tics.2014.01.002).
+We plan to implement the temporal generalisation method, as described in [King & Dehaene (2014)](https://dx.doi.org/10.1016/j.tics.2014.01.002).
 This involves training the classifier on one time window of EEG or other data, and testing the classifier on other time windows within the epoch.
 
 ### MVPA on time-frequency data

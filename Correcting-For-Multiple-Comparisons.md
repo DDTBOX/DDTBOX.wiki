@@ -73,9 +73,9 @@ The type of error rate control that you use will affect the sensitivity or power
 Selecting an appropriate multiple comparisons correction method can be difficult, as these error rates are not often clearly differentiated in the literature. 
 This section is an attempt to explain each type of error rate, and list the respective corrections available in DDTBOX. 
 
-For an accessible and highly-relevant introduction to multiple comparisons in ERP research see [Groppe et al. (2011)](dx.doi.org/10.1111/j.1469-8986.2011.01273.x). 
+For an accessible and highly-relevant introduction to multiple comparisons in ERP research see [Groppe et al. (2011)](https://dx.doi.org/10.1111/j.1469-8986.2011.01273.x). 
 This review contains a clear discussion of how some correction methods can take advantage of the signal features of EEG data (for example strong temporal autocorrelation). 
-DDTBOX includes many of the correction methods described in the Groppe et al. paper. For a more general review of error rate control procedures see [Farcomeni (2008)](dx.doi.org/10.1177/0962280206079046).
+DDTBOX includes many of the correction methods described in the Groppe et al. paper. For a more general review of error rate control procedures see [Farcomeni (2008)](https://dx.doi.org/10.1177/0962280206079046).
 
 ### The family-wise error rate (FWER)
 
@@ -171,7 +171,7 @@ This option does not control for multiple comparisons.
 
 ### Bonferroni correction
 
-The Bonferroni correction (Dunn, [1959](10.1214/aoms/1177706374), [1961](10.1080/01621459.1961.10482090)) divides the critical alpha level (commonly 0.05) by the number of tests.
+The Bonferroni correction (Dunn, [1959](https://dx.doi.org/10.1214/aoms/1177706374), [1961](https://dx.doi.org/10.1080/01621459.1961.10482090)) divides the critical alpha level (commonly 0.05) by the number of tests.
 P-values that are smaller than this adjusted alpha level are declared statistically significant.
 This method controls the family-wise error rate, but can be overly conservative when there are a large number of tests (and so may fail to detect real effects).
 
@@ -220,7 +220,7 @@ If p(1) is not larger than this value, then reject null hypothesis H(k).
 
 ### Permutation testing based on maximum t statistics
 
-This option uses the approach described in [Blair and Karniski (1993)](dx.doi.org/10.1111/j.1469-8986.1993.tb02075.x) for multiple comparisons corrections using ERP data.
+This option uses the approach described in [Blair and Karniski (1993)](https://dx.doi.org/10.1111/j.1469-8986.1993.tb02075.x) for multiple comparisons corrections using ERP data.
 Their method controls the strong FWER but is usually more sensitive to detect effects compared to the Bonferroni and Holm-Bonferroni corrections.
 
 A similar approach is used in the minimum statistic-based method, except that the minimum statistic is substituted for the t statistic. 
@@ -254,7 +254,7 @@ For example, if 9% of the maximum t-values from the null distribution are larger
 
 ### Cluster-based permutation testing using the cluster mass statistic
 
-Cluster-based permutation testing ([Bullmore et al., 1999](dx.doi.org/10.1109/42.750253), see also [Maris & Oostenveld, 2007](dx.doi.org/10.1016/j.jneumeth.2007.03.024)) is a method that is very sensitive for detecting effects that span several adjacent time windows.
+Cluster-based permutation testing ([Bullmore et al., 1999](https://dx.doi.org/10.1109/42.750253), see also [Maris & Oostenveld, 2007](https://dx.doi.org/10.1016/j.jneumeth.2007.03.024)) is a method that is very sensitive for detecting effects that span several adjacent time windows.
 It is similar to the Blair-Karniski method described above, but uses test statistics derived from clusters (i.e. groups of temporally adjacent statistically significant effects).
 This approach takes advantage of the fact that real effect in EEG data are often correlated over time.
 Consequently, real effects may be spread over many adjacent time windows, whereas spurious chance effects are more likely to be limited to an isolated time window.
@@ -336,9 +336,9 @@ These procedures provide only weak family-wise error rate control, however the n
 
 The FDR control procedures described below differ with regard to their underlying assumptions and their level of conservativeness.
 The [Benjamini-Hochberg procedure](http://www.jstor.org/stable/2346101) assumes that individual analysis time windows (within the family of tests) are independent or positively correlated.
-The [Benjamini-Krieger-Yekutieli procedure](dx.doi.org/10.1093/biomet/93.3.491) assumes that results at each time window are independent (i.e. not positively or negatively correlated).
-The [Benjamini-Yekutieli procedure](dx.doi.org/10.1198/016214504000001907) does not make assumptions about the independence or correlations of results across time windows, but is more conservative than the other FDR control procedures.
-For a more detailed discussion of the properties of false discovery rate control see [Groppe, Urbach and Kutas (2011)](http://onlinelibrary.wiley.com/doi/10.1111/j.1469-8986.2011.01273.x/full) and [Romano et al. (2008)](dx.doi.org/10.1177/0962280206079046).
+The [Benjamini-Krieger-Yekutieli procedure](https://dx.doi.org/10.1093/biomet/93.3.491) assumes that results at each time window are independent (i.e. not positively or negatively correlated).
+The [Benjamini-Yekutieli procedure](https://dx.doi.org/10.1198/016214504000001907) does not make assumptions about the independence or correlations of results across time windows, but is more conservative than the other FDR control procedures.
+For a more detailed discussion of the properties of false discovery rate control see [Groppe, Urbach and Kutas (2011)](http://onlinelibrary.wiley.com/doi/10.1111/j.1469-8986.2011.01273.x/full) and [Romano et al. (2008)](https://dx.doi.org/10.1177/0962280206079046).
 
 
 #### Outputs

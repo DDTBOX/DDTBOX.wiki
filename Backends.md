@@ -18,11 +18,11 @@ LIBSVM is available at [https://www.csie.ntu.edu.tw/~cjlin/libsvm](https://www.c
 
 Here is a list of backend flags for use with LIBSVM, along with the DDTBOX default flags. 
 These are currently hard-coded and can be changed by modifying decoding_erp.m. 
-Further information on these settings for support vector machines can be found in machine learning textbooks such as [Hastie, Tibshirani & Friedman (2009)](http://statweb.stanford.edu/~tibs/ElemStatLearn/printings/ESLII_print10.pdf), [Bishop (2006)](http://www.springer.com/gp/book/9780387310732) and [Murphy (2012)](https://mitpress.mit.edu/books/machine-learning-0). A succinct and accessible description of SVMs can be found in [James, Witten, Hastie & Tibshirani (2013)](http://www-bcf.usc.edu/~gareth/ISL/). 
+Further information on these settings for support vector machines can be found in machine learning textbooks such as [Hastie, Tibshirani & Friedman (2009)](https://web.stanford.edu/~hastie/Papers/ESLII.pdf), [Bishop (2006)](http://www.springer.com/gp/book/9780387310732) and [Murphy (2012)](https://mitpress.mit.edu/books/machine-learning-0). A succinct and accessible description of SVMs can be found in [James, Witten, Hastie & Tibshirani (2013)](http://www-bcf.usc.edu/~gareth/ISL/). 
 
 **WARNING:** Do not change these unless you know exactly what you are doing!
 
-For the full list of available flags see the [LIBSVM site](https://www.csie.ntu.edu.tw/~cjlin/libsvm/) or the `libsvm_README` provided with LIBSVM.
+For the full list of available flags see the [LIBSVM site](https://www.csie.ntu.edu.tw/~cjlin/libsvm/) or the README provided with LIBSVM.
 
 The following inputs are used as flags for LIBSVM in DDTBOX:
 

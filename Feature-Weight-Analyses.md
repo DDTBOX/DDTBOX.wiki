@@ -4,13 +4,13 @@ SVM feature weights are measures of the relative importance of each feature for 
 For example, if we can successfully discriminate between two conditions using our classifiers on EEG data, then the feature weights can indicate which electrodes provide useful information for discriminating between these conditions.
 When classifying different object categories (e.g. faces and chairs), we might expect large feature weights for electrodes over visual and inferior temporal areas.
 If we are classifying motor responses (left vs. right hand response), we would instead expect to see large feature weights for electrodes over motor areas.
-For some example analyses of feature weights derived from epoched EEG data see [Bode & Stahl (2014)](dx.doi.org/10.1016/j.biopsycho.2014.10.002) and [Chan et al. (2017)](dx.doi.org/10.1016/j.neurobiolaging.2017.03.011).
+For some example analyses of feature weights derived from epoched EEG data see [Bode & Stahl (2014)](https://dx.doi.org/10.1016/j.biopsycho.2014.10.002) and [Chan et al. (2017)](https://dx.doi.org/10.1016/j.neurobiolaging.2017.03.011).
 
 Feature weights are derived when training SVMs, and do not contain information about the decoding performance on the test data.
 We typically analyse feature weights only for time windows at which we can find above-chance decoding performance, as feature weights are usually not meaningful if we cannot first identify different patterns of data across conditions of interest.
 
 Feature weights are most easily interpretable when using linear classifiers as compared to nonlinear classifiers.
-For more information on how to interpret feature weights, see [Haufe et al. (2014)](dx.doi.org/10.1016/j.neuroimage.2013.10.067).
+For more information on how to interpret feature weights, see [Haufe et al. (2014)](https://dx.doi.org/10.1016/j.neuroimage.2013.10.067).
 
 
 ## Group-level analyses of feature weights
@@ -36,7 +36,7 @@ Yuen's t (the robust version of the t test based on trimmed means) is also avail
 EEG or fMRI experiments typically analyse feature weights to infer the underlying neural sources that contribute to discriminable patterns of activity across conditions.
 For example, if we can use MVPA to discriminate between two conditions using EEG data, we may want to analyse the feature weights in order to identify the channels at which the signal patterns are different across these conditions.
 
-An important limitation of drawing inferences from analyses of feature weights derived directly from SVM classifiers (and many other methods such as LDA), is described by [Haufe et al. (2014)](dx.doi.org/10.1016/j.neuroimage.2013.10.067). 
+An important limitation of drawing inferences from analyses of feature weights derived directly from SVM classifiers (and many other methods such as LDA), is described by [Haufe et al. (2014)](https://dx.doi.org/10.1016/j.neuroimage.2013.10.067). 
 They show that feature weights as derived from many classifiers are complicated functions of signal and noise components of the data. 
 
 The first example in their paper clearly illustrates this point - a modified version of this example is given here.
@@ -55,7 +55,7 @@ For Z-scored absolute feature weights in DDTBOX, large feature weights for chann
 
 A simple correction is proposed by Haufe et al. (and implemented in DDTBOX) which corrects these feature weights for the influence of the noise components. 
 Using these corrected feature weights we can infer that channels with nonzero weights are those that contain the signal of interest. 
-When performing feature weight analyses, we recommend to *always* use corrected feature weights, and to cite the [Haufe et al. (2014)](dx.doi.org/10.1016/j.neuroimage.2013.10.067) paper when doing so.
+When performing feature weight analyses, we recommend to *always* use corrected feature weights, and to cite the [Haufe et al. (2014)](https://dx.doi.org/10.1016/j.neuroimage.2013.10.067) paper when doing so.
 
 Here are some examples of corrected and uncorrected feature weights, derived from analyses on the same time windows.
 It is easy to see that the noise components in uncorrected feature weights can have a substantial influence on the topography of the feature weights maps.

@@ -101,7 +101,7 @@ SVMs can also be used to predict continuous or ordinary category labels, for exa
 This approach is known as **Support Vector Regression** (SVR).
 
 SVR is based on a different method to SVM classification, and is most easily understood in relation to linear regression.
-For a more information on SVR and how it relates to linear regression see chapter 12 of [Hastie, Tibshirani & Friedman (2009)](https://statweb.stanford.edu/~tibs/ElemStatLearn/).
+For a more information on SVR and how it relates to linear regression see chapter 12 of [Hastie, Tibshirani & Friedman (2009)](https://web.stanford.edu/~hastie/Papers/ESLII.pdf).
 This excellent machine learning textbook can be freely downloaded from the website of the authors.
 
 In linear regression we often use a quadratic error function to calculate a regression line (i.e. we minimise the sum of squared differences between the data points and the values predicted by the regression line).
@@ -111,7 +111,7 @@ Some widely-used error functions behave differently based on the distance of dat
 These more complex error functions can have desirable properties.
 For example, Huber's psi acts to reduce the influence of data points with relatively large error terms and so can minimise the effects of outliers.
 
-Support vector regression as implemented in DDTBOX uses an error function in which data points with small residuals (i.e. small differences between the data points and regression line) are ignored; only data points with relatively large error terms are used to estimate the regression line (see p435 of [Hastie et al., 2009](https://statweb.stanford.edu/~tibs/ElemStatLearn/) and the figure below).
+Support vector regression as implemented in DDTBOX uses an error function in which data points with small residuals (i.e. small differences between the data points and regression line) are ignored; only data points with relatively large error terms are used to estimate the regression line (see p435 of [Hastie et al., 2009](https://web.stanford.edu/~hastie/Papers/ESLII.pdf) and the figure below).
 
 ![](https://github.com/DDTBOX/DDTBOX/wiki/Images/SVR-Loss-Functions.png)
 
@@ -207,7 +207,7 @@ The classification accuracy estimate is calculated as the average over all cross
 
 ### Cross-decoding
 
-Cross-condition decoding allows you to train the classifier on one set of data and then test the classifier on a separate set of data.
+Cross-decoding allows you to train the classifier on one set of data and then test the classifier on a separate set of data.
 In the figure below, a classifier is trained using data from categories A and B, in order to see if the same decision rule can distinguish between categories C and D.
 This approach can be useful to determine whether any observed multivariate pattern differences between experimental conditions are stable across different stimuli, settings or tasks.
 For example, cross-decoding can be used to test whether differences in multivariate patterns evoked by different object categories (such as faces and chairs) are stable across different experimental tasks.
@@ -226,13 +226,13 @@ This approach is similar to the null distribution estimated using permutation te
 
 DDTBOX can extract feature weights from trained SVM classification models.
 Each EEG data channel is assigned a feature weight based on the relevance of data in that channel for creating the decision rule.
-More information on how to analyse and interpret feature weights is provided in the [Feature Weights Analyses](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weights-Analyses) section.
+More information on how to analyse and interpret feature weights is provided in the [Feature Weight Analyses](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weight-Analyses) section.
 
 DDTBOX offers feature weights extraction for spatial and spatiotemporal decoding (but not currently for temporal decoding).
 For spatiotemporal decoding the feature weights are derived for each channel/timepoint combination within each analysis time window. 
 In group-level analyses the feature weights from spatiotemporal decoding are averaged over all timepoints within each analysis time window, to result in one feature weight per channel. 
 
-When extracting feature weights, DDTBOX automatically calculates and stores feature weights corrected according to the method in [Haufe et al. (2014)](dx.doi.org/10.1016/j.neuroimage.2013.10.067); uncorrected feature weights are also calculated and stored.
+When extracting feature weights, DDTBOX automatically calculates and stores feature weights corrected according to the method in [Haufe et al. (2014)](https://dx.doi.org/10.1016/j.neuroimage.2013.10.067); uncorrected feature weights are also calculated and stored.
 The difference between corrected and uncorrected feature weights is explained in their paper, and also in the [Analysing Decoding Results](https://github.com/DDTBOX/DDTBOX/wiki/Analysing-Decoding-Results#corrected-and-uncorrected-feature-weights) section of this wiki.
 
 ### MVPA on Z-scored data

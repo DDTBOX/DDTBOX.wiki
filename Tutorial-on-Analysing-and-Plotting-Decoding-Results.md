@@ -1,6 +1,6 @@
 ## Tutorial Overview
 
-This tutorial covers group-level analysis of decoding results derived in the [decoding epoched EEG data tutorial](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data) , using data from [Bode & Stahl (2014)](dx.doi.org/10.1016/j.biopsycho.2014.10.002).
+This tutorial covers group-level analysis of decoding results derived in the [decoding epoched EEG data tutorial](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data) , using data from [Bode & Stahl (2014)](https://dx.doi.org/10.1016/j.biopsycho.2014.10.002).
 
 You can complete this group-level analysis tutorial without first completing the other tutorial, however you should first read the [description of experimental methods and aims](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-on-Decoding-Epoched-EEG-Data#the-tutorial-dataset).
 
@@ -108,7 +108,7 @@ channellocs = [bdir, 'locations/']
 
 ### Condition and discrimination group (dcg) information
 
-The condition labels and discrimination group information should be the same as set in the [EEG decoding tutorial configuration script](). To complete this section you can just copy the settings from that script, however we will go through the settings again here.
+The condition labels and discrimination group information should be the same as set in the [EEG decoding tutorial](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-on-Decoding-Epoched-EEG-Data) configuration script. To complete this section you can just copy the settings from that script, however we will go through the settings again here.
 
 This experiment trained classifiers to discriminate betweeen correct responses (condition 1) and error responses (condition 2), so we set our conditions as:
 
@@ -186,7 +186,7 @@ use_robust = 0
 
 The next set of parameters are used to specify the multiple comparisons correction method. 
 We will use the strong family-wise error rate control method based on permutation testing, with 5000 permutations to generate the null distribution. 
-This number of permutations can reliably estimate the tails of the permutation (null) distribution [Manly, 1997](https://www.crcpress.com/Randomization-Bootstrap-and-Monte-Carlo-Methods-in-Biology-Third-Edition/Manly/p/book/9781584885412), although more permutations can be generated to get an even more reliable estimate.
+This number of permutations can reliably estimate the tails of the permutation (null) distribution [(Manly, 1997)](https://www.crcpress.com/Randomization-Bootstrap-and-Monte-Carlo-Methods-in-Biology-Third-Edition/Manly/p/book/9781584885412), although more permutations can be generated to get an even more reliable estimate.
 The `ktms_u` and `cluster_test_alpha` settings do not need to be set for our chosen multiple comparisons correction method.
 
 ```
@@ -218,7 +218,7 @@ In this tutorial we analyse feature weights using a different time window to tha
 We will examine feature weights during the error positivity component (evident in the grand-average ERPs between 100-300ms from response onset in their study).
 This analysis was chosen to show that this ERP effect, with a well-defined topography, is also reflected in the spatial distribution of feature weights results when using MVPA.
 
-We want to analyse feature weights corrected using the [Haufe et al. (2014)](dx.doi.org/10.1016/j.neuroimage.2013.10.067) method, so we set `fw.do = 1` and `fw.corrected = 1`.
+We want to analyse feature weights corrected using the [Haufe et al. (2014)](https://dx.doi.org/10.1016/j.neuroimage.2013.10.067) method, so we set `fw.do = 1` and `fw.corrected = 1`.
 We will use a critical alpha of 0.05, so we set `fw.pstats = 0.05`.
 Student's t test will be used for feature weights analyses, so we set `fw.use_robust = 0` and do not need to set `fw.trimming`.
 As we are only interested in feature weights with z-scores above zero, we set `fw.ttest_tail = 'right'`.
@@ -361,7 +361,7 @@ The strong FWER control permutation test generates corrected p-values (see the s
 
 ## Tutorial summary
 
-After completing this tutorial and the [decoding epoched EEG data tutorial](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data) you should have a good idea of how to run MVPA on single subject datasets, and analyse these results at the group level.
+After completing this tutorial and the [decoding epoched EEG data tutorial](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-on-Decoding-Epoched-EEG-Data) you should have a good idea of how to run MVPA on single subject datasets and analyse these results at the group level.
 
 If you would like to do some more MVPA practice, try different decoding or group analysis settings to that which we have used in the tutorial.
 
