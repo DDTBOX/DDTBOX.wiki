@@ -42,7 +42,7 @@ Other sections contain advice on running MVPA analyses on neuroimaging data, exa
 - List of configurable settings for decoding
 - SVM backend flags (advanced)
 
-[**6. Tutorial: Decoding epoched EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Decoding-Epoched-EEG-Data)
+[**6. Tutorial: Decoding epoched EEG data with DDTBOX**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-on-Decoding-Epoched-EEG-Data)
 
 - Tutorial overview
 - The tutorial dataset
@@ -59,7 +59,7 @@ Other sections contain advice on running MVPA analyses on neuroimaging data, exa
 - Decoding performance measures
 - Group-level testing of decoding performance
 
-[**8. Feature weights analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weights-Analyses)
+[**8. Feature weight analyses**](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weight-Analyses)
 
 - What are SVM feature weights?
 - Group-level analyses of feature weights
@@ -77,7 +77,7 @@ Other sections contain advice on running MVPA analyses on neuroimaging data, exa
 
 - List of configurable settings for group-level analyses
 
-[**11. Tutorial: Analysing and plotting decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-Analysing-and-Plotting-Decoding-Results)
+[**11. Tutorial: Analysing and plotting decoding results**](https://github.com/DDTBOX/DDTBOX/wiki/Tutorial-on-Analysing-and-Plotting-Decoding-Results)
 
 - Tutorial overview
 - Step 1: Organise the single subject decoding results and channel information files
@@ -119,7 +119,7 @@ Other sections contain advice on running MVPA analyses on neuroimaging data, exa
 
 - Resources for optimising classification performance
 
-[**(Extra) Converting epoched data from EEGLAB and ERPLAB**](https://github.com/DDTBOX/DDTBOX/wiki/Converting-Epoched-Data-From-EEGLAB-And-ERPLAB)
+[**(Extra) Converting epoched data from EEGLAB and ERPLAB**](https://github.com/DDTBOX/DDTBOX/wiki/Converting-Epoched-Data-From-EEGLAB-and-ERPLAB)
 
 - Using `dd_convert_eeg_data`
 - Creating SVR condition labels
