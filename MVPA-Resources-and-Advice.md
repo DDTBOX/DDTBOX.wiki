@@ -6,9 +6,21 @@ We will update this page regularly with new pieces of advice and publications re
 
 ## Advice on running multivariate pattern classification/regression analyses
 
-A tutorial review on MVPA methods for EEG/MEG can be found in [Grootswagers et al., (2016)](https://dx.doi.org/10.1162/jocn_a_01068). 
+A tutorial review on MVPA methods for EEG/MEG can be found in [Grootswagers et al., (2016)](https://dx.doi.org/10.1162/jocn_a_01068).
+Their paper contains a nice overview of key methodological issues, as well as advice regarding how to optimise the performance of multivariate classifiers.
 
 A discussion of how to interpret feature weights from multivariate classifiers is in [Haufe et al. (2014)](https://dx.doi.org/10.1016/j.neuroimage.2013.10.067).
+The central point of this article is that feature weights, as derived directly from classifiers, are influenced by both the sources of data patternst that differ between experimental conditions, and sources of noise that co-occur across such conditions.
+The authors provide a useful feature weights correction method to account for this issue, which is also implemented in DDTBOX.
+For an overview and some examples of corrected and uncorrected feature weights, see the section in the wiki on [Feature weight analyses](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weight-Analyses#corrected-and-uncorrected-feature-weights).
+
+## Interpreting results from multivariate decoding analyses
+
+This paper by [Hebart and Baker (2017)](http://www.biorxiv.org/content/early/2017/07/02/158493) discusses the inferences that can be made using univariate analyses (an 'activation-based' approach) compared to multivariate decoding (using an 'information-based' approach).
+Their paper also discusses how these approaches have been partly conflated in the neuroimaging literature, and how this conflation can lead to erroneous inferences of decoding results.
+
+Another paper by [Ritchie, Kaplan and Klein (2017)](http://www.biorxiv.org/content/early/2017/04/15/127233) covers an important distinction between a) the ability to detect patterns of activity that differ across experimental conditions, and b) the presence of information that is actually used in the brain to discriminate between such conditions.
+They show,using examples, that a) does not necessarily imply b), a point which is often overlooked in the MVPA neuroimaging literature.
 
 
 ## Examples of MVPA of EEG data using DDTBOX
