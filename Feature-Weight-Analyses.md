@@ -37,7 +37,7 @@ EEG or fMRI experiments typically analyse feature weights to infer the underlyin
 For example, if we can use MVPA to discriminate between two conditions using EEG data, we may want to analyse the feature weights in order to identify the channels at which the signal patterns are different across these conditions.
 
 An important limitation of drawing inferences from analyses of feature weights derived directly from SVM classifiers (and many other methods such as LDA), is described by [Haufe et al. (2014)](https://dx.doi.org/10.1016/j.neuroimage.2013.10.067). 
-They show that feature weights as derived from many classifiers are complicated functions of signal and noise components of the data. 
+They show that feature weights as derived from many classifiers are complicated functions of signal and noise components of the data (see also section 4 of [Hebart & Baker, 2017](http://www.biorxiv.org/content/early/2017/07/02/158493)). 
 
 The first example in their paper clearly illustrates this point - a modified version of this example is given here.
 Assume we are recording from two EEG channels, and classifying between two conditions of interest.
