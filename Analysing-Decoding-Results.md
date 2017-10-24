@@ -201,33 +201,33 @@ The `ANALYSIS.RES` structure contains:
 
 - P-values for tests against the global null:
   
-  ```
+```
  p_minstat_uncorrected(analysis number, time window)	not corrected for multiple comparisons 
  p_minstat_corrected(analysis number, time window) 	corrected for multiple comparisons
-  ```
+```
  
 - Results of global null hypothesis tests (1 = reject, 0 = don't reject)**
   
-  ```
+```
  h_minstat_uncorrected(analysis number, time window) 	not corrected for multiple comparisons
  h_minstat_corrected(analysis number, time window)		corrected for multiple comparisons  
-  ```
+```
    
 The above results are also duplicated for plotting purposes and stored in:
   
-  ```
+```
   p_uncorrected
   p_corrected
   h_uncorrected
   h_corrected
-  ```
+```
     
 - Lower bounds of population prevalence estimates for decodable information:
   
- ```
+```
  prevalence_lowerbound_uncorrected(analysis, time window)	not corrected for multiple comparisons
  prevalence_lowerbound_corrected (analysis, time window)	corrected for multiple comparisons
- ```
+```
 
 A range of analysis parameters are also saved within the `ANALYSIS.RES.Min_Stat_Analysis_Parameters` structure, which contains:
 
