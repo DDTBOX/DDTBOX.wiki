@@ -114,7 +114,7 @@ We will tell MATLAB to use this array for decoding analyses by setting `data_str
 ### EEG dataset information
 
 In this section of the config script we need to enter some information related to the EEG data.
-As described above, this dataset has 61 channels sampled at 500Hz, and the time of the event of interest (the button press response) is 400ms from the start of the epoch.
+As described above, this dataset has 61 channels sampled at 500Hz, and the time of the event of interest (the button press response) is 500ms from the start of the epoch.
 So we set:
 
 ```
