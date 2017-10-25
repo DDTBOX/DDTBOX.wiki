@@ -131,8 +131,8 @@ Next we need to label our conditions.
 We are aiming to classify correct and error responses, so we set our conditions as:
 
 ```
-cond_labels{1} = 'correct';
-cond_labels{2} = 'error';
+cond_labels{1} = 'correct'
+cond_labels{2} = 'error'
 ```
 
 If using these labels the first column in our EEG data array `eeg_sorted_cond` should contain data for correct response epochs, and the second column should contain error response epochs.
@@ -141,7 +141,7 @@ Once we have specified our two conditions, we can define and name the discrimina
 Our discrimination group will compare condition 1 (correct responses) against condition 2 (errors), so we define: 
 
 ```
-dcg{1} = [1, 2];
+dcg{1} = [1, 2]
 dcg_labels{1} = 'Correct vs. Error'
 ```
 
