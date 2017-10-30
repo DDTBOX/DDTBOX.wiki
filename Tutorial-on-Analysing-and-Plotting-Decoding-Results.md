@@ -224,7 +224,7 @@ Student's t test will be used for feature weights analyses, so we set `fw.use_ro
 As we are only interested in feature weights with z-scores above zero, we set `fw.ttest_tail = 'right'`.
 We will use the strong FWER control permutation test for multiple comparisons corrections by setting `fw.multcompstats = 3`.
 . For the permutation test we will generate 5000 permutations to get good probability coverage across the null hypothesis distribution, and so set `fw.n_iterations = 5000`.
-As we are not using the KTMS multiple comparisons correctio procedure we do not need to set `fw.ktms_u`.
+As we are not using the KTMS multiple comparisons correction procedure we do not need to set `fw.ktms_u`.
 For now we will leave `fw.steps_for_testing` and `fw.disp_steps` in the next section blank, as we can set these later when running our decoding analyses.
 
 ```
