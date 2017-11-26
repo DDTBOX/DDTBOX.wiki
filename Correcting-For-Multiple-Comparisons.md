@@ -34,15 +34,15 @@ The simulation was then repeated 1000 times and then rerun using different famil
 
 The resulting figure shows the familywise error rate as a function of the number of independent tests (note that here the y-axis value of 1 means 100%, 0.5 means 50%, etc).
 We can see that the probability of making at least one type 1 error somewhere within the family of tests increases quickly as we add more tests.
-For example, with 10 tests in the family the estimated false positive rate is approximately 35%.
+For example, with 10 tests in the family the estimated familywise error rate is approximately 35%.
 A central concept of multiple comparisons correction methods is to compensate for this increase in the familywise error rate.
 
 ### Defining a family of tests 
 
-A family of tests can be broadly defined as "any collection of inferences for which it is meaningful to take into account some combined measures of errors" ([Hochberg & Tamhane, 1987)](http://onlinelibrary.wiley.com/book/10.1002/9780470316672), p.5). 
+A family of tests can be broadly defined as "any collection of inferences for which it is meaningful to take into account some combined measures of errors" ([Hochberg & Tamhane, 1987](http://onlinelibrary.wiley.com/book/10.1002/9780470316672), p.5). 
 There has been much confusion and debate regarding how (and when) we should correct for multiple comparisons (for some recent insights on this issue see blog posts by [Daniel Lakens](http://daniellakens.blogspot.com.au/2016/02/why-you-dont-need-to-adjust-you-alpha.html), [John Kruschke](http://doingbayesiandataanalysis.blogspot.com.au/2016/10/should-researchers-be-correcting-for.html) and [Dorothy Bishop](http://deevybee.blogspot.com.au/2013/06/interpreting-unexpected-significant.html)). 
 
-The families of tests (and the respective numbers of comparisons) are defined by your theoretical questions the 'inferences of interest'.
+The families of tests (and the respective numbers of comparisons) are defined by your theoretical questions, or the 'inferences of interest'.
 In this explanation we adopt the view of [Hochberg & Tamhane (1987, p.6)](http://onlinelibrary.wiley.com/book/10.1002/9780470316672): If "inferences are unrelated in terms of their content or intended use (although they may be statistically dependent), then they should be treated separately and not jointly. If a decision (or conclusion) is to be based on these inferences and its accuracy depends on some joint measure of erroneous statements in the given set of inferences, then that collection of inferences should be considered jointly as a family". 
 Stated differently, if you run multiple statistical tests, but each test is related to a different and unrelated hypothesis, then you do not need to correct for multiple comparisons (as each test is in it's own 'family'). 
 However, if you have a single hypothesis or theory that relies on a combination of tests (for example in an ANOVA model hypothesis A predicts both an interaction and a main effect) then these tests should be included in the same family. 
@@ -56,7 +56,7 @@ Restricting your time window of interest _a priori_ based on theoretical conside
 
 ### Temporal autocorrelation of EEG signals
 
-EEG amplitude data often exhibits substantial *temporal autocorrelation*, which means that EEG potential amplitudes are highly correlated across timepoints in the epoched data.
+EEG amplitude data often exhibits substantial *temporal autocorrelation*, which means that EEG potential amplitudes are highly correlated across timepoints in epoched data.
 By knowing the amplitude at one timepoint you can predict the range of plausible amplitudes at nearby timepoints because EEG waveforms are often somewhat smooth and continuous.
 MVPA results may also be highly similar across analysis time windows due to this temporal autocorrelation.
 
@@ -64,7 +64,7 @@ This aspect of EEG data also means that the statistical tests that we perform ar
 Consequently, the number of truly independent tests that were are performing can be much lower than the number of analysis time windows in our decoding analyses.
 Some multiple comparisons correction methods can exploit the properties of temporal autocorrelation to give us substantially more power to detect effects compared to methods like the Bonferroni correction (which assumes independence across all tests).
 Such methods implemented in DDTBOX include permutation testing based on maximum t-statistics, and cluster-based permutation tests.
-Both of these correction methods flexibly adapt to the level of temporal autocorrelation, to consistently achieve a good balance between error rate control and sensitivity to detect real effects.
+Both of these correction methods flexibly adapt to the level of temporal autocorrelation to consistently achieve a good balance between error rate control and sensitivity to detect real effects.
 
 ## Types of error rate control
 
@@ -94,11 +94,11 @@ Strong FWER control methods in DDTBOX are:
 
 - Bonferroni
 - Holm-Bonferroni
-- Permutation testing based on maximum t statistics
+- Permutation tests based on maximum t statistics
 
 Weak FWER control methods in DDTBOX are:
 
-- Cluster-based permutation testing using cluster mass
+- Cluster-based permutation tests using the cluster mass statistic
 - False discovery rate control procedures
 
 ### The generalised family-wise error rate (GFWER)
@@ -140,7 +140,7 @@ DDTBOX provides several options for multiple comparisons correction procedures.
 Many of these have been adopted from methods used in mass univariate analysis of ERPs, which take advantage of the signal correlations across time points and electrodes in EEG data. 
 
 These methods differ with regard to their ability to detect real effects, but also with regard to the inferences that can be made from results of each corrected family of tests.
-For more information on these methods and a useful tutorial on multiple comparisons corrections see [Groppe, Urbach and Kutas (2011)](http://onlinelibrary.wiley.com/doi/10.1111/j.1469-8986.2011.01273.x/full).
+For more information on these methods and a useful tutorial on multiple comparisons corrections see [Groppe et al. (2011)](http://onlinelibrary.wiley.com/doi/10.1111/j.1469-8986.2011.01273.x/full).
 The site for David Groppe's [Mass Univariate ERP Toolbox](http://www.openwetware.org/wiki/Mass_Univariate_ERP_Toolbox) also contains some useful advice, as well as examples of how to write up the results of tests with multiple comparisons corrections (in the tutorials section).
 
 The options available in DDTBOX are:
@@ -171,9 +171,9 @@ This option does not control for multiple comparisons.
 
 ### Bonferroni correction
 
-The Bonferroni correction (Dunn, [1959](https://dx.doi.org/10.1214/aoms/1177706374), [1961](https://dx.doi.org/10.1080/01621459.1961.10482090)) divides the critical alpha level (commonly 0.05) by the number of tests.
+The Bonferroni correction (Dunn, [1959](https://dx.doi.org/10.1214/aoms/1177706374), [1961](https://dx.doi.org/10.1080/01621459.1961.10482090)) divides the critical alpha level (e.g. commonly 0.05) by the number of tests.
 P-values that are smaller than this adjusted alpha level are declared statistically significant.
-This method controls the family-wise error rate, but can be overly conservative when there are a large number of tests (and so may fail to detect real effects).
+This method controls the family-wise error rate, but can be overly conservative when there are a large number of tests (and so may often fail to detect real effects).
 
 This method has been popular because it controls the familywise error rate across a very wide range of conditions (many competing multiple comparisons corrections only control strong FWER control in certain situations).
 However, the Holm-Bonferroni and maximum statistic permutation test methods offer the same type of error rate control under the same conditions, while being more powerful than the Bonferroni method to detect real effects.
@@ -218,7 +218,7 @@ If p(1) is not larger than this value, then reject null hypothesis H(k).
 
 ---
 
-### Permutation testing based on maximum t statistics
+### Permutation tests based on maximum t statistics
 
 This option uses the approach described in [Blair and Karniski (1993)](https://dx.doi.org/10.1111/j.1469-8986.1993.tb02075.x) for multiple comparisons corrections using ERP data.
 Their method controls the strong FWER but is usually more sensitive to detect effects compared to the Bonferroni and Holm-Bonferroni corrections.
@@ -252,7 +252,7 @@ For example, if 9% of the maximum t-values from the null distribution are larger
 
 ---
 
-### Cluster-based permutation testing using the cluster mass statistic
+### Cluster-based permutation tests using the cluster mass statistic
 
 Cluster-based permutation testing ([Bullmore et al., 1999](https://dx.doi.org/10.1109/42.750253), see also [Maris & Oostenveld, 2007](https://dx.doi.org/10.1016/j.jneumeth.2007.03.024)) is a method that is very sensitive for detecting effects that span several adjacent time windows.
 It is similar to the Blair-Karniski method described above, but uses test statistics derived from clusters (i.e. groups of temporally adjacent statistically significant effects).
