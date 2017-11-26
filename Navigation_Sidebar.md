@@ -26,6 +26,8 @@
 
 [**Troubleshooting and support**](https://github.com/DDTBOX/DDTBOX/wiki/Troubleshooting-and-Support)
 
+[**Workshops**](https://github.com/DDTBOX/DDTBOX/wiki/Workshops)
+
 [**The DDTBOX mailing list**](https://github.com/DDTBOX/DDTBOX/wiki/The-DDTBOX-Mailing-List)
 
 [**(Advanced) DDTBOX code structure**](https://github.com/DDTBOX/DDTBOX/wiki/DDTBOX-Code-Structure)
