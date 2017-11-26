@@ -99,6 +99,9 @@ Other sections contain advice on running MVPA analyses on neuroimaging data, exa
 
 [**Workshops**](https://github.com/DDTBOX/DDTBOX/wiki/Workshops)
 
+- Past workshops
+- Upcoming workshops
+
 [**The DDTBOX mailing list**](https://github.com/DDTBOX/DDTBOX/wiki/The-DDTBOX-Mailing-List)
 
 [**(Advanced) DDTBOX code structure**](https://github.com/DDTBOX/DDTBOX/wiki/DDTBOX-Code-Structure)
