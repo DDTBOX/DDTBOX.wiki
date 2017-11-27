@@ -40,3 +40,7 @@ Here are some examples of MPVA using DDTBOX in the published literature:
 [Turner, W.F., Johnston, P., de Boer, K., Morawetz, C., & Bode, S. (2017)](https://doi.org/10.1016/j.concog.2017.07.006). Multivariate pattern analysis of event-related potentials predicts the subjective relevance of everyday objects. *Consciousness and Cognition, 55*, 46-58.
 
 [Billig, A.J., Davis, M.H., & Clayton, R.P. (2017)](https://doi.org/10.1101/206417). Neural decoding of bistable sounds reveals an effect of intention on perceptual organisation. *BioRxiv preprint*
+
+## General reading on machine learning and multivariate classification techniques
+
+A clear, accessible introduction to a range of machine learning techniques can be found in [James, Witten, Hastie & Tibshirani (2013)](http://www-bcf.usc.edu/~gareth/ISL/). More detailed treatments of these methods can be found in statistical learning / machine learning textbooks such as [Hastie, Tibshirani & Friedman (2009; free download)](https://web.stanford.edu/~hastie/Papers/ESLII.pdf), [Murphy (2012)](https://mitpress.mit.edu/books/machine-learning-0) and [Bishop (2009)](http://www.springer.com/gp/book/9780387310732). An engaging history of methods for machine learning (and statistical inference more generally) can be found in [Efron & Hastie (2016)](https://web.stanford.edu/~hastie/CASI/).
