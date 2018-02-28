@@ -28,6 +28,16 @@ So, when planning a new feature:
 
 6) If your pull request is approved, then feel happy that your new feature will be added to a future release, and that it will benefit the DDTBOX community! Also, let the core developers know how you would like to be acknowledged in the next release description.
 
+## Variable/Function Naming and Style Guidelines
+
+- Variable names should be in lowercase with underscores separating words in the name, for example `analysis_mode` or `window_width`.
+
+- Structure names may either be in lowercase (e.g. `cfg`) or uppercase (e.g. `ANALYSIS`).
+
+- Function names should be in lowercase with underscores separating words in the name, for example `decoding_erp` or `prepare_my_vectors_erp`.
+
+The style guidelines are currently a work-in-progress. Where no specific style guidelines exist, please see how the code is written in the toolbox functions and adopt the same style wherever possible. 
+
 ## Bugfixes
 
 If you have identified and fixed a bug, please submit a [pull request](https://help.github.com/articles/about-pull-requests/) with detailed information about the bug and what you have done to fix it.
