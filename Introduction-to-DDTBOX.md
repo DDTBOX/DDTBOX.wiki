@@ -2,7 +2,7 @@
 
 DDTBOX is a toolbox for multivariate pattern analysis (MVPA) of epoched EEG data.
 DDTBOX can be used as a standalone toolbox in MATLAB, however we also plan to add functionality as an [EEGLAB](http://sccn.ucsd.edu/eeglab/) plugin in a future version.
-For an overview of the functionality of DDTBOX, please see our paper describing the toolbox (currently a [BioRxiv preprint](http://www.biorxiv.org/content/early/2017/06/21/153189.1)).
+For an overview of the functionality of DDTBOX, please see our [publication](https://doi.org/10.1007/s12021-018-9375-z) describing the toolbox.
 
 DDTBOX core scripts were originally written by Stefan Bode.
 The toolbox was written with contributions from: Daniel Bennett, Daniel Feuerriegel and Phillip Alday.
@@ -18,10 +18,10 @@ Unless otherwise specified, code is distributed under the GNU Public License (GP
 
 We hope that you find the software and documentation useful.
 If you publish an analysis using the toolbox, we ask that you cite us. 
-For now, please cite our [BioRxiv preprint](http://www.biorxiv.org/content/early/2017/06/21/153189.1). 
+
 A sample citation would be:
 
-Bode, S., Feuerriegel, D., Bennett, D., & Alday, P.M. (2017). The Decision Decoding ToolBOX (DDTBOX) - A multivariate pattern analysis toolbox for event-related potentials. DOI: 10.1101/153189
+Bode, S., Feuerriegel, D., Bennett, D., & Alday, P.M. (2018). The Decision Decoding ToolBOX (DDTBOX) - A multivariate pattern analysis toolbox for event-related potentials. *Neuroinformatics*, 1-16. doi 10.1007/s12021-018-9375-z
 
 ## External Dependencies
 
