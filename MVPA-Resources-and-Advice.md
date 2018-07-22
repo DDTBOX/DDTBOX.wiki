@@ -30,18 +30,18 @@ A clear, accessible introduction to a range of machine learning techniques can b
 
 Here are some examples of MPVA using DDTBOX in the published literature:
 
-[Bode, S. & Stahl, J. (2014)](http://doi.org/10.1016/j.biopsycho.2014.10.002). Predicting errors from patterns of event-related potentials preceding an overt response. *Biological Psychology, 103*, 357-369.
+[Bode, S. & Stahl, J. (2014)](http://doi.org/10.1016/j.biopsycho.2014.10.002). Predicting errors from patterns of event-related potentials preceding an overt response. *Biological Psychology*, 103, 357-369.
 
-[Bode, S., Bennett, D., Stahl, J., & Murawski, C. (2014)](http://dx.doi.org/10.1371/journal.pone.0109070). Distributed patterns of event-related potentials predict subsequent ratings of abstract stimulus attributes. *PLoS ONE, 9*(10), e109070.
+[Bode, S., Bennett, D., Stahl, J., & Murawski, C. (2014)](http://dx.doi.org/10.1371/journal.pone.0109070). Distributed patterns of event-related potentials predict subsequent ratings of abstract stimulus attributes. *PLoS ONE*, 9(10), e109070.
 
-[Bode, S., Sewell, D.K., Lilburn, S., Forte, J.D., Smith, P.L., & Stahl, J. (2012)](https://doi.org/10.1523/JNEUROSCI.1708-12.2012). Predicting perceptual decision biases from early brain activity. *Journal of Neuroscience, 32*(36), 12488-12498.
+[Bode, S., Sewell, D.K., Lilburn, S., Forte, J.D., Smith, P.L., & Stahl, J. (2012)](https://doi.org/10.1523/JNEUROSCI.1708-12.2012). Predicting perceptual decision biases from early brain activity. *Journal of Neuroscience*, 32(36), 12488-12498.
 
-[Quek, G. L., & Rossion, B. (2017)](https://doi.org/10.1016/j.neuropsychologia.2017.08.010). Category-selective human brain processes elicited in fast periodic visual stimulation streams are immune to temporal predictability. *Neuropsychologia, 104*, 182-200.
+[Quek, G. L., & Rossion, B. (2017)](https://doi.org/10.1016/j.neuropsychologia.2017.08.010). Category-selective human brain processes elicited in fast periodic visual stimulation streams are immune to temporal predictability. *Neuropsychologia*, 104, 182-200.
 
-[Chan, Y.M., Pianta, M.J., Bode, S., & McKendrick, A.M. (2017)](https://doi.org/10.1016/j.neurobiolaging.2017.03.011). Spatio-temporal patterns of event-related potentials related to audiovisual synchrony jugdgments in older adults. *Neurobiology of Aging, 55*, 38-48.
+[Chan, Y.M., Pianta, M.J., Bode, S., & McKendrick, A.M. (2017)](https://doi.org/10.1016/j.neurobiolaging.2017.03.011). Spatio-temporal patterns of event-related potentials related to audiovisual synchrony jugdgments in older adults. *Neurobiology of Aging*, 55, 38-48.
 
-[Turner, W.F., Johnston, P., de Boer, K., Morawetz, C., & Bode, S. (2017)](https://doi.org/10.1016/j.concog.2017.07.006). Multivariate pattern analysis of event-related potentials predicts the subjective relevance of everyday objects. *Consciousness and Cognition, 55*, 46-58.
+[Turner, W.F., Johnston, P., de Boer, K., Morawetz, C., & Bode, S. (2017)](https://doi.org/10.1016/j.concog.2017.07.006). Multivariate pattern analysis of event-related potentials predicts the subjective relevance of everyday objects. *Consciousness and Cognition*, 55, 46-58.
 
-[Billig, A.J., Davis, M.H., & Clayton, R.P. (2017)](https://doi.org/10.1101/206417). Neural decoding of bistable sounds reveals an effect of intention on perceptual organisation. *BioRxiv preprint*
+[Billig, A.J., Davis, M.H., & Clayton, R.P. (2017)](https://doi.org/10.1101/206417). Neural decoding of bistable sounds reveals an effect of intention on perceptual organisation. *Journal of Neuroscience*, 38(11), 2844-2853.  
 
 [Ham, K., Kim, K.P., Jeong, H., & Yoo, S.H.(2018)](https://doi.org/10.7580/kjlm.2018.42.2.62). The assessment of eyewitness memory using electroencephalogram: Application of machine learning algorithm. *Korean Journal of Legal Medicine*, 42(2), 62-70.
