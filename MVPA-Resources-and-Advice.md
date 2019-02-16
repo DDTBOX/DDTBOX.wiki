@@ -45,3 +45,6 @@ Here are some examples of MPVA using DDTBOX in the published literature:
 [Billig, A.J., Davis, M.H., & Clayton, R.P. (2017)](https://doi.org/10.1523/JNEUROSCI.3022-17.2018). Neural decoding of bistable sounds reveals an effect of intention on perceptual organisation. *Journal of Neuroscience*, 38(11), 2844-2853.  
 
 [Ham, K., Kim, K.P., Jeong, H., & Yoo, S.H.(2018)](https://doi.org/10.7580/kjlm.2018.42.2.62). The assessment of eyewitness memory using electroencephalogram: Application of machine learning algorithm. *Korean Journal of Legal Medicine*, 42(2), 62-70.
+
+[Muukkonen, I., Olander, K., Numminen, J., & Selmela, V. (2019)](https://doi.org/10.1101/550038). Spatio-temporal dynamics of face perception. *BioRxiv Preprint*.
+
