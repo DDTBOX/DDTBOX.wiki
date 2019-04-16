@@ -14,6 +14,10 @@ The central point of this article is that feature weights, as derived directly f
 The authors provide a useful feature weights correction method to account for this issue, which is also implemented in DDTBOX.
 For an overview and some examples of corrected and uncorrected feature weights, see the section in the wiki on [Feature weight analyses](https://github.com/DDTBOX/DDTBOX/wiki/Feature-Weight-Analyses#corrected-and-uncorrected-feature-weights).
 
+[van Driel et al. (2019)](https://www.biorxiv.org/content/10.1101/530220v1.abstract) highlight some unintended consequences that high-pass filtering artefacts can have on decoding accuracy measures, and show that high-pass filter settings that are conventional in ERP analyses can be problematic in some applications of MVPA to event-related EEG responses.
+
+[Quax et al. (2019)](doi.org/10.1016/j.neuroimage.2019.03.069) highlight instances whereby eye movements can lead to above-chance decoding accuracy and particular patterns in temporal generalisation matrices. They also show an instance in which these effects can occur for centrally-presented stimuli, and offer a discussion of how eye movements can influence responses at both frontal and occipital channels in EEG data.
+
 ## Interpreting results from multivariate decoding analyses
 
 This paper by [Hebart and Baker (2017)](http://www.biorxiv.org/content/early/2017/07/02/158493) discusses the inferences that can be made using univariate analyses (an 'activation-based' approach) compared to multivariate decoding (using an 'information-based' approach).
