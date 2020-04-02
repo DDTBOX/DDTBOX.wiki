@@ -19,7 +19,7 @@ Testing against this distribution can protect against spurious results caused by
 - Estimates of the population prevalence of decodable information and nonparametric decoding performance analyses as described in [Allefeld et al. (2016)](https://dx.doi.org/10.1016/j.neuroimage.2016.07.040).
 - Standard and robust versions of t tests for classification/regression performance and feature weight analyses, as well as a variety of multiple comparisons correction methods.
 
-For a general overview of the toolbox see our [BioRxiv preprint](http://www.biorxiv.org/content/early/2017/06/21/153189.1). 
+For a general overview of the toolbox see our [toolbox publication](https://doi.org/10.1007/s12021-018-9375-z). 
 
 
 ## Downloading, installing and configuring DDTBOX
