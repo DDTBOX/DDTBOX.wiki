@@ -18,6 +18,8 @@ For an overview and some examples of corrected and uncorrected feature weights, 
 
 [Quax et al. (2019)](doi.org/10.1016/j.neuroimage.2019.03.069) highlight instances whereby eye movements can lead to above-chance decoding accuracy and particular patterns in temporal generalisation matrices. They also show an instance in which these effects can occur for centrally-presented stimuli, and offer a discussion of how eye movements can influence responses at both frontal and occipital channels in EEG data.
 
+[Hosseini et al. (2020)](https://www.sciencedirect.com/science/article/pii/S0149763420305868) show that optimisation of the decoding algorithm parameters (e.g., the cost value, various kernel settings) can lead to spurious decoding results, and that cross-validation does not provide a safeguard against this overfitting by parameter optimisation. 
+
 ## Interpreting results from multivariate decoding analyses
 
 This paper by [Hebart and Baker (2017)](http://www.biorxiv.org/content/early/2017/07/02/158493) discusses the inferences that can be made using univariate analyses (an 'activation-based' approach) compared to multivariate decoding (using an 'information-based' approach).
